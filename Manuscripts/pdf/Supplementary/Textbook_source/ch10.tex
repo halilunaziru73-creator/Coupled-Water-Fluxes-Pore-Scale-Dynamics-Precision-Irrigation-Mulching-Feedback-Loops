@@ -53,8 +53,7 @@ which corresponds to RWC $=0.878$.\begin{table}[!htbp]\centering\small\caption{P
 0.70 & -1.714 & 0.000 & -1.714\\\bottomrule\end{tabular}\end{table} \finans
 
 
-\exbox{Stomata (P.9)}{The stomatal opening is $g_s=1/[1+e^{-b(\psi_{\rm leaf}-\psi_{50})}]$. With steepness $b=3$ MPa$^{-1}$ (assumed), compute $g_s$ for $\psi_{\rm leaf}=-0.5,\dots,-2.5$ and three genotypes: $\psi_{50}=-1.5$ (standard), $-1.0$ (a water saver that closes early) and $-2.0$ (a spender).}\sol \givenline{\[g_s=1/[1+e^{-b(\psi_{\rm leaf}-\psi_{50})}]\]
-$b=3$ MPa$^{-1}$ ; $\psi_{\rm leaf}=-0.5,\dots,-2.5$ ; $\psi_{50}=-1.5$}\ans For the standard genotype at $-1.0$ MPa: \[g_s=1/(1+e^{-3(-1.0+1.5)})=1/(1+e^{-1.5})=0.818\]
+\exbox{Stomata (P.9)}{The stomatal opening is $g_s=1/[1+e^{-b(\psi_{\rm leaf}-\psi_{50})}]$. With steepness $b=3$ MPa$^{-1}$ (assumed), compute $g_s$ for $\psi_{\rm leaf}=-0.5,\dots,-2.5$ and three genotypes: $\psi_{50}=-1.5$ (standard), $-1.0$ (a water saver that closes early) and $-2.0$ (a spender).}\sol \givenline{$g_s=1/[1+e^{-b(\psi_{\rm leaf}-\psi_{50})}]$ ; $b=3$ MPa$^{-1}$ ; $\psi_{\rm leaf}=-0.5,\dots,-2.5$ ; $\psi_{50}=-1.5$}\ans For the standard genotype at $-1.0$ MPa: \[g_s=1/(1+e^{-3(-1.0+1.5)})=1/(1+e^{-1.5})=0.818\]
 At $\psi_{50}$ the opening is exactly 0.5. Table~\ref{tab:gs} lists all; at $-1.5$ MPa the water saver has $g_s=1/(1+e^{1.5})=0.182$ against $0.5$ for the standard genotype, so its transpiration demand is cut to $36$ per cent of the standard one at that potential, which saves water but also growth.\begin{table}[!htbp]\centering\small\caption{Stomatal opening of three genotypes.}\label{tab:gs}
 \begin{tabular}{lrrr}\toprule
 \hd{$\psi_{\rm leaf}$} & \hd{$\psi_{50}=-1.5$} & \hd{$\psi_{50}=-1.0$} & \hd{$\psi_{50}=-2.0$}\\\midrule
@@ -99,9 +98,7 @@ The results are in Table~\ref{tab:fr}. Water shortage raises the root share (up 
 1.0 & 0.50 & 0.50 & 0.102\\\bottomrule\end{tabular}\end{table} \finans
 
 
-\exbox{Soil strength and root elongation (P.14)}{Soil strength is $Q=0.5\,e^{4.5(\rho_b-1.3)}[1+(1-S)]$ (MPa) and the relative elongation is $e/e_0=1/[1+(Q/2.5)^3]$. Compute both for bulk densities $1.2$ to $1.7$ g cm$^{-3}$ at relative water content $S=0.9$ and $0.6$, and find the bulk density that halves the elongation at $S=0.6$.}\sol \givenline{$Q=0.5\,e^{4.5(\rho_b-1.3)}[1+(1-S)]$ ; $e/e_0=1/[1+(Q/2.5)^3]$ ; $S=0.9$ ; $S=0.6$}\ans For $\rho_b=1.5$, $S=0.6$: \[Q=0.5e^{0.9}(1.4)\ti{i}\]
-Substituting the values in equation \rfi{i},
-\[Q=0.5(2.4596)(1.4)=1.722\ \text{MPa}\]
+\exbox{Soil strength and root elongation (P.14)}{Soil strength is $Q=0.5\,e^{4.5(\rho_b-1.3)}[1+(1-S)]$ (MPa) and the relative elongation is $e/e_0=1/[1+(Q/2.5)^3]$. Compute both for bulk densities $1.2$ to $1.7$ g cm$^{-3}$ at relative water content $S=0.9$ and $0.6$, and find the bulk density that halves the elongation at $S=0.6$.}\sol \givenline{$Q=0.5\,e^{4.5(\rho_b-1.3)}[1+(1-S)]$ ; $e/e_0=1/[1+(Q/2.5)^3]$ ; $S=0.9$ ; $S=0.6$}\ans For $\rho_b=1.5$, $S=0.6$: \[Q=0.5e^{0.9}(1.4)=0.5(2.4596)(1.4)=1.722\ \text{MPa}\]
 \[e/e_0=1/(1+(0.6887)^3)=1/(1.3267)=0.754\]
 Table~\ref{tab:Q} lists the rest. Halving requires $Q=2.5$: $0.5e^{4.5(\rho_b-1.3)}(1.4)=2.5$, $e^{4.5(\rho_b-1.3)}=3.571$, \[\rho_b-1.3=\ln3.571/4.5=0.2831\]
 so $\rho_b=1.583$ g cm$^{-3}$. Drying the soil to $S=0.6$ from $0.9$ raises $Q$ by 27 per cent (factor $1.4/1.1$), as strength rises when the soil dries.\begin{table}[!htbp]\centering\small\caption{Soil strength and root elongation.}\label{tab:Q}

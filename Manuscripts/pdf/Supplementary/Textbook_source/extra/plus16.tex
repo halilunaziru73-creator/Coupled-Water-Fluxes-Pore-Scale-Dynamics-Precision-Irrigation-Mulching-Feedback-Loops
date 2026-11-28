@@ -30,7 +30,7 @@ For C$_3$ cereals RUE is about 2.5 to 3.0 g\,MJ$^{-1}$ of intercepted PAR, and f
 \foreach \x in {0.9,1.9,2.6}{\draw[vec] (\x,3.1)--(\x,2.55);}\foreach \x in {1.4,2.4}{\draw[vec] (\x,2.3)--(\x,1.75);}\draw[vec] (1.9,1.5)--(1.9,0.95);
 \draw[soil] (0,0) rectangle (3.5,0.4);
 \begin{scope}[xshift=5cm]
-\draw[axis] (0,0)--(3.6,0);\draw[axis] (0,0)--(0,4.4);\node[lab,below] at (1.8,-0.1) {$I/I_0$};\node[lab,rotate=90] at (-0.35,2.1) {cumulative $L$ (down)};
+\draw[axis] (0,0)--(3.6,0);\draw[axis] (0,0)--(0,4.4);\node[lab,below] at (1.8,-0.1) {$I/I_0$};\node[lab,rotate=90] at (-0.75,2.1) {cumulative $L$ (down)};
 \draw[crv,smooth,domain=0:4] plot ({3.3*exp(-0.6*\x)},{4-\x});
 \node[lab] at (2.6,3.3) {$e^{-kL}$};
 \end{scope}
@@ -56,7 +56,7 @@ The gross photosynthesis of a leaf rises linearly with light at low irradiance, 
 
 \begin{kfig}{Light-response curve of a leaf, $A=A_{\max}(1-e^{-\varepsilon I/A_{\max}})$: initial slope $\varepsilon$, saturation at $A_{\max}$; the shaded leaf (open circle) works on the linear part, the sunlit leaf (filled) near saturation.}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,4.0);
-\node[lab,below] at (3.3,-0.1) {absorbed light $I$ (W\,m$^{-2}$)};\node[lab,rotate=90] at (-0.45,2) {gross photosynthesis $A$};
+\node[lab,below] at (3.3,-0.55) {absorbed light $I$ (W\,m$^{-2}$)};\node[lab,rotate=90] at (-1.02,2) {gross photosynthesis $A$};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{3.3*(1-exp(-1.1*\x/3.3*1.8))});
 \draw[gd] (0,3.3)--(6.2,3.3);\node[lab,left] at (0,3.3) {$A_{\max}$};
 \draw[gd] (0,0)--(1.7,3.2);\node[lab] at (1.25,2.6) {$\varepsilon$};
@@ -108,7 +108,7 @@ where $Y_a$ and $Y_m$ are the actual and the maximum yield and $K_y$ the \kw{yie
 
 \begin{kfig}{The yield-response factor: relative yield loss against relative evapotranspiration deficit. A crop with $K_y>1$ loses more yield than water.}
 \draw[axis] (0,0)--(4.6,0);\draw[axis] (0,0)--(0,4.6);
-\node[lab,below] at (2.2,-0.1) {$1-ET_a/ET_m$};\node[lab,rotate=90] at (-0.45,2.2) {$1-Y_a/Y_m$};
+\node[lab,below] at (2.2,-0.1) {$1-ET_a/ET_m$};\node[lab,rotate=90] at (-0.75,2.2) {$1-Y_a/Y_m$};
 \draw[gd] (0,0)--(4.2,4.2);\node[lab] at (3.9,3.5) {$K_y=1$};
 \draw[crv] (0,0)--(3.4,4.25);\node[lab,left] at (3.0,4.1) {$K_y=1.25$};
 \draw[ln] (0,0)--(4.2,2.94);\node[lab] at (4.1,2.6) {$K_y=0.7$};

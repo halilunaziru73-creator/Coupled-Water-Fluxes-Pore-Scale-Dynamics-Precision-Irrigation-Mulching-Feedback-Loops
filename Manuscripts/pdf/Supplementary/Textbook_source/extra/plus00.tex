@@ -129,17 +129,15 @@ where $L_G$ is the length limited by gravity alone, $e_0$ the evaporation rate i
 \node[lab] at (1.6,4.3) {stage 1: evaporation at the surface};
 \begin{scope}[xshift=5.6cm]
 \draw[axis] (0,0)--(4.2,0);\draw[axis] (0,0)--(0,3.6);
-\node[lab,below] at (2.1,-0.15) {time $t$};\node[lab,rotate=90] at (-0.4,1.8) {cumulative evaporation};
+\node[lab,below] at (2.1,-0.55) {time $t$};\node[lab,rotate=90] at (-0.4,1.8) {cumulative evaporation};
 \draw[crv] (0,0)--(1.4,1.9);\draw[crv,smooth] plot coordinates {(1.4,1.9) (1.8,2.25) (2.3,2.55) (2.9,2.82) (3.6,3.08) (4.0,3.2)};
 \draw[gd] (1.4,0)--(1.4,1.9);\node[lab,below] at (1.4,0) {$t_1$};
-\node[lab,rotate=52] at (0.55,1.05) {stage 1};\node[lab] at (3.0,2.45) {stage 2, $\propto\sqrt t$};
+\node[lab,right] at (0.8,0.65) {stage 1};\node[lab] at (3.0,2.45) {stage 2, $\propto\sqrt t$};
 \end{scope}
 \end{kfig}
 
 \exbox{Characteristic length of a sandy loam}{In a sandy loam the connection to the surface is made by pores of radius $r_s=20\ \mu$m, while the bulk of the water drains from pores of $r_l=200\ \mu$m. Find the length $L_G$ limited by gravity. If the stage-1 rate is $e_0=5$ mm\,d$^{-1}$ and the effective conductivity of the path $K_{\mathrm{eff}}=20$ mm\,d$^{-1}$, find $L_C$ and the water that can evaporate in stage 1 if the large pores hold 0.15 m$^3$\,m$^{-3}$.}\sol
-\givenline{\[r_s=20\ \mu\text{m}=2\times10^{-5}\ \text{m}\]
-\[r_l=200\ \mu\text{m}=2\times10^{-4}\ \text{m}\]
-$e_0=5$ mm\,d$^{-1}$ ; $K_{\mathrm{eff}}=20$ mm\,d$^{-1}$ ; drainable porosity of the large pores $=0.15$}
+\givenline{$r_s=20\ \mu\text{m}=2\times10^{-5}$ m ; $r_l=200\ \mu\text{m}=2\times10^{-4}$ m ; $e_0=5$ mm\,d$^{-1}$ ; $K_{\mathrm{eff}}=20$ mm\,d$^{-1}$ ; drainable porosity of the large pores $=0.15$}
 \sh{Length limited by gravity}
 \wkt\ the characteristic length limited by gravity alone is (Equation~\ref{eq:pg-lg})
 \[L_G=\frac{2\gamma}{\rho_w\,g}\Bigl(\frac1{r_s}-\frac1{r_l}\Bigr)\ti{i}\]

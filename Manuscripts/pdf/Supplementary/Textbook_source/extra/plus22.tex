@@ -9,11 +9,11 @@ A model experiment is designed like a field trial. The \kw{factors} are the inpu
 
 \begin{kfig}{Two designs for two factors. Left: a full factorial of $3\times3$ levels (9 runs). Right: a Latin hypercube of 6 runs, one in each row and each column of the strata.}
 \draw[ln] (0,0) rectangle (3,3);\foreach \x in {0.5,1.5,2.5}{\foreach \y in {0.5,1.5,2.5}{\fill[khmag] (\x,\y) circle (0.09);}}
-\node[lab,below] at (1.5,-0.1) {factor 1};\node[lab,rotate=90] at (-0.3,1.5) {factor 2};\node[lab,above] at (1.5,3.05) {full factorial};
+\node[lab,below] at (1.5,-0.55) {factor 1};\node[lab,rotate=90] at (-0.75,1.5) {factor 2};\node[lab,above] at (1.5,3.05) {full factorial};
 \begin{scope}[xshift=4.5cm]
 \draw[ln] (0,0) rectangle (3,3);\foreach \i in {0.5,1,...,2.5}{\draw[thin ln,dashed] (\i,0)--(\i,3);\draw[thin ln,dashed] (0,\i)--(3,\i);}
 \foreach \x/\y in {0.3/1.7,0.8/0.2,1.2/2.8,1.7/1.1,2.3/0.6,2.7/2.2}{\fill[khmag] (\x,\y) circle (0.09);}
-\node[lab,below] at (1.5,-0.1) {factor 1};\node[lab,above] at (1.5,3.05) {Latin hypercube};
+\node[lab,below] at (1.5,-0.55) {factor 1};\node[lab,above] at (1.5,3.05) {Latin hypercube};
 \end{scope}
 \end{kfig}
 

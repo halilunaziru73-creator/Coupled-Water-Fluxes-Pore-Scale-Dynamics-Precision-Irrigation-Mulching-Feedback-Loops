@@ -30,14 +30,14 @@ where $P_g$ is the vacuum read on the gauge. A tensiometer works only up to abou
 \draw[soil] (-2.6,-4.2) rectangle (2.6,0);\draw[ln] (-2.6,0)--(2.6,0);
 \fill[white] (-0.25,-3.6) rectangle (0.25,1.2);\draw[ln] (-0.25,-3.6)--(-0.25,1.2);\draw[ln] (0.25,-3.6)--(0.25,1.2);
 \fill[khcyan!25] (-0.23,-3.6) rectangle (0.23,1.15);
-\draw[ln,fill=khsalmon!20] (0,-3.85) ellipse (0.36 and 0.42);\node[lab,right] at (0.45,-3.9) {porous cup};
+\draw[ln,fill=khsalmon!20] (0,-3.85) ellipse (0.36 and 0.42);\node[lab,right] at (0.65,-3.85) {porous cup};
 \draw[ln,fill=white] (0,1.65) circle (0.48);\draw[vec] (0,1.65)--(0.28,1.92);\node[lab,right] at (0.55,1.65) {vacuum gauge $P_g$};
 \draw[<->,ln] (-0.7,1.2)--(-0.7,-3.85);\node[lab,left] at (-0.75,-1.3) {$z_g$};
 \foreach \x/\y in {-1.6/-3.4,1.5/-3.0,1.9/-4.0,-1.9/-2.2}{\fill[khcyan!40] (\x,\y) circle (0.12);}
 \end{kfig}
 
 \exbox{The suction at the cup}{The gauge of a tensiometer reads a vacuum of 45 kPa. The gauge is 50 cm above the centre of the cup. Find the matric suction at the cup. Has a trigger of 300 cm been reached?}\sol \givenline{$P_g=45$ kPa ; $z_g=50$ cm}
-\par\noindent $P_g/(\rho_wg)=45\,000/9810=4.59$ m $=459$ cm. From Equation~\ref{eq:swtens}, $h=459-50=409$ cm.\finans
+\par\noindent $P_g/(\rho_wg)=45\,000/9810=4.59\ \text{m}=459\ \text{cm}$. From Equation~\ref{eq:swtens}, $h=459-50=409\ \text{cm}$.\finans
 \par\noindent The suction at the cup exceeds 300 cm, so the trigger has been reached; reading the gauge without the correction for $z_g$ would overstate the suction by 50 cm.
 '''
 # ------------------------------------------------------------------ 02 flow, roots
@@ -65,7 +65,7 @@ The uptake of Equation~(\ref{eq:dm-feddes}) is reduced by the factor $\alpha_s(h
 
 \begin{kfig}{The stress-reduction function of root uptake (Feddes): no uptake in a saturated soil and at the wilting point, full uptake between $h_2$ and $h_3$; $h_3$ is lower at high demand (dashed).}
 \draw[axis] (0,0)--(7.2,0);\draw[axis] (0,0)--(0,2.8);
-\node[lab,below] at (3.6,-0.5) {suction $h$ (log scale)};\node[lab,rotate=90] at (-0.4,1.2) {$\alpha_s$};
+\node[lab,below] at (3.6,-0.5) {suction $h$ (log scale)};\node[lab,rotate=90] at (-0.86,1.2) {$\alpha_s$};
 \draw[crv] (0.2,0)--(0.9,2.2)--(3.4,2.2)--(6.6,0);\draw[gd] (2.5,2.2)--(6.6,0);
 \foreach \x/\t in {0.2/h_1,0.9/h_2,3.4/h_3,6.6/h_4}{\draw[ln] (\x,0)--(\x,-0.1);\node[lab,below] at (\x,-0.1) {$\t$};}
 \node[lab,left] at (0,2.2) {1};\node[lab] at (2.3,2.5) {high demand};
@@ -120,7 +120,7 @@ A model is compared with a reference (measurements, or a more complete model) on
 where $s_P$ and $s_O$ are the standard deviations and $r$ the correlation. The first term is the bias, the second the error of scale and the third the scatter that no linear correction can remove.
 
 \begin{kfig}{The 1:1 plot: a biased model (left), a model with a scale error (centre) and a scattered but unbiased model (right).}
-\foreach \s/\lab in {0/bias,3.2/scale,6.4/scatter}{\begin{scope}[xshift=\s cm]\draw[axis] (0,0)--(2.6,0);\draw[axis] (0,0)--(0,2.6);\draw[gd] (0,0)--(2.4,2.4);\node[lab,below] at (1.2,-0.05) {observed};\node[lab,above] at (1.2,2.6) {\lab};\end{scope}}
+\foreach \s/\lab in {0/bias,3.2/scale,6.4/scatter}{\begin{scope}[xshift=\s cm]\draw[axis] (0,0)--(2.6,0);\draw[axis] (0,0)--(0,2.6);\draw[gd] (0,0)--(2.4,2.4);\node[lab,below] at (1.2,-0.55) {observed};\node[lab,above] at (1.2,2.6) {\lab};\end{scope}}
 \foreach \x in {0.3,0.7,1.1,1.5,1.9}{\fill[khmag] (\x,\x+0.4) circle (0.06);\fill[khmag] (3.2+\x,{0.25+0.55*\x}) circle (0.06);}
 \foreach \x/\d in {0.3/0.25,0.6/-0.3,0.9/0.35,1.2/-0.25,1.5/0.3,1.8/-0.35,2.1/0.15}{\fill[khmag] (6.4+\x,\x+\d) circle (0.06);}
 \end{kfig}
@@ -139,7 +139,7 @@ where $L_{ini}$ and $L_{dev}$ are the lengths of the initial and the development
 
 \begin{kfig}{The crop coefficient curve of FAO-56: four stages, with $K_{c,ini}$, $K_{c,mid}$ and $K_{c,end}$ joined by straight lines.}
 \draw[axis] (0,0)--(7.4,0);\draw[axis] (0,0)--(0,3.2);
-\node[lab,below] at (3.6,-0.45) {days after sowing};\node[lab,rotate=90] at (-0.5,1.5) {$K_c$};
+\node[lab,below] at (3.6,-0.45) {days after sowing};\node[lab,rotate=90] at (-1.66,1.5) {$K_c$};
 \draw[crv] (0,0.75)--(1.2,0.75)--(3.0,2.6)--(5.4,2.6)--(6.9,0.9);
 \foreach \x/\t in {0.6/ini,2.1/dev,4.2/mid,6.15/late}{\node[lab] at (\x,3.05) {\t};}
 \foreach \x in {1.2,3.0,5.4}{\draw[gd] (\x,0)--(\x,2.9);}
@@ -155,7 +155,7 @@ When the depletion of the root zone $D_r$ exceeds the readily available water, t
 
 \begin{kfig}{The water stress coefficient against the depletion of the root zone: no stress until the readily available water $p\,\TAW$ is used, then a linear fall to zero at $\TAW$.}
 \draw[axis] (0,0)--(6.4,0);\draw[axis] (0,0)--(0,2.8);
-\node[lab,below] at (3.0,-0.45) {depletion $D_r$};\node[lab,rotate=90] at (-0.4,1.2) {$K_s$};
+\node[lab,below] at (3.0,-0.45) {depletion $D_r$};\node[lab,rotate=90] at (-0.86,1.2) {$K_s$};
 \draw[crv] (0,2.2)--(2.8,2.2)--(5.8,0);\draw[gd] (2.8,0)--(2.8,2.2);
 \node[lab,below] at (2.8,0) {$p\,\TAW$};\node[lab,below] at (5.8,0) {$\TAW$};\node[lab,left] at (0,2.2) {1};
 \end{kfig}
@@ -174,7 +174,7 @@ The total head of water in a pipe is the sum of the elevation $z$, the pressure 
 \draw[crv] (0,3.4)--(7,2.0);\draw[gd] (0,3.0)--(7,1.6);
 \node[lab,right] at (7,2.0) {EGL};\node[lab,right] at (7,1.6) {HGL};
 \draw[<->,ln] (1.5,0.15)--(1.5,2.7);\node[lab,right] at (1.5,1.5) {$p/\rho_wg$};
-\draw[<->,ln] (2.5,2.5)--(2.5,2.9);\node[lab,right] at (2.55,2.75) {$v^2/2g$};
+\draw[<->,ln] (2.5,2.5)--(2.5,2.9);\node[lab,above] at (2.5,3.45) {$v^2/2g$};\draw[thin ln] (2.5,2.9)--(2.5,3.45);
 \draw[ln] (0,3.4)--(7,3.4);\draw[<->,ln] (6.5,3.4)--(6.5,2.1);\node[lab,left] at (6.45,2.8) {$h_f$};
 \draw[ln] (-0.3,-0.6)--(7.3,-0.6);\node[lab,below] at (0.3,-0.6) {datum};
 \end{kfig}
@@ -185,7 +185,7 @@ The cumulative infiltration of a soil after an opportunity time $\tau$ is often 
 
 \begin{kfig}{The Kostiakov intake curve $Z=k\tau^a$: the infiltration rate is high at first and falls with time; the time to infiltrate the required depth is read from the curve.}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.4);
-\node[lab,below] at (3.2,-0.1) {opportunity time $\tau$};\node[lab,rotate=90] at (-0.4,1.6) {cumulative intake $Z$};
+\node[lab,below] at (3.2,-0.55) {opportunity time $\tau$};\node[lab,rotate=90] at (-1.34,1.6) {cumulative intake $Z$};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{1.25*\x^0.55});
 \draw[gd] (0,2.6)--(3.78,2.6)--(3.78,0);\node[lab,left] at (0,2.6) {$Z_{\mathrm{req}}$};\node[lab,below] at (3.78,0) {$\tau_{\mathrm{req}}$};
 \end{kfig}
@@ -247,7 +247,7 @@ where $\phi_0$ is the porosity just after tillage and $\phi_c$ the consolidated 
 
 \begin{kfig}{Porosity of a tilled layer after tillage: an exponential return towards the consolidated porosity $\phi_c$ with time constant $\tau_c$.}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.2);
-\node[lab,below] at (3.2,-0.1) {days after tillage};\node[lab,rotate=90] at (-0.4,1.5) {porosity $\phi$};
+\node[lab,below] at (3.2,-0.55) {days after tillage};\node[lab,rotate=90] at (-1.02,1.5) {porosity $\phi$};
 \draw[crv,smooth,domain=0:6.3] plot (\x,{1.0+1.9*exp(-\x/1.6)});
 \draw[gd] (0,1.0)--(6.3,1.0);\node[lab,left] at (0,1.0) {$\phi_c$};\node[lab,left] at (0,2.9) {$\phi_0$};
 \draw[gd] (1.6,0)--(1.6,1.70);\node[lab,below] at (1.6,0) {$\tau_c$};
@@ -310,7 +310,7 @@ Water advances down the field and later recedes after the inflow is cut off. At 
 
 \begin{kfig}{Advance and recession curves of a surface irrigation: the vertical distance between them is the opportunity time $\tau(x)$, which sets the infiltrated depth.}
 \draw[axis] (0,0)--(6.8,0);\draw[axis] (0,0)--(0,4.2);
-\node[lab,below] at (3.2,-0.1) {distance along the field $x$};\node[lab,rotate=90] at (-0.4,2) {time $t$};
+\node[lab,below] at (3.2,-0.55) {distance along the field $x$};\node[lab,rotate=90] at (-1.82,2) {time $t$};
 \draw[crv,smooth] plot coordinates {(0,0) (1.5,0.45) (3,1.05) (4.5,1.75) (6.2,2.6)};\node[lab] at (5.2,1.75) {advance};
 \draw[ln,smooth] plot coordinates {(0,3.2) (2,3.4) (4,3.6) (6.2,3.8)};\node[lab,above] at (3,3.5) {recession};
 \draw[<->,ln] (3,1.05)--(3,3.5);\node[lab,right] at (3,2.3) {$\tau(x)$};\draw[gd] (0,3.0)--(0.6,3.0);\node[lab,left] at (0,3.0) {cut-off};
@@ -327,7 +327,7 @@ Below a dripper, water spreads sideways by capillarity and downwards by gravity.
 
 \begin{kfig}{Wetted bulbs under a dripper: wide and shallow in a fine soil (left), narrow and deep in a coarse soil (right).}
 \draw[soil] (-6.2,-3.4) rectangle (6.2,0);\draw[ln] (-6.2,0)--(6.2,0);
-\fill[wtr,opacity=0.6] (-3.1,0) ellipse (2.2 and 1.4);\fill[wtr,opacity=0.6] (3.1,0) ellipse (1.1 and 2.8);
+\begin{scope}\clip (-6.2,-3.4) rectangle (6.2,0);\fill[wtr,opacity=0.6] (-3.1,0) ellipse (2.2 and 1.4);\fill[wtr,opacity=0.6] (3.1,0) ellipse (1.1 and 2.8);\end{scope}
 \fill[khmag] (-3.1,0.12) circle (0.1);\fill[khmag] (3.1,0.12) circle (0.1);
 \node[lab,above] at (-3.1,0.25) {fine soil};\node[lab,above] at (3.1,0.25) {coarse soil};
 \end{kfig}
@@ -337,7 +337,7 @@ The pressure along a lateral is the inlet head less the friction loss accumulate
 
 \begin{kfig}{Pressure head along a lateral: on level ground it falls by friction (solid); downhill the elevation gain balances part of the loss (dashed).}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.4);
-\node[lab,below] at (3.2,-0.1) {distance along the lateral};\node[lab,rotate=90] at (-0.4,1.6) {pressure head};
+\node[lab,below] at (3.2,-0.55) {distance along the lateral};\node[lab,rotate=90] at (-0.75,1.6) {pressure head};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{3.0-1.4*(1-(1-\x/6.2)^2.852)});\draw[gd,smooth,domain=0:6.2] plot (\x,{3.0-1.4*(1-(1-\x/6.2)^2.852)+0.2*\x});
 \node[lab] at (5.4,1.4) {level};\node[lab] at (5.4,2.75) {downhill};
 \end{kfig}
@@ -352,7 +352,7 @@ A single sprinkler wets a circle with a depth that falls from the centre outward
 
 \begin{kfig}{Overlap of two triangular patterns of application depth: at a spacing $S$ near the wetted radius the sum (thick) is nearly uniform.}
 \draw[axis] (0,0)--(7.2,0);\draw[axis] (0,0)--(0,3.2);
-\node[lab,below] at (3.5,-0.45) {distance};\node[lab,rotate=90] at (-0.4,1.4) {depth};
+\node[lab,below] at (3.5,-0.45) {distance};\node[lab,rotate=90] at (-0.75,1.4) {depth};
 \draw[ln] (0,2.0)--(4.0,0);\draw[ln] (2.8,0)--(6.8,2.0);
 \draw[crv,line width=1.2pt] (0,2.0)--(2.8,0.6)--(4.0,0.6)--(6.8,2.0);
 \fill[khmag] (0,0) circle (0.08);\fill[khmag] (6.8,0) circle (0.08);\node[lab,below] at (0,0) {sprinkler};\node[lab,below] at (6.8,0) {sprinkler};
@@ -393,7 +393,7 @@ where $D=d_e+h/2$ is the mean thickness of the flow region and $\mu$ the drainab
 
 \begin{kfig}{The falling water table between drains after a heavy rain (Glover--Dumm): the midway head decays exponentially with the reaction factor $\alpha$.}
 \draw[axis] (0,0)--(6.4,0);\draw[axis] (0,0)--(0,3.2);
-\node[lab,below] at (3.1,-0.1) {time $t$};\node[lab,rotate=90] at (-0.4,1.4) {$h_t/h_0$};
+\node[lab,below] at (3.1,-0.55) {time $t$};\node[lab,rotate=90] at (-1.18,1.4) {$h_t/h_0$};
 \draw[crv,smooth,domain=0.35:6.1] plot (\x,{2.8*1.16*exp(-0.5*\x)});\draw[gd] (0,1.4)--(1.68,1.4)--(1.68,0);
 \node[lab,left] at (0,1.4) {0.5};\node[lab,left] at (0,2.8) {1};\node[lab,below] at (1.68,0) {$t_{1/2}$};
 \end{kfig}

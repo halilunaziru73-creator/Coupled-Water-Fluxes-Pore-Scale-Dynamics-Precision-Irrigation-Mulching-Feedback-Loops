@@ -162,7 +162,7 @@ The flux falls exponentially with the depth of the water table: lowering the tab
 \node[lab] at (2,4.3) {root zone};
 \draw[<->,ln] (-0.4,0.9)--(-0.4,4);\node[lab,left] at (-0.4,2.4) {$L$};
 \begin{scope}[xshift=5.6cm]
-\draw[axis] (0,0)--(3.6,0);\draw[axis] (0,0)--(0,3.6);\node[lab,below] at (1.8,-0.1) {depth $L$};\node[lab,rotate=90] at (-0.35,1.8) {$q_{\max}$};
+\draw[axis] (0,0)--(3.6,0);\draw[axis] (0,0)--(0,3.6);\node[lab,below] at (1.8,-0.55) {depth $L$};\node[lab,rotate=90] at (-0.86,1.8) {$q_{\max}$};
 \draw[crv,smooth,domain=0.35:3.4] plot (\x,{3.3*exp(-1.4*(\x-0.35))});
 \end{scope}
 \end{kfig}

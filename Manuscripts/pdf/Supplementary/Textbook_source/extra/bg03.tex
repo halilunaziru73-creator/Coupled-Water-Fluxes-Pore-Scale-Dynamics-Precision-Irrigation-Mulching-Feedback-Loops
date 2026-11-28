@@ -52,21 +52,11 @@ An irrigation millimetre does not all go to the crop. Written against a rainfed 
 
 where $\eta_D$ is the saturation level of the drained share and $d_D$ the dose scale. The law is a fit to the ensemble, not a derivation; its use is to choose a dose that keeps drainage low.
 
-\exbox{Drained share against dose}{A soil with $\eta_D=0.45$ and $d_D=9$ mm gives the dose law. Find the drained share at doses of 5, 10, 15, 20 and 30 mm per event, and the dose at which half of the saturation level is reached.}\sol \givenline{$\eta_D=0.45$ ; $d_D=9$ mm gives}\ans $d=5$: \[\phi_D=0.45(1-e^{-5/9})\ti{i}\]
-Substituting the values in equation \rfi{i},
-\[\phi_D=0.192\]
-$d=10$: \[\phi_D=0.45(1-e^{-10/9})\ti{ii}\]
-Substituting the values in equation \rfi{ii},
-\[\phi_D=0.302\]
-$d=15$: \[\phi_D=0.45(1-e^{-15/9})\ti{iii}\]
-Substituting the values in equation \rfi{iii},
-\[\phi_D=0.365\]
-$d=20$: \[\phi_D=0.45(1-e^{-20/9})\ti{iv}\]
-Substituting the values in equation \rfi{iv},
-\[\phi_D=0.401\]
-$d=30$: \[\phi_D=0.45(1-e^{-30/9})\ti{v}\]
-Substituting the values in equation \rfi{v},
-\[\phi_D=0.434\]
+\exbox{Drained share against dose}{A soil with $\eta_D=0.45$ and $d_D=9$ mm gives the dose law. Find the drained share at doses of 5, 10, 15, 20 and 30 mm per event, and the dose at which half of the saturation level is reached.}\sol \givenline{$\eta_D=0.45$ ; $d_D=9$ mm gives}\ans $d=5$: \[\phi_D=0.45(1-e^{-5/9})=0.192\]
+$d=10$: \[\phi_D=0.45(1-e^{-10/9})=0.302\]
+$d=15$: \[\phi_D=0.45(1-e^{-15/9})=0.365\]
+$d=20$: \[\phi_D=0.45(1-e^{-20/9})=0.401\]
+$d=30$: \[\phi_D=0.45(1-e^{-30/9})=0.434\]
 Half of saturation: $1-e^{-d/9}=0.5$, $d=9\ln2=6.2$ mm \ans Doses below about 6 mm lose less than a third of the saturation level to drainage, so frequent small doses are efficient in this soil; a 30 mm dose loses almost the full 0.45. \finans
 
 \section{Hydraulic memory}

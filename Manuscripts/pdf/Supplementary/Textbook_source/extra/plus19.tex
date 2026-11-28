@@ -12,7 +12,7 @@ Every figure of this atlas is a compressed argument. Read it in the same six ste
 
 \begin{kfig}{The anatomy of a figure of the atlas: axes with units (here logarithmic on $x$), data points with error bars, a fitted law (solid), a reference line (dashed), and the legend that names the series.}
 \draw[axis] (0,0)--(7,0);\draw[axis] (0,0)--(0,4.2);
-\node[lab,below] at (3.4,-0.55) {cause, with unit (log scale)};\node[lab,rotate=90] at (-0.85,2.0) {effect, with unit};
+\node[lab,below] at (3.4,-0.55) {cause, with unit (log scale)};\node[lab,rotate=90] at (-0.75,2.0) {effect, with unit};
 \foreach \x/\t in {0.4/1,2.2/10,4.0/100,5.8/1000}{\draw[ln] (\x,0)--(\x,-0.1);\node[lab,below] at (\x,-0.1) {\t};}
 \draw[crv,smooth,domain=0:6.6] plot (\x,{0.2+3.5/(1+exp(-1.6*(\x-3.4)))});
 \foreach \x/\y/\e in {0.8/0.35/0.15,1.9/0.55/0.2,2.7/1.2/0.3,3.3/1.9/0.35,4.1/2.8/0.3,5.0/3.35/0.2,6.0/3.6/0.15}{\draw[ln] (\x,\y-\e)--(\x,\y+\e);\fill[khmag] (\x,\y) circle (0.07);}
@@ -27,7 +27,7 @@ The law states that drainage and the other sinks (transpiration, evaporation) co
 
 \begin{kfig}{The rate-competition law: the memory fate of drainage against the saturated conductivity (log scale). At $K_s=q^*$ the share is one half.}
 \draw[axis] (0,0)--(6.8,0);\draw[axis] (0,0)--(0,4.0);
-\node[lab,below] at (3.3,-0.55) {$K_s$ (cm\,d$^{-1}$)};\node[lab,rotate=90] at (-0.7,1.8) {$\phi_D$};
+\node[lab,below] at (3.3,-0.55) {$K_s$ (cm\,d$^{-1}$)};\node[lab,rotate=90] at (-1.20,1.8) {$\phi_D$};
 \foreach \x/\t in {0/0.1,1.6/1,3.2/10,4.8/100,6.4/1000}{\draw[ln] (\x,0)--(\x,-0.1);\node[lab,below] at (\x,-0.1) {\t};}
 \foreach \y/\t in {0/0,1.75/0.5,3.5/1}{\draw[ln] (0,\y)--(-0.1,\y);\node[lab,left] at (-0.1,\y) {\t};}
 \draw[crv,smooth,domain=0:6.6,samples=60] plot (\x,{3.5/(1+10^((ln(71.5)/ln(10)+1)-\x/1.6))});

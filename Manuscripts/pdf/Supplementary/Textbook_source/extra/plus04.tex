@@ -5,7 +5,7 @@ A model is compared with a reference (measurements, or a more complete model) on
 where $s_P$ and $s_O$ are the standard deviations and $r$ the correlation. The first term is the bias, the second the error of scale and the third the scatter that no linear correction can remove.
 
 \begin{kfig}{The 1:1 plot: a biased model (left), a model with a scale error (centre) and a scattered but unbiased model (right).}
-\foreach \s/\lab in {0/bias,3.2/scale,6.4/scatter}{\begin{scope}[xshift=\s cm]\draw[axis] (0,0)--(2.6,0);\draw[axis] (0,0)--(0,2.6);\draw[gd] (0,0)--(2.4,2.4);\node[lab,below] at (1.2,-0.05) {observed};\node[lab,above] at (1.2,2.6) {\lab};\end{scope}}
+\foreach \s/\lab in {0/bias,3.2/scale,6.4/scatter}{\begin{scope}[xshift=\s cm]\draw[axis] (0,0)--(2.6,0);\draw[axis] (0,0)--(0,2.6);\draw[gd] (0,0)--(2.4,2.4);\node[lab,below] at (1.2,-0.55) {observed};\node[lab,above] at (1.2,2.6) {\lab};\end{scope}}
 \foreach \x in {0.3,0.7,1.1,1.5,1.9}{\fill[khmag] (\x,\x+0.4) circle (0.06);\fill[khmag] (3.2+\x,{0.25+0.55*\x}) circle (0.06);}
 \foreach \x/\d in {0.3/0.25,0.6/-0.3,0.9/0.35,1.2/-0.25,1.5/0.3,1.8/-0.35,2.1/0.15}{\fill[khmag] (6.4+\x,\x+\d) circle (0.06);}
 \end{kfig}

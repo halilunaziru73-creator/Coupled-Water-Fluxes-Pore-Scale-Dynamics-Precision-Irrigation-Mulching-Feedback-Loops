@@ -6,7 +6,7 @@ Idempotent: a converted equation is already a display and is not seen again."""
 import re, os, sys, glob
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 END = re.compile(r'\\exbox|\\section|\\subsection|\\banner|\\backhead|\\dykband|\\chapter|\\begin\{kfig\}|\\fig\{|\\appfig|\\begin\{figure\}|\\begin\{table\}|\\begin\{keybox\}|\\begin\{daisybox\}|\\subhd\{')
-SKIP = re.compile(r'\\begin\{(tabular|longtable|table|enumerate|itemize|align|equation|array|cases|minipage)\}.*?\\end\{\1\}|\\givenline\{(?:[^{}]|\{[^{}]*\})*\}|\\\[.*?\\\]|\$\$.*?\$\$', re.S)
+SKIP = re.compile(r'\\begin\{(tabular|longtable|table|enumerate|itemize|align|equation|array|cases|minipage)\}.*?\\end\{\1\}|\\givenline\{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}|\\\[.*?\\\]|\$\$.*?\$\$', re.S)
 INL = re.compile(r'(?<![\\$])\$([^$]+?)\$(?!\$)')
 
 def convert_solution(s):

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from khstyle import END
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx']
-STRIP = re.compile(r'\\text\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\(?:times|cdot|frac|dfrac|tfrac|sqrt|exp|ln|log|left|right|Bigl|Bigr|bigl|bigr|Big|big|max|min|quad|qquad|dots|ldots|pi|circ|mathrm|rm|operatorname|displaystyle)(?![A-Za-z])|\\[,;:! ]|\^\{?[-\d.]+\}?|_\{?[\d]+\}?')
+STRIP = re.compile(r'\\text\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\(?:times|cdot|frac|dfrac|tfrac|sqrt|exp|ln|log|left|right|Bigl|Bigr|bigl|bigr|Big|big|max|min|quad|qquad|dots|ldots|pi|circ|mathrm|rm|operatorname|displaystyle)(?![A-Za-z])|\\[,;:! ]|\be\^\{?[-\d.\\times]+\}?|e\^|\^\{?[-\d.]+\}?|_\{?[\d]+\}?')
 
 def parts(x):
     out, d, cur = [], 0, ''

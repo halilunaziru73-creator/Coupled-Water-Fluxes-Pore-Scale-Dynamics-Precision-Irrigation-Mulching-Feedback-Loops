@@ -8,7 +8,7 @@ The total head of water in a pipe is the sum of the elevation $z$, the pressure 
 \draw[crv] (0,3.4)--(7,2.0);\draw[gd] (0,3.0)--(7,1.6);
 \node[lab,right] at (7,2.0) {EGL};\node[lab,right] at (7,1.6) {HGL};
 \draw[<->,ln] (1.5,0.15)--(1.5,2.7);\node[lab,right] at (1.5,1.5) {$p/\rho_wg$};
-\draw[<->,ln] (2.5,2.5)--(2.5,2.9);\node[lab,right] at (2.55,2.75) {$v^2/2g$};
+\draw[<->,ln] (2.5,2.5)--(2.5,2.9);\node[lab,above] at (2.5,3.45) {$v^2/2g$};\draw[thin ln] (2.5,2.9)--(2.5,3.45);
 \draw[ln] (0,3.4)--(7,3.4);\draw[<->,ln] (6.5,3.4)--(6.5,2.1);\node[lab,left] at (6.45,2.8) {$h_f$};
 \draw[ln] (-0.3,-0.6)--(7.3,-0.6);\node[lab,below] at (0.3,-0.6) {datum};
 \end{kfig}
@@ -19,7 +19,7 @@ The cumulative infiltration of a soil after an opportunity time $\tau$ is often 
 
 \begin{kfig}{The Kostiakov intake curve $Z=k\tau^a$: the infiltration rate is high at first and falls with time; the time to infiltrate the required depth is read from the curve.}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.4);
-\node[lab,below] at (3.2,-0.1) {opportunity time $\tau$};\node[lab,rotate=90] at (-0.4,1.6) {cumulative intake $Z$};
+\node[lab,below] at (3.2,-0.55) {opportunity time $\tau$};\node[lab,rotate=90] at (-1.34,1.6) {cumulative intake $Z$};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{1.25*\x^0.55});
 \draw[gd] (0,2.6)--(3.78,2.6)--(3.78,0);\node[lab,left] at (0,2.6) {$Z_{\mathrm{req}}$};\node[lab,below] at (3.78,0) {$\tau_{\mathrm{req}}$};
 \end{kfig}

@@ -4,7 +4,7 @@ Below a dripper, water spreads sideways by capillarity and downwards by gravity.
 
 \begin{kfig}{Wetted bulbs under a dripper: wide and shallow in a fine soil (left), narrow and deep in a coarse soil (right).}
 \draw[soil] (-6.2,-3.4) rectangle (6.2,0);\draw[ln] (-6.2,0)--(6.2,0);
-\fill[wtr,opacity=0.6] (-3.1,0) ellipse (2.2 and 1.4);\fill[wtr,opacity=0.6] (3.1,0) ellipse (1.1 and 2.8);
+\begin{scope}\clip (-6.2,-3.4) rectangle (6.2,0);\fill[wtr,opacity=0.6] (-3.1,0) ellipse (2.2 and 1.4);\fill[wtr,opacity=0.6] (3.1,0) ellipse (1.1 and 2.8);\end{scope}
 \fill[khmag] (-3.1,0.12) circle (0.1);\fill[khmag] (3.1,0.12) circle (0.1);
 \node[lab,above] at (-3.1,0.25) {fine soil};\node[lab,above] at (3.1,0.25) {coarse soil};
 \end{kfig}
@@ -14,7 +14,7 @@ The pressure along a lateral is the inlet head less the friction loss accumulate
 
 \begin{kfig}{Pressure head along a lateral: on level ground it falls by friction (solid); downhill the elevation gain balances part of the loss (dashed).}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.4);
-\node[lab,below] at (3.2,-0.1) {distance along the lateral};\node[lab,rotate=90] at (-0.4,1.6) {pressure head};
+\node[lab,below] at (3.2,-0.55) {distance along the lateral};\node[lab,rotate=90] at (-0.75,1.6) {pressure head};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{3.0-1.4*(1-(1-\x/6.2)^2.852)});\draw[gd,smooth,domain=0:6.2] plot (\x,{3.0-1.4*(1-(1-\x/6.2)^2.852)+0.2*\x});
 \node[lab] at (5.4,1.4) {level};\node[lab] at (5.4,2.75) {downhill};
 \end{kfig}

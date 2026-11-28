@@ -6,7 +6,7 @@ where $L_{ini}$ and $L_{dev}$ are the lengths of the initial and the development
 
 \begin{kfig}{The crop coefficient curve of FAO-56: four stages, with $K_{c,ini}$, $K_{c,mid}$ and $K_{c,end}$ joined by straight lines.}
 \draw[axis] (0,0)--(7.4,0);\draw[axis] (0,0)--(0,3.2);
-\node[lab,below] at (3.6,-0.45) {days after sowing};\node[lab,rotate=90] at (-0.5,1.5) {$K_c$};
+\node[lab,below] at (3.6,-0.45) {days after sowing};\node[lab,rotate=90] at (-1.66,1.5) {$K_c$};
 \draw[crv] (0,0.75)--(1.2,0.75)--(3.0,2.6)--(5.4,2.6)--(6.9,0.9);
 \foreach \x/\t in {0.6/ini,2.1/dev,4.2/mid,6.15/late}{\node[lab] at (\x,3.05) {\t};}
 \foreach \x in {1.2,3.0,5.4}{\draw[gd] (\x,0)--(\x,2.9);}
@@ -22,7 +22,7 @@ When the depletion of the root zone $D_r$ exceeds the readily available water, t
 
 \begin{kfig}{The water stress coefficient against the depletion of the root zone: no stress until the readily available water $p\,\TAW$ is used, then a linear fall to zero at $\TAW$.}
 \draw[axis] (0,0)--(6.4,0);\draw[axis] (0,0)--(0,2.8);
-\node[lab,below] at (3.0,-0.45) {depletion $D_r$};\node[lab,rotate=90] at (-0.4,1.2) {$K_s$};
+\node[lab,below] at (3.0,-0.45) {depletion $D_r$};\node[lab,rotate=90] at (-0.86,1.2) {$K_s$};
 \draw[crv] (0,2.2)--(2.8,2.2)--(5.8,0);\draw[gd] (2.8,0)--(2.8,2.2);
 \node[lab,below] at (2.8,0) {$p\,\TAW$};\node[lab,below] at (5.8,0) {$\TAW$};\node[lab,left] at (0,2.2) {1};
 \end{kfig}

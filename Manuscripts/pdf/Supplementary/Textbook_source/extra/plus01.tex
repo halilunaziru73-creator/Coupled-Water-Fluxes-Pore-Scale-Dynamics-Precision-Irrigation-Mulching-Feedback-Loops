@@ -22,12 +22,13 @@ where $P_g$ is the vacuum read on the gauge. A tensiometer works only up to abou
 \draw[soil] (-2.6,-4.2) rectangle (2.6,0);\draw[ln] (-2.6,0)--(2.6,0);
 \fill[white] (-0.25,-3.6) rectangle (0.25,1.2);\draw[ln] (-0.25,-3.6)--(-0.25,1.2);\draw[ln] (0.25,-3.6)--(0.25,1.2);
 \fill[khcyan!25] (-0.23,-3.6) rectangle (0.23,1.15);
-\draw[ln,fill=khsalmon!20] (0,-3.85) ellipse (0.36 and 0.42);\node[lab,right] at (0.45,-3.9) {porous cup};
+\draw[ln,fill=khsalmon!20] (0,-3.85) ellipse (0.36 and 0.42);\node[lab,right] at (0.65,-3.85) {porous cup};
 \draw[ln,fill=white] (0,1.65) circle (0.48);\draw[vec] (0,1.65)--(0.28,1.92);\node[lab,right] at (0.55,1.65) {vacuum gauge $P_g$};
 \draw[<->,ln] (-0.7,1.2)--(-0.7,-3.85);\node[lab,left] at (-0.75,-1.3) {$z_g$};
 \foreach \x/\y in {-1.6/-3.4,1.5/-3.0,1.9/-4.0,-1.9/-2.2}{\fill[khcyan!40] (\x,\y) circle (0.12);}
 \end{kfig}
 
 \exbox{The suction at the cup}{The gauge of a tensiometer reads a vacuum of 45 kPa. The gauge is 50 cm above the centre of the cup. Find the matric suction at the cup. Has a trigger of 300 cm been reached?}\sol \givenline{$P_g=45$ kPa ; $z_g=50$ cm}
-\par\noindent \[P_g/(\rho_wg)=45\,000/9810=4.59\] m $=459$ cm. From Equation~\ref{eq:swtens}, $h=459-50=409$ cm.\finans
+\par\noindent \[P_g/(\rho_wg)=45\,000/9810=4.59\ \text{m}=459\ \text{cm}\]
+From Equation~\ref{eq:swtens}, $h=459-50=409\ \text{cm}$.\finans
 \par\noindent The suction at the cup exceeds 300 cm, so the trigger has been reached; reading the gauge without the correction for $z_g$ would overstate the suction by 50 cm.

@@ -7,7 +7,7 @@ Across the soils, the transpired share ranged from 0.23 in the coarse sand to 0.
 \begin{kfig}{The marginal fate of an irrigation millimetre in three soils (E10): stacked shares of transpiration $T$, soil evaporation $E_s$, other evaporation $E_o$, drainage $D$ and storage and runoff.\label{fig:at2-fatebar}}
 \draw[axis] (0,0)--(0,4.3);\draw[ln] (0,0)--(6.2,0);
 \foreach \y/\t in {0/0,2/0.5,4/1}{\draw[ln] (0,\y)--(-0.1,\y);\node[lab,left] at (-0.1,\y) {\t};}
-\node[lab,rotate=90] at (-0.75,2) {share of irrigation};
+\node[lab,rotate=90] at (-1.20,2) {share of irrigation};
 \def\fatebar#1#2#3#4#5#6{\fill[green!45!black!60] (#1,0) rectangle ++(1.1,{4*#2});\fill[khsalmon] (#1,{4*#2}) rectangle ++(1.1,{4*#3});\fill[khgold!70] (#1,{4*(#2+#3)}) rectangle ++(1.1,{4*#4});\fill[khcyan!60] (#1,{4*(#2+#3+#4)}) rectangle ++(1.1,{4*#5});\fill[gray!40] (#1,{4*(#2+#3+#4+#5)}) rectangle ++(1.1,{4*#6});}
 \fatebar{0.5}{0.638}{0.113}{0.137}{0.075}{0.037}\fatebar{2.4}{0.409}{0.220}{0.174}{0.152}{0.045}\fatebar{4.3}{0.232}{0.186}{0.261}{0.316}{0.005}
 \node[lab,below] at (1.05,0) {sandy loam};\node[lab,below] at (2.95,0) {loam};\node[lab,below] at (4.85,0) {coarse sand};
@@ -26,20 +26,16 @@ where $d$ is the dose per event, $\eta_\infty$ the plateau of the soil and $d_D$
 
 \begin{kfig}{The dose law: the drained share rises with the dose per event and levels off at the plateau $\eta_\infty$ of the soil; at $d=d_D$ it has reached 63 per cent of the plateau.}
 \draw[axis] (0,0)--(6.6,0);\draw[axis] (0,0)--(0,3.6);
-\node[lab,below] at (3.2,-0.1) {dose per event $d$ (mm)};\node[lab,rotate=90] at (-0.4,1.7) {drained share $\eta_D$};
+\node[lab,below] at (3.2,-0.55) {dose per event $d$ (mm)};\node[lab,rotate=90] at (-1.66,1.7) {drained share $\eta_D$};
 \draw[crv,smooth,domain=0:6.2] plot (\x,{3.0*(1-exp(-\x/1.2))});
 \draw[gd] (0,3.0)--(6.2,3.0);\node[lab,left] at (0,3.0) {$\eta_\infty$};
 \draw[gd] (1.2,0)--(1.2,1.9)--(0,1.9);\node[lab,below] at (1.2,0) {$d_D$};\node[lab,left] at (0,1.9) {$0.63\eta_\infty$};
 \end{kfig}
 
 \exbox{Small or large doses on the coarse loam}{The coarse loam has $\eta_\infty=0.109$ and $d_D=4.43$ mm. Find the drained share of doses of 4 mm and 15 mm, and the water drained from 120 mm of irrigation given in each way.}\sol
-\par\noindent $d=4$ mm: \[\eta_D=0.109(1-e^{-4/4.43})\ti{i}\]
-Substituting the values in equation \rfi{i},
-\[\eta_D=0.109\times0.595=0.065\]
+\par\noindent $d=4$ mm: \[\eta_D=0.109(1-e^{-4/4.43})=0.109\times0.595=0.065\]
 120 mm drain $7.8$ mm.\finans
-\par\noindent $d=15$ mm: \[\eta_D=0.109(1-e^{-3.39})\ti{ii}\]
-Substituting the values in equation \rfi{ii},
-\[\eta_D=0.106\]
+\par\noindent $d=15$ mm: \[\eta_D=0.109(1-e^{-3.39})=0.106\]
 120 mm drain $12.7$ mm.\finans
 \par\noindent Splitting the same water into small doses cuts the drainage by 40 per cent, at the cost of more events.
 
