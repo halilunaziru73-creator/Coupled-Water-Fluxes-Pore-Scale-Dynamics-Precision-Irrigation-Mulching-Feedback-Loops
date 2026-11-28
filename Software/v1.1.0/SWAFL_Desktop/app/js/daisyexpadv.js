@@ -49,7 +49,10 @@ window.DaisyExpAdv = (() => {
     const multi = (c.fids || []).filter(f => f !== 'run' && X_.levels(rows.filter(r => !r.reference), f).length > 1);
     const resp = c.resp, rname = short(c.rlabel(resp)), runit = SU((X_.RESP.find(q => q.id === resp) || {}).unit || '');
     const key = (c.key || 'own') + '|' + multi.join(','), S = memo.st[key] || (memo.st[key] = {});
-    const V = multi.length >= 2 ? variance(rows, multi, resp) : null;
+    const V0 = multi.length >= 2 ? variance(rows, multi, resp) : null;
+    // the shares mean something only when there are more runs than the main effects use (each factor takes its number of values less one): with fewer, every factor seems to explain everything
+    const need = V0 ? multi.reduce((s2, f) => s2 + Math.max(1, X_.levels(rows.filter(r => !r.reference && isFinite(r.r[resp])), f).length - 1), 0) + 2 : 0, V = V0 && V0.N >= need ? V0 : null;
+    if (V0 && !V) h += '<div class="dzpan"><b>Interaction map of the factors</b> <span class="pnote">for ' + esc(rname.toLowerCase()) + '</span><p class="pnote">Only ' + V0.N + ' run' + (V0.N === 1 ? '' : 's') + ' with results: at least ' + need + ' are needed to separate the ' + multi.length + ' factors, so the map is not drawn (every factor would seem to explain 100 %). Run the experiment again with more runs, or after fixing the runs that gave no results.</p></div>';
     if (V && (!S.a || multi.indexOf(S.a) < 0 || multi.indexOf(S.b) < 0 || S.a === S.b)) { let best = null; for (let i = 0; i < multi.length; i++) for (let j = i + 1; j < multi.length; j++) { const v = V.inter[multi[i] + '|' + multi[j]]; if (!best || v > best.v) best = { v, a: multi[i], b: multi[j] }; } S.a = best.a; S.b = best.b; }
     // the daily quantities of the runs
     const logs = {}; runs.forEach(r => Object.keys(r.logs).forEach(k => { const d = r.logs[k]; if (d && d.n && d.cols && !logs[k]) logs[k] = d; }));
@@ -90,11 +93,12 @@ window.DaisyExpAdv = (() => {
 
     // ---- 1 the interaction map ----
     function drawMap() {
-      const cv = $('map'); if (!cv || !V) return; const n = multi.length, F = frameOf(cv, { title: 'Share of the variance of ' + rname.toLowerCase() + ' explained, by factor and by pair' }, 60 + 56 * n + 90), { g, w } = F;
-      g.font = '12px ' + FONT; const labs = multi.map(f => short(c.flabel(f))), Lw = Math.min(220, Math.max.apply(null, labs.map(l => g.measureText(l).width)) + 14), T = F.top + 8 + 70, cw = Math.min(110, (w - Lw - 110) / n), ch = 52;
+      const cv = $('map'); if (!cv || !V) return; const n = multi.length; let hdr = 70; { const g0 = cv.getContext('2d'); g0.font = '11.5px ' + FONT; hdr = Math.max(70, Math.ceil(Math.max.apply(null, multi.map(f => { const l = short(c.flabel(f)); return g0.measureText(l.length > 24 ? l.slice(0, 23) + '…' : l).width; })) * 0.72) + 22); }   /* room above the cells for the slanted names, so they never reach the title */
+      const F = frameOf(cv, { title: 'Share of the variance of ' + rname.toLowerCase() + ' explained, by factor and by pair' }, 60 + 56 * n + 20 + hdr), { g, w } = F;
+      g.font = '12px ' + FONT; const labs = multi.map(f => short(c.flabel(f))), Lw = Math.min(220, Math.max.apply(null, labs.map(l => g.measureText(l).width)) + 14), T = F.top + 8 + hdr, cw = Math.min(110, (w - Lw - 110) / n), ch = 52;
       const vals = []; multi.forEach((f, i) => multi.forEach((g2, j) => vals.push(i === j ? V.main[f] : V.inter[f + '|' + g2]))); const hi = Math.max(0.05, Math.max.apply(null, vals));
       cv._cells = [];
-      multi.forEach((f, i) => { g.save(); g.translate(Lw + i * cw + cw / 2 + 4, T - 6); g.rotate(-Math.PI / 4); g.textAlign = 'left'; g.fillStyle = INK; g.font = '11.5px ' + FONT; g.fillText(labs[i].length > 26 ? labs[i].slice(0, 25) + '…' : labs[i], 0, 0); g.restore(); });
+      multi.forEach((f, i) => { g.save(); g.translate(Lw + i * cw + cw / 2 + 4, T - 6); g.rotate(-Math.PI / 4); g.textAlign = 'left'; g.fillStyle = INK; g.font = '11.5px ' + FONT; g.fillText(labs[i].length > 24 ? labs[i].slice(0, 23) + '…' : labs[i], 0, 0); g.restore(); });
       multi.forEach((f, j) => { g.textAlign = 'right'; g.fillStyle = INK; g.font = '12px ' + FONT; g.fillText(labs[j].length > 30 ? labs[j].slice(0, 29) + '…' : labs[j], Lw - 8, T + j * ch + ch / 2 + 4);
         multi.forEach((f2, i) => { if (i > j) return; const v = i === j ? V.main[f] : V.inter[f + '|' + f2], t = v / hi, x = Lw + i * cw, y = T + j * ch; g.fillStyle = i === j ? P().ramp('blues', 0.12 + 0.8 * t) : P().ramp('ylorrd', 0.1 + 0.85 * t); g.fillRect(x, y, cw - 2, ch - 2);
           if (i !== j && ((S.a === f && S.b === f2) || (S.a === f2 && S.b === f))) { g.strokeStyle = NAVY; g.lineWidth = 2.5; g.strokeRect(x + 1, y + 1, cw - 4, ch - 4); }

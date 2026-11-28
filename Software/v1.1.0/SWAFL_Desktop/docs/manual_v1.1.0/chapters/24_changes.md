@@ -350,3 +350,10 @@
 - In the browser, some ready combinations of **Best combinations** show results made in advance with Daisy 7.1.14 for exactly their set-up (annual logs). The desktop app always runs Daisy itself.
 - The figures of an experiment are drawn many at a time in short slices, the analyses of variance of the key results run side by side in background threads, and the cell means and variance shares are found from an index of the runs. The prepared experiments show their results two to ten times sooner, with the same numbers and the same pictures.
 - Desktop app: Daisy runs use every processor core but one (two on large computers), and the next run starts at once.
+
+## Experiments: process figures, fertiliser by soil nitrogen, clearer results (November 2026)
+
+- **Fertiliser by the soil nitrogen** (manual 15.11): the runs with the precision rule stopped with "Invalid value" in ArableFarmRotation.dai, because Daisy takes exactly one of weight and precision in a fertilize action. The weight now becomes the target of the precision rule, and every run of the experiment completes.
+- **Figures of the Daisy processes**: the results of an experiment have a group with the figures of the process map (weather, water, heat, nitrogen, carbon and the crop), drawn from the logs of the run you choose. With *Results saved: every process* all fourteen processes are drawn. These figures are also saved with the outputs of the experiment.
+- **Interaction map**: drawn only when there are enough runs with results to separate the factors (with too few, every factor seemed to explain 100 %), and the slanted factor names no longer reach the title.
+- **All the outputs of every run** (the files Daisy wrote) now come last, after every figure.
