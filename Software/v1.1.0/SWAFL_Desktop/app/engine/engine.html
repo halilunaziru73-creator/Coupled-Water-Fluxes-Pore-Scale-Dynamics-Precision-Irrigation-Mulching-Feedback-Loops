@@ -3783,30 +3783,37 @@ function annualLine(x, y1, y2, short) {
 // ------------------------------------------------------------------------------------------------
 // V1: tensiometer suction at several depths through the 1994 season, irrigated against rainfed
 // ------------------------------------------------------------------------------------------------
+// the sensor layer shows the whole calendar year, 1 January to 31 December: the daily model of every day of the year
+// (one source for the whole year, so the lines do not jump at the start and end of the season)
+const V1D = 365, V1M0 = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+function v1ProfileAt(tr, doy) { const q = simProfileAt(tr, doy - 90); if (q) return q; if (doy >= 90 && doy < 90 + PDAYS) return profileAt(tr, doy - 90); return PROFILE.depths.map(() => NaN); }
+function v1Series(tr, di) { const key = 'V1|' + detYear() + '|' + tr + '|' + di + '|' + (simCache.key || '') + '|' + prKey(); if (dailyCache[key]) return dailyCache[key]; if (Object.keys(dailyCache).length > 300) dailyCache = {}; const out = new Array(V1D); for (let d = 0; d < V1D; d++) out[d] = v1ProfileAt(tr, d)[di]; return dailyCache[key] = out; }
+const v1Label = d => { const dt = new Date(Date.UTC(typeof detCal === 'function' ? detCal() : 1994, 0, 1 + Math.round(d))); return dt.getUTCDate() + ' ' + MON[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear(); };
 function drawV1Detail() {
   paper(); const pk = profKey(), thr = trigAbsFor(state.soil), z = Z_VALUES[state.zIdx];
-  const k = Math.floor(play.t * (PDAYS - 1)), dps = shownDepths(), sens = dps.find(q => q.sensor);
-  const x0 = 70, x1 = 600, y0 = 66, y1 = 320, xm = d => x0 + d / (PDAYS - 1) * (x1 - x0), ym = v => y1 - clampN((logv(v) - 1) / 4, 0, 1) * (y1 - y0);
+  const k = Math.floor(play.t * (V1D - 1)), dps = shownDepths(), sens = dps.find(q => q.sensor);
+  const x0 = 70, x1 = 600, y0 = 66, y1 = 320, xm = d => x0 + d / (V1D - 1) * (x1 - x0), ym = v => y1 - clampN((logv(v) - 1) / 4, 0, 1) * (y1 - y0);
   T('Tensiometer suction at five depths, ' + detCal(), 16, 22, { s: 14, b: true }); T(datasetNote(), 16, 38, { s: 10.5, c: MUTE });
   ctx.strokeStyle = RULE; ctx.lineWidth = 1; [10, 100, 1000, 10000, 100000].forEach(v => { ctx.beginPath(); ctx.moveTo(x0, ym(v)); ctx.lineTo(x1, ym(v)); ctx.stroke(); T(v.toLocaleString('en-US'), x0 - 6, ym(v) + 3.5, { s: 9.5, a: 'right', c: MUTE }); });
-  [0, 30, 61, 91, 122, 153].forEach((d, i) => { ctx.beginPath(); ctx.moveTo(xm(d), y0); ctx.lineTo(xm(d), y1); ctx.strokeStyle = RULE; ctx.stroke(); T(MON[3 + i], xm(d) + 3, y1 + 14, { s: 9.5, c: MUTE }); });
+  V1M0.forEach((d, i) => { ctx.beginPath(); ctx.moveTo(xm(d), y0); ctx.lineTo(xm(d), y1); ctx.strokeStyle = RULE; ctx.stroke(); T(MON[i], xm(d) + 3, y1 + 14, { s: 9.5, c: MUTE }); });
   ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
   ctx.save(); ctx.translate(13, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); T('suction (cm)', 0, 0, { s: 10, a: 'center', c: MUTE }); ctx.restore();
   // trigger
   ctx.strokeStyle = '#D93025'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(x0, ym(thr)); ctx.lineTo(x1, ym(thr)); ctx.stroke(); ctx.setLineDash([]);
-  T('trigger ' + thr.toLocaleString('en-US') + ' cm', x1 - 4, ym(thr) - 4, { s: 10, b: true, a: 'right', c: '#D93025' });
+
   // rainfed reference at the sensor depth
-  const rf = dailySeries(pk + '_rain', sens.i); ctx.strokeStyle = '#8A8F98'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]); ctx.beginPath();
-  for (let d = 0; d <= k; d++) { d ? ctx.lineTo(xm(d), ym(rf[d])) : ctx.moveTo(xm(d), ym(rf[d])); } ctx.stroke(); ctx.setLineDash([]);
+  const rf = v1Series(pk + '_rain', sens.i); ctx.strokeStyle = '#8A8F98'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]); ctx.beginPath();
+  { let pen = false; for (let d = 0; d <= k; d++) { if (!isFinite(rf[d])) { pen = false; continue; } pen ? ctx.lineTo(xm(d), ym(rf[d])) : ctx.moveTo(xm(d), ym(rf[d])); pen = true; } } ctx.stroke(); ctx.setLineDash([]);
   // irrigated lines
   dps.forEach(q => {
-    const s = dailySeries(pk + '_irr', q.i); ctx.strokeStyle = q.col; ctx.lineWidth = q.sensor ? 3.2 : 1.9; ctx.beginPath();
-    for (let d = 0; d <= k; d++) { d ? ctx.lineTo(xm(d), ym(s[d])) : ctx.moveTo(xm(d), ym(s[d])); } ctx.stroke();
-    ctx.fillStyle = q.col; ctx.beginPath(); ctx.arc(xm(k), ym(s[k]), q.sensor ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+    const s = v1Series(pk + '_irr', q.i); ctx.strokeStyle = q.col; ctx.lineWidth = q.sensor ? 3.2 : 1.9; ctx.beginPath();
+    { let pen = false; for (let d = 0; d <= k; d++) { if (!isFinite(s[d])) { pen = false; continue; } pen ? ctx.lineTo(xm(d), ym(s[d])) : ctx.moveTo(xm(d), ym(s[d])); pen = true; } } ctx.stroke();
+    if (isFinite(s[k])) { ctx.fillStyle = q.col; ctx.beginPath(); ctx.arc(xm(k), ym(s[k]), q.sensor ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); }
   });
+  { const lt = 'trigger ' + thr.toLocaleString('en-US') + ' cm'; ctx.font = 'bold 10px sans-serif'; const lw = ctx.measureText(lt).width + 8, lx = x0 + 8, ly = ym(thr) - 6; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(lx - 4, ly - 10, lw, 14); T(lt, lx, ly, { s: 10, b: true, c: '#D93025' }); }   /* the label sits on a white ground at the left, clear of the lines and of the dots of the day */
   ctx.strokeStyle = 'rgba(27,31,35,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm(k), y0); ctx.lineTo(xm(k), y1 + 20); ctx.stroke();
   // sensor-above-trigger strip
-  const ss = dailySeries(pk + '_irr', sens.i); let above = 0;
+  const ss = v1Series(pk + '_irr', sens.i); let above = 0;
   ctx.fillStyle = '#FFF'; ctx.fillRect(x0, y1 + 20, x1 - x0, 14); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.strokeRect(x0, y1 + 20, x1 - x0, 14);
   ctx.strokeStyle = '#D93025'; ctx.lineWidth = 1.6;
   for (let d = 0; d <= k; d++) if (ss[d] > thr) { above++; ctx.beginPath(); ctx.moveTo(xm(d), y1 + 22); ctx.lineTo(xm(d), y1 + 32); ctx.stroke(); }
@@ -3815,14 +3822,14 @@ function drawV1Detail() {
   const cx = 84, cw = 92, cy = 418, ppc = 2.0; drawSection(cx, cy, cw, 100, ppc); depthAxis(cx - 2, cy, 100, ppc, 25); horizonTags(cx - 52, cy, ppc, 100);   /* the column ends above the annual line and the horizon letters stand clear of the depth numbers (they were written over each other) */
   T('Soil profile and sensor readings', 16, 396, { s: 11, b: true });
   dps.forEach(q => {
-    const yy = cy + q.d * ppc, v = profileAt(pk + '_irr', k)[q.i], hot = v > thr;
+    const yy = cy + q.d * ppc, v = v1ProfileAt(pk + '_irr', k)[q.i], hot = v > thr;
     ctx.fillStyle = hot ? '#D93025' : q.col; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx + cw / 2, yy, q.sensor ? 7 : 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = q.col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx + cw, yy); ctx.lineTo(cx + cw + 22, yy); ctx.stroke();
   });
   // readings table
-  const tx = 230; T(dayLabel(k), tx, 432, { s: 19, b: true, c: '#1F3864' });
+  const tx = 230; T(v1Label(k), tx, 432, { s: 19, b: true, c: '#1F3864' });
   T('depth', tx, 458, { s: 10, c: MUTE }); T('irrigated (cm)', tx + 165, 458, { s: 10, c: MUTE, a: 'right' }); T('rainfed (cm)', tx + 240, 458, { s: 10, c: MUTE, a: 'right' });
-  const prI = profileAt(pk + '_irr', k), prR = profileAt(pk + '_rain', k);
+  const prI = v1ProfileAt(pk + '_irr', k), prR = v1ProfileAt(pk + '_rain', k);
   dps.forEach((q, r) => {
     const yy = 478 + r * 22; ctx.fillStyle = q.col; ctx.fillRect(tx, yy - 9, 14, 7);
     T(q.d + ' cm' + (q.sensor ? ' sensor' : ''), tx + 20, yy - 1, { s: 11, b: q.sensor }); T(fmtS(prI[q.i]), tx + 165, yy - 1, { s: 11, b: true, a: 'right', c: prI[q.i] > thr ? '#D93025' : INK }); T(fmtS(prR[q.i]), tx + 240, yy - 1, { s: 11, a: 'right', c: '#6B7280' });
@@ -5760,8 +5767,8 @@ function dssNeed(sim) {                                         // in how many o
 function dssHold() { dss.held = true; fclock.on = false; play.on = false; play.hold = 0; n1ui.play = false; const pb = document.getElementById('playBtn'); if (pb) pb.textContent = 'Play'; }
 function dssSyncPlay(id) {                                      // the scenes with their own time axis show the date on the clock
   const k = fclock.kd(), ay = yearOf(k), doy = k - ay * DPY, dt = dateOfK(k), idx = Math.round((Date.UTC(1980 + ay, dt.getUTCMonth(), dt.getUTCDate()) - D20START) / DAYMS);
-  if (id === 'v1') play.t = state.range === 'all' ? clampN(idx / (D20.n - 1), 0, 1) : clampN((doy - 90) / 2 / (PDAYS - 1), 0, 1);
-  else if (id === 'v2') play.t = state.range === 'all' ? clampN((ay + clampN(doy / (YLEN - 1), 0, 0.9999)) / NYEARS, 0, 1) : clampN((doy - 90) / 2 / (PDAYS - 1), 0, 1);
+  if (id === 'v1') play.t = state.range === 'all' ? clampN(idx / (D20.n - 1), 0, 1) : clampN(doy / (V1D - 1), 0, 1);
+  else if (id === 'v2') play.t = state.range === 'all' ? clampN((ay + clampN(doy / (YLEN - 1), 0, 0.9999)) / NYEARS, 0, 1) : clampN((doy - 90) / (PDAYS - 1), 0, 1);
   else if (id === 'v3') play.t = clampN(doy / 365, 0, 1);
   else return; play.hold = 0; dss.lastT = play.t; dss.lastId = id; if (dss.held) { play.on = false; const pb = document.getElementById('playBtn'); if (pb) pb.textContent = 'Play'; }
 }
@@ -6784,6 +6791,7 @@ function loop() {
     if (document.activeElement !== pr) pr.value = Math.round(play.t * 1000);
     pl.textContent = calTxt(sc.id === 'dph' || sc.id === 'vph' ? 'day ' + Math.round(play.t * 139) + ' after emergence' + (window.PHUI ? ' (' + (window.PHUI.dateOfY ? window.PHUI.dateOfY(Math.round(play.t * 139)) : window.PHUI.dateOf(Math.round(play.t * 139))) + ')' : '') : sc.id === 'v3' ? 'day ' + Math.round(play.t * 365) : sc.id === 'e1' ? 'day ' + (play.t * E1.days).toFixed(1) : wide ? (sc.id === 'v1' ? d20Label(play.t) : v2AllLabel()) : dayLabel(play.t * (PDAYS - 1)));
     if (dss.held && sc.id === 'v1' && wide && Math.abs(play.t - (function(){ const k = fclock.kd(), ay = yearOf(k), dt = dateOfK(k); return clampN((Math.round((Date.UTC(1980 + ay, dt.getUTCMonth(), dt.getUTCDate()) - D20START) / DAYMS)) / (D20.n - 1), 0, 1); })()) < 0.0005) pl.textContent = calTxt(fmtDate(dateOfK(fclock.kd())));
+    if (sc.id === 'v1' && !wide) pl.textContent = calTxt(v1Label(play.t * (V1D - 1)));
     if (sc.id === 'drip' || sc.id === 'spr') pl.textContent = calTxt(IRLAB);
     if (sc.id === 'drn' && window.drnLabel) { try { pl.textContent = calTxt(window.drnLabel(play.t)); } catch (e) { } }
     if (dss.held && (sc.id === 'v2' || sc.id === 'v3') && dss.lastId === sc.id && Math.abs(play.t - dss.lastT) < 0.0008) pl.textContent = calTxt(fmtDate(dateOfK(fclock.kd())));
