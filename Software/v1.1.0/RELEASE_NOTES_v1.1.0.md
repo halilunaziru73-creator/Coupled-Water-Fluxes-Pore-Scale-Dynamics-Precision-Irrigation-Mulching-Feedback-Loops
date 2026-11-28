@@ -1,24 +1,40 @@
-## SWAFL Desktop 1.1.0 (latest)
+## SWAFL Desktop 1.1.0
 
-The current version of the SWAFL soil-water and irrigation decision-support suite.
+SWAFL (Soil Water, Atmosphere, Feedback and Layout workbench) is a soil-water and irrigation decision-support suite: coupled water fluxes, pore-scale dynamics, precision irrigation, mulching and feedback loops, with surface, drip, sprinkler and drainage design and a graphical workbench for the Daisy model (Daisy 7.1.14 is included).
 
-**What is new since 1.0**
-- Graphical Daisy workbench: guided nine-step path, 17 prepared experiments, process map, soil column, response curves and calibration, with Daisy bundled for Windows
-- Connection of Daisy to the decision layers (decision table, chemical budget)
-- Library of 48 crops and deterministic virtual phenotyping (well watered and drought)
-- Field sketch and the field on the map (Sentinel-2 indices, satellite image analysis, water sources)
-- Weather is a choice of several sources: built-in benchmark record, bundled Daisy stations (Denmark, Italy, Poland, Slovakia, Czech Republic), your own file (CSV, Excel, DWF, DLF, DAI), online weather of any place, and DMI open data
-- Working date from 1980 to 2100
+### Download and start (Windows)
 
-**Performance and compatibility update (November 2026)**
-- Daisy runs at below-normal priority and use at most half of the cores, fewer when memory is short: the computer no longer hangs while an experiment runs.
-- Graphics switches that hang old drivers were removed; if the graphics process stops, SWAFL restarts once in safe mode (`--safe`, `SWAFL_SAFE=1`).
-- Compressed, cached local server; capped memory for Daisy output and for the cache of repeated runs; heap size follows the memory of the computer.
-- Linux and macOS build scripts (`dist:linux`, `dist:mac`).
+1. Download **SWAFL_Desktop.zip** below and unzip the whole folder (for example to your Desktop).
+2. Open the folder `SWAFL_Desktop` and double-click **START_SWAFL.bat**.
+3. Accept the licence agreement. The first start needs an internet connection: if Node.js is not on the computer, a portable copy (about 30 MB) is downloaded into the folder, and the program parts are installed. Later starts are quick and work offline.
 
-**Assets**
-- `SWAFL_Desktop.zip`: source of version 1.1.0. On Windows, unzip, install Node.js LTS, then run `npm.cmd install` and `npm.cmd run get-app` in the inner `SWAFL_Desktop` folder; it builds `SWAFL.exe`, puts it on the Desktop and starts it. Or double-click `START_SWAFL.bat`.
-- `SWAFL_Manual_v1.1.0.pdf`: the user manual.
-- Online workbench (no install): https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/SWAFL_Desktop/app/index.html?v=1.1.0
+Windows may show a SmartScreen warning because the app is not code-signed: click **More info**, then **Run anyway**.
 
-A prebuilt `SWAFL.exe` is not attached to 1.1.0. Windows may show a SmartScreen warning for a self-built app because it is not code-signed: click More info, then Run anyway. The older 1.0.0 release remains available below for reference.
+macOS and Linux: run `START_SWAFL.command` (needs Node.js LTS).
+
+No installation at all: the **online workbench** runs in the browser:
+https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/SWAFL_Desktop/app/index.html?v=1.1.0
+(Daisy itself runs only in the desktop app.)
+
+### What is in this version
+
+- Graphical Daisy workbench: guided nine-step path, prepared experiments and 43 ready combinations from the Daisy reference, process map, soil column, response curves and calibration, with Daisy bundled.
+- Figures of an experiment for the paper, interaction maps, time series, efficiencies and budgets, and the figures of every Daisy process; every figure saved at 300 dpi with the numbers behind it.
+- Surface, drip, sprinkler and drainage design connected to the daily soil-water model and the next irrigation.
+- Library of 48 crops, deterministic and volumetric phenotyping.
+- Field sketch and the field on the map (Sentinel-2 indices, satellite image analysis, water sources).
+- Weather of your choice: built-in benchmark record, bundled Daisy stations, your own file, online weather of any place, DMI open data. Working date from 1980 to 2100.
+
+### Latest improvements (November 2026)
+
+- Faster everywhere: the simulation picture rests while a window covers it, figures are drawn in short slices, statistics run in background threads; Daisy runs use every core but one and the next run starts at once.
+- Experiments: fertiliser by the soil nitrogen (manual 15.11) now runs correctly; new group of process figures; interaction map only when enough runs have results; the output files come after the figures.
+- Sensor and trigger shows the whole year, January to December, and follows the working date.
+- Irrigation designs: a clear banner (daily model and weather in use) and a simple-method check that agrees with the daily model.
+
+### Files
+
+- **SWAFL_Desktop.zip**: the desktop application, version 1.1.0, with Daisy 7.1.14 for Windows.
+- **SWAFL_Manual_v1.1.0.pdf**: the user manual.
+
+The source code is under the MIT licence (`LICENSE`); use of the program is under the End User Licence Agreement (`EULA.txt`).
