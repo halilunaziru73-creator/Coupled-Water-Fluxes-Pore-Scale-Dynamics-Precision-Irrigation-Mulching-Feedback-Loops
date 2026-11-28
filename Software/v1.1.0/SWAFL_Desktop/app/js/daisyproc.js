@@ -1,4 +1,4 @@
-/* Daisy workbench, Processes tab: a clickable map of the processes of the Daisy model (after Fig. 1 of the Daisy paper): water on the surface, in the soil matrix,
+/* Daisy workbench, Processes tab: a clickable map of the processes of the Daisy model, as SWAFL draws them: water on the surface, in the soil matrix,
    biopores and drains, heat and ice, nitrogen and carbon pools, photosynthesis and crop growth. Click a box to read what Daisy does there and to draw the figures
    of that process from the logs of your own run (a scenario, an experiment, a run with all process logs, or logs loaded in the Files tab). */
 'use strict';
@@ -40,10 +40,10 @@
       figs: [{ log: 'Daily-CropProduction', t: 'Leaf area index', c: ['LAI'] }, { log: 'Daily-CropProduction', t: 'Crop height and rooting depth', c: ['Height', 'Depth'] }, { log: 'Daily-CropProduction', t: 'Dry matter of the organs', c: ['WLeaf', 'WStem', 'WSOrg', 'WRoot', 'WDead'] }, { log: 'Daily-CropProduction', t: 'Nitrogen in the organs', c: ['NLeaf', 'NStem', 'NSOrg', 'NRoot', 'NDead'] }, { log: 'Daily-CropProduction', t: 'Water and nitrogen stress (1 is no stress)', c: ['water_stress', 'nitrogen_stress'] }] }
   ];
   const byId = id => P.find(p => p.id === id) || X.find(p => p.id === id);
-  // Fig. 1 of the Daisy paper redrawn element by element: boxes are storages, solid lines flows, dashed lines flows out of the system, dotted lines information.
+  // the process map of Daisy, drawn element by element: boxes are storages, solid lines flows, dashed lines flows out of the system, dotted lines information.
   // Blue is water, green and brown carbon, beige nitrogen. Boxes with a process id open that process; coordinates follow the figure.
   const BL = '#a8c4e0', LB = '#c4d8ee', GR = '#8cc35a', BE = '#e6dec6', LG = '#c9e08c', BR = '#c8861c', PG = '#b9e3a3';
-  // every flux and component the Daisy manual describes, as its own box under the map (after Fig. 1): group, name, parent process (figures), description, Daisy components, figure key
+  // every flux and component the Daisy manual describes, as its own box under the map: group, name, parent process (figures), description, Daisy components, figure key
   const XG = { W: ['Water and the surface', 'water', LB], H: ['Heat', 'heat', LG], N: ['Nitrogen', 'nitrogen', BE], O: ['Organic matter and carbon', 'carbon', PG], C: ['Crop', 'crop', PG], M: ['Management (actions of the farmer)', 'drive', '#e4def2'], K: ['Chemicals and solutes', 'water', LB], S: ['Soil and numerics', 'drive', '#e6e6e6'] };
   const FGB = (t, c) => ({ log: 'Daily-Bioclimate', t, c });
   const FG = { canopy: [FGB('Evaporation from the canopy', ['canopy_ep', 'canopy_ea']), FGB('Water held, passing and dripping from the canopy', ['canopy_water_in', 'canopy_water_out', 'canopy_water_bypass'])],
@@ -226,11 +226,11 @@
     // legend
     const lg = [['none', 'Inputs and movement of matter within modules.'], ['out', 'Outputs of matter.'], ['info', 'Exchange of information within modules.'], ['none2', 'Movement of matter between modules.'], ['mod', 'Exchange of information between modules.']];
     lg.forEach((l, i) => { const y = 478 + i * 13; o.push('<line x1="948" y1="' + y + '" x2="982" y2="' + y + '" stroke="#222" stroke-width="' + (l[0] === 'none2' ? 2 : 1) + '"' + (l[0] === 'out' ? ' stroke-dasharray="5 3"' : l[0] === 'info' ? ' stroke-dasharray="1.5 2.5"' : l[0] === 'mod' ? ' stroke-dasharray="6 3 1.5 3"' : '') + '/>'); T(988, y + 3, l[1], 'start', 8); });
-    // the processes of Daisy that Fig. 1 has no box for, so that none is hidden: they can be clicked and marked like the others
+    // the processes of Daisy that the map has no box for, so that none is hidden: they can be clicked and marked like the others
     box('temp', 108, 658 + GW, 210, 24, 'Soil heat and ice', LG, { sz: 9.5 }); box('deni', 330, 658 + GW, 230, 24, 'Denitrification and N2O', BE, { sz: 9.5 });
     // what the experiment changes (orange) and what it measures (blue), drawn on the same map; arrows run from the changed process to the measured one
     let extraH = 0, base = (opt.all ? 694 : 696) + GW;
-    // the standalone figure: every other component of Daisy drawn as a box of Fig. 1 itself, in the style of the boxes of the map
+    // the standalone figure: every other component of Daisy drawn as a box of the map itself, in the style of the boxes of the map
     // (the same rectangles, colours, serif labels and line weights), in rows under the profile, one row group for each module
     if (opt.all) {
       // every other component of Daisy as a box of the figure, in the style of its boxes, beside the part of the model it belongs to:
@@ -247,7 +247,7 @@
       // under the ground line: three blocks
       const y0 = base; T(108, y0 + 2, 'The other components of Daisy, by module (click any box):', 'start', 9.5, '#111', 600);
       const e1 = colBlock(['W', 'H'], 108, y0 + 12, 2, 150, ''), e2 = colBlock(['N', 'O', 'K'], 436, y0 + 12, 2, 150, ''), e3 = colBlock(['S'], 764, y0 + 12, 2, 150, '');
-      // the relationship of the box that is selected: a dotted information line to the box of Fig. 1 it belongs to, with that box framed
+      // the relationship of the box that is selected: a dotted information line to the box of the map it belongs to, with that box framed
       // (one line at a time, so no lines cross; the selected box and its parent are the only ones marked)
       const rel = []; rest.forEach(q => { if (q.id !== st.sel) return; const a = (pos[q.id] || [])[0], b = (pos[q.pid] || [])[0]; if (!a || !b) return; const tx = a[0] + a[2] / 2, ty = a[1];
         const bx = Math.max(b[0], Math.min(tx, b[0] + b[2])), by = ty < b[1] ? b[1] : (ty > b[1] + b[3] ? b[1] + b[3] : b[1] + b[3] / 2);
@@ -279,7 +279,7 @@
     return '<svg viewBox="84 14 1110 ' + (full ? H + SW_H : H) + '" style="width:100%;min-width:620px;max-width:none;height:auto;' + (full ? '' : 'max-height:86vh;') + 'display:block;background:#fff;border:1px solid #d6dae0;border-radius:6px" role="img" aria-label="Schematic overview of the main processes in Daisy' + (opt.marks ? ', marked for this experiment' : full ? ', with the layers of SWAFL linked to them' : '') + '">' + body + '</svg>';
   }
   const XMAP = ["Added organic matter (AOM)", "Ammonia volatilisation", "Biopore flow", "Canopy interception", "Canopy structure", "Crop nitrogen uptake", "Denitrification", "Evaporation from litter", "Evaporation from ponded water", "Evaporation from the canopy", "Fertilisation and deposition", "Harvest", "Immobilisation", "Infiltration", "Mineralisation", "Nitrate leaching", "Nitrification", "Nitrous oxide emission", "Partitioning of assimilate", "Percolation and capillary rise", "Rainfall", "Residues and rhizodeposition", "Respiration", "Runoff", "Senescence and stress", "Snow melt and snow evaporation", "Snowfall", "Soil evaporation", "Symbiotic nitrogen fixation", "Throughfall and drip", "Transpiration"];
-  function chips() { if (1) return '<div style="margin:6px 0;font-size:12px;color:#444">Every component of Daisy is a box of this one figure, each placed beside the part of the model it belongs to. Click any box.</div>'; return '<div style="margin:6px 0;font-size:12px;color:#444">Also in Daisy, not drawn in Fig. 1: ' + ['temp', 'bio', 'deni'].map(id => '<button class="dzPc" data-p="' + id + '" style="margin-right:6px' + (st.sel === id ? ';font-weight:700;outline:2px solid #d7191c' : '') + '">' + esc(byId(id).n) + '</button>').join('') + '</div>' + '<details style="margin:4px 0;font-size:12px"><summary style="cursor:pointer">More components of Daisy that have no arrow in the figure (' + X.filter(q => XMAP.indexOf(q.n) < 0).length + ')</summary>' + X.filter(q => XMAP.indexOf(q.n) < 0).map(q => '<button class="dzPc" data-p="' + q.id + '" style="margin:2px 4px 2px 0;' + (st.sel === q.id ? 'font-weight:700;outline:2px solid #d7191c' : '') + '">' + esc(q.n) + '</button>').join('') + '</details>'; }
+  function chips() { if (1) return '<div style="margin:6px 0;font-size:12px;color:#444">Every component of Daisy is a box of this one figure, each placed beside the part of the model it belongs to. Click any box.</div>'; return '<div style="margin:6px 0;font-size:12px;color:#444">Also in Daisy, not drawn as a box of the map: ' + ['temp', 'bio', 'deni'].map(id => '<button class="dzPc" data-p="' + id + '" style="margin-right:6px' + (st.sel === id ? ';font-weight:700;outline:2px solid #d7191c' : '') + '">' + esc(byId(id).n) + '</button>').join('') + '</div>' + '<details style="margin:4px 0;font-size:12px"><summary style="cursor:pointer">More components of Daisy that have no arrow in the figure (' + X.filter(q => XMAP.indexOf(q.n) < 0).length + ')</summary>' + X.filter(q => XMAP.indexOf(q.n) < 0).map(q => '<button class="dzPc" data-p="' + q.id + '" style="margin:2px 4px 2px 0;' + (st.sel === q.id ? 'font-weight:700;outline:2px solid #d7191c' : '') + '">' + esc(q.n) + '</button>').join('') + '</details>'; }
   // the data the figures are drawn from: the last scenario run, the runs of the Experiments tab, or the logs in the Files list; nothing is drawn without them
   function sources() {
     const out = [], SU = window.DaisyScenUI, XU = window.DaisyExpUI;
@@ -372,7 +372,7 @@
   }
   function html(arg) {
     if (arg && byId(arg)) st.sel = arg;
-    return '<div class="dzcard"><div><b>The processes of the Daisy model</b> redrawn from Fig. 1 of the Daisy paper. Click a box (snowpack, intercepted water, litter, pond, soil water, biopores, drain, NO3, NH4, Plant-N, organs, residues, photosynthesis, AOM, SMB, SOM) to read what Daisy does there and to draw its figures from the logs of a standard run of the rotation. The thin coloured lines link every component in the lists, and every layer of SWAFL under the map, to the boxes of the map it acts on: point at a box to show only its links, and click a layer of SWAFL to open it. Choose a crop of SWAFL just below to run Daisy for that crop alone.</div></div>' +
+    return '<div class="dzcard"><div><b>The processes of the Daisy model</b>, as SWAFL draws them. Click a box (snowpack, intercepted water, litter, pond, soil water, biopores, drain, NO3, NH4, Plant-N, organs, residues, photosynthesis, AOM, SMB, SOM) to read what Daisy does there and to draw its figures from the logs of a standard run of the rotation. The thin coloured lines link every component in the lists, and every layer of SWAFL under the map, to the boxes of the map it acts on: point at a box to show only its links, and click a layer of SWAFL to open it. Choose a crop of SWAFL just below to run Daisy for that crop alone.</div></div>' +
       cropRow() + (window.DaisyScenUI ? window.DaisyScenUI.strip() : '') + '<div class="dzrow" style="justify-content:center"><span class="pnote">Save the figure shown:</span><button class="btn" id="dzPsvg">Save as SVG (vector)</button><button class="btn" id="dzPpng">Save as PNG, 300 dpi</button><button class="btn" id="dzPpng6">PNG, 600 dpi</button></div>' + '<div class="dzrow" style="justify-content:center;gap:12px"><label><input type="checkbox" id="dzPlkOn" checked> Show the links</label><button class="btn" id="dzPtoL">Go to the SWAFL layers</button><button class="btn" id="dzPclr">Clear the selection</button><span class="pnote">Point at or tap a box to show only its links, tap the same box again, or press Clear the selection, to clear. A layer of SWAFL opens when you click it.</span></div><div id="dzPmap" style="display:flex;justify-content:center">' + svg({ complete: 1, all: true }) + '</div><div id="dzPchips" style="text-align:center">' + chips() + '</div><div id="dzPdet"></div>';
   }
   // a component that Daisy writes no log column for: said plainly, with the way to the process it acts through
@@ -390,7 +390,7 @@
     if (r) document.getElementById('dzPsum').textContent = r.ok + ' figure' + (r.ok === 1 ? '' : 's') + (r.bad ? '. Not drawn, because this run did not write them: ' + r.miss.map(esc).join('; ') + '. Run again with the button to write all the process logs' : '') + '.';
   }
   // draw the figure cards of one process into a host; getLog(key) gives the parsed log; stale() tells when to stop
-  // the processes of one experiment only: what it changes (left, orange) -> the processes of Daisy involved, in the fills of Fig. 1 (middle) ->
+  // the processes of one experiment only: what it changes (left, orange) -> the processes of Daisy involved, in the fills of the process map (middle) ->
   // what it measures (right, blue). One arrow for each link the experiment has, nothing else; the boxes are clickable like those of the map
   const FILL = { bio: '#fff', snow: BL, surf: BL, water: LB, pore: LB, drain: LB, temp: LG, carbon: LG, crop: LG, no3: BE, nh4: BE, deni: BE, om: BR, photo: PG };
   function svgSimple(opt) {
@@ -416,7 +416,7 @@
     const arrow = (x1, y1, x2, y2, c, mk) => { const m = (x1 + x2) / 2; o.push('<path d="M' + x1 + ',' + y1 + ' C' + m + ',' + y1 + ' ' + m + ',' + y2 + ' ' + x2 + ',' + y2 + '" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-opacity="0.85" marker-end="url(#' + mk + ')"/>'); };
     Object.keys(F).forEach(id => F[id].forEach(f => { if (pos.f[f] != null && pos.p[id] != null) arrow(cx.f[1], pos.f[f], cx.p[0] - (R[id] ? 6 : 2), pos.p[id], '#e8710a', 'dzSo'); }));
     Object.keys(R).forEach(id => R[id].forEach(r => { if (pos.r[r] != null && pos.p[id] != null) arrow(cx.p[1] + (F[id] ? 6 : 2), pos.p[id], cx.r[0] - 2, pos.r[r], '#0072b2', 'dzSb'); }));
-    o.push('<text x="' + W / 2 + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10" fill="#555" ' + FT + '>Fills as in Fig. 1 of Daisy: blue water, green heat, crop and residues, beige nitrogen, brown organic matter. Orange: what the factors act on; blue: where the results come from. Click a process to light up its figures.</text>');
+    o.push('<text x="' + W / 2 + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10" fill="#555" ' + FT + '>Fills: blue water, green heat, crop and residues, beige nitrogen, brown organic matter. Orange: what the factors act on; blue: where the results come from. Click a process to light up its figures.</text>');
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;min-width:620px;max-width:none;height:auto;max-height:86vh;display:block;background:#fff;border:1px solid #d6dae0;border-radius:6px" role="img" aria-label="The processes of Daisy in this experiment">' + o.join('') + '</svg>';
   }
   async function drawFigs(p, figs, getLog, stale, what) {

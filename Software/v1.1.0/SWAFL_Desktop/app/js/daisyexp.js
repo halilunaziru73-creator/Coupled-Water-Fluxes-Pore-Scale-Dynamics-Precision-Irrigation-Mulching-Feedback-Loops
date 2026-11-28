@@ -222,7 +222,7 @@
   E.csv = function (rows, fids, resps) { const cols = ['run'].concat(fids, resps); const q = v => { const s = v == null || (typeof v === 'number' && !isFinite(v)) ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }; return [cols.join(',')].concat(rows.map(r => [r.id || ''].concat(fids.map(f => fv(r)[f]), resps.map(k => r.r[k])).map(q).join(','))).join('\n') + '\n'; };
 
   // ------------------------------------------------------------------ the experiment folder
-  // the logs of the process layers of Fig. 1 of the Daisy paper: snow, surface water, soil temperature and ice, organic matter pools, carbon balance, denitrification, ammonium, flow in matrix and biopores, bioclimate, photosynthesis, drains
+  // the logs of the process layers of the process map: snow, surface water, soil temperature and ice, organic matter pools, carbon balance, denitrification, ammonium, flow in matrix and biopores, bioclimate, photosynthesis, drains
   S.PROCESS_LOGS = [['Snow', 'Daily-Snow'], ['Surface water', 'Daily-SurfaceWater'], ['Soil Temperature', 'Daily-SoilTemp'], ['Soil Ice', 'Daily-SoilIce'], ['Organic Matter', 'Daily-OM'], ['Carbon Balance', 'Daily-CarbonBalance'], ['Denitrification', 'Daily-Denitrification'], ['Soil NH4-N Content', 'Daily-NH4'], ['Preferential Water Flux', 'Daily-BioporeFlux'], ['Matrix Water Flux', 'Daily-MatrixFlux'], ['Bioclimate', 'Daily-Bioclimate'], ['Crop Photosynthesis', 'Daily-Photosynthesis'], ['Drain Sink Water', 'Daily-DrainSink']];
   S.logFilter = function (txt, level) {
     if (level === 'process') return txt.replace(/\)\s*$/, '') + S.PROCESS_LOGS.map(p => '\n  ("' + p[0] + '" (when daily) (where "' + p[1] + '.dlf"))').join('') + '\n)\n';

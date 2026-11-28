@@ -140,7 +140,7 @@ The irrigation question compares rainfed and irrigated crops of the built-in rot
 6. **First year.** First year of the simulation; it must lie at least one year after the start of the weather.
 7. **Weather for all runs.** The one weather choice of every Daisy simulation: the weather of the SWAFL project when one is loaded, the built-in Taastrup weather, a built-in station, online weather or a file.
 8. **Runs compared.** Each ticked run is one Daisy simulation; the figures compare them.
-9. **What I am interested in.** Tick the processes of Fig. 1 whose figures should be drawn as well, or write them in words.
+9. **What I am interested in.** Tick the processes of the map whose figures should be drawn as well, or write them in words.
 10. **Run Daisy.** Runs every ticked simulation and draws the figures.
 11. **Standard options.** Puts every option back to its standard value.
 12. **Save the Daisy files.** Saves the set-up files of the first ticked run, to run Daisy anywhere.
@@ -161,7 +161,7 @@ The nitrogen question compares three fertiliser levels, with or without irrigati
 4. **Temperature offset.** Added to the daily temperatures.
 5. **Weather for all runs.** The one weather choice of every Daisy simulation: the weather of the SWAFL project when one is loaded, the built-in Taastrup weather, a built-in station, online weather or a file.
 6. **Runs compared.** Each ticked run is one Daisy simulation; the figures compare them.
-7. **What I am interested in.** Tick the processes of Fig. 1 whose figures should be drawn as well, or write them in words.
+7. **What I am interested in.** Tick the processes of the map whose figures should be drawn as well, or write them in words.
 8. **Run Daisy.** Runs every ticked simulation and draws the figures.
 9. **Standard options.** Puts every option back to its standard value.
 10. **Save the Daisy files.** Saves the set-up files of the first ticked run, to run Daisy anywhere.
@@ -181,7 +181,7 @@ The climate question runs the same farm under the weather as it is and under a w
 3. **First year.** First year of the runs.
 4. **Weather for all runs.** The one weather choice of every Daisy simulation: the weather of the SWAFL project when one is loaded, the built-in Taastrup weather, a built-in station, online weather or a file.
 5. **Runs compared.** Each ticked run is one Daisy simulation; the figures compare them.
-6. **What I am interested in.** Tick the processes of Fig. 1 whose figures should be drawn as well, or write them in words.
+6. **What I am interested in.** Tick the processes of the map whose figures should be drawn as well, or write them in words.
 7. **Run Daisy.** Runs every ticked simulation and draws the figures.
 8. **Standard options.** Puts every option back to its standard value.
 9. **Save the Daisy files.** Saves the set-up files of the first ticked run, to run Daisy anywhere.
@@ -200,7 +200,7 @@ The chemical question follows a chemical applied to the soil: a mobile tracer, a
 2. **Rain factor.** Multiplies the rain of the weather file.
 3. **Weather for all runs.** The one weather choice of every Daisy simulation: the weather of the SWAFL project when one is loaded, the built-in Taastrup weather, a built-in station, online weather or a file.
 4. **Runs compared.** Each ticked run is one Daisy simulation; the figures compare them.
-5. **What I am interested in.** Tick the processes of Fig. 1 whose figures should be drawn as well, or write them in words.
+5. **What I am interested in.** Tick the processes of the map whose figures should be drawn as well, or write them in words.
 6. **Run Daisy.** Runs every ticked simulation and draws the figures.
 7. **Standard options.** Puts every option back to its standard value.
 8. **Save the Daisy files.** Saves the set-up files of the first ticked run, to run Daisy anywhere.
@@ -220,7 +220,7 @@ The soil question runs the same crops, weather and management on the built-in sa
 3. **Fertiliser factor.** Multiplies the fertiliser of the rotation.
 4. **Weather for all runs.** The one weather choice of every Daisy simulation: the weather of the SWAFL project when one is loaded, the built-in Taastrup weather, a built-in station, online weather or a file.
 5. **Runs compared.** Each ticked run is one Daisy simulation; the figures compare them.
-6. **What I am interested in.** Tick the processes of Fig. 1 whose figures should be drawn as well, or write them in words.
+6. **What I am interested in.** Tick the processes of the map whose figures should be drawn as well, or write them in words.
 7. **Run Daisy.** Runs every ticked simulation and draws the figures.
 8. **Standard options.** Puts every option back to its standard value.
 9. **Save the Daisy files.** Saves the set-up files of the first ticked run, to run Daisy anywhere.
@@ -242,13 +242,13 @@ This card leads to the set-up editor, where a .dai file of your own is run, and 
 
 ### Scenarios: processes to draw as well
 
-Under the runs a list of the processes of Fig. 1 of the Daisy paper can be ticked, or described in words. Daisy then writes the logs these figures need.
+Under the runs a list of the processes of the process map can be ticked, or described in words. Daisy then writes the logs these figures need.
 
 ![Scenarios: processes to draw as well. Screen 21 of the Daisy workbench.](images/daisy11/dz_scen_08.jpg){width=100% height=17cm}
 
 **What the arrows point to.**
 
-1. **Processes of Fig. 1.** Weather, snow, canopy, soil water, biopores, drains, heat and ice, nitrate, ammonium, organic matter, carbon, denitrification, photosynthesis and crop growth.
+1. **Processes of the map.** Weather, snow, canopy, soil water, biopores, drains, heat and ice, nitrate, ammonium, organic matter, carbon, denitrification, photosynthesis and crop growth.
 2. **In words.** Write for example snow and soil temperature in winter; the matching processes are ticked.
 3. **Run Daisy.** Runs the simulations and draws the standard figures and these.
 

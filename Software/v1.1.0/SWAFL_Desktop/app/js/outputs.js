@@ -3,7 +3,7 @@
      resolution the computer can draw (the layer is drawn again at that size, so lines and letters stay sharp), copy it, save the live numbers, save and load the
      settings of the widgets, and save every layer at once.
    - On every section of the dashboard: collapse, save as a picture at 300 or 600 dpi, copy, and save the numbers of its tables and charts.
-   - A Figure tab: the map of the processes of Daisy (Fig. 1 style) marked for the layer; choose a process and the outputs that depend on it light up, choose an output
+   - A Figure tab: the map of the processes of Daisy  marked for the layer; choose a process and the outputs that depend on it light up, choose an output
      and its processes light up. */
 'use strict';
 window.SWOut = (() => {

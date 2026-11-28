@@ -34,7 +34,7 @@ This chapter gathers the equations and the principles behind the tabs of the Dai
 **Guiding principles.** Daisy follows four principles that explain how its figures behave.
 
 1. *Conservation.* Water, nitrogen, carbon and heat are tracked as balances: what enters, what leaves and what changes in storage must agree. The tab Mass balance tests this on any log.
-2. *One dimension, many processes.* The soil is a vertical column. Water, heat and solutes move up and down; the processes of Fig. 1 (snow, canopy, litter, pond, biopores, drains, organic matter, crop) are coupled to that column.
+2. *One dimension, many processes.* The soil is a vertical column. Water, heat and solutes move up and down; the processes of the map (snow, canopy, litter, pond, biopores, drains, organic matter, crop) are coupled to that column.
 3. *Rates with limiting factors.* Most biological rates are a potential rate multiplied by factors between 0 and 1 for temperature, water, oxygen or nutrients, so a figure changes shape when one factor becomes limiting.
 4. *Demand and supply.* The atmosphere sets the demand for water and the soil sets the supply; the crop transpires the smaller of the two, and the shortage shows as stress.
 
@@ -112,7 +112,7 @@ Here $c$ is the concentration in the soil water, $s$ the sorbed amount, $\rho_b$
 
 ### Organic matter, mineralisation and nitrification
 
-The organic matter pools (AOM1, AOM2, SMB1, SMB2, SOM1, SOM2, SOM3 in Fig. 1) decay by first order kinetics, with a part of the decayed carbon built into other pools (the efficiency $E$) and the rest released as carbon dioxide:
+The organic matter pools (AOM1, AOM2, SMB1, SMB2, SOM1, SOM2, SOM3 ) decay by first order kinetics, with a part of the decayed carbon built into other pools (the efficiency $E$) and the rest released as carbon dioxide:
 
 $$
 \frac{\mathrm{d}C_i}{\mathrm{d}t}=-k_i\,f_T(T)\,f_\theta(h)\,C_i+\sum_j E_{ji}\,k_j\,f_T\,f_\theta\,C_j+\text{inputs},
@@ -142,7 +142,7 @@ $$
 
 ### The crop: light, assimilates and growth
 
-The crop module follows the chain of the right half of Fig. 1.
+The crop module follows the chain of the right half of the process map.
 
 1. *Light interception.* The absorbed light is $I_a=I_0\left(1-e^{-k\,\mathrm{LAI}}\right)$ with the leaf area index summed down the canopy.
 2. *Photosynthesis.* The gross assimilation of a leaf layer rises with light and saturates, $A=A_{max}\left(1-e^{-\varepsilon I/A_{max}}\right)$ with the quantum efficiency $\varepsilon$, and is reduced by water stress (through the stomata), by temperature, by senescence and by the nitrogen content of the leaves (the boxes Stress factors and Senescence).
@@ -155,7 +155,7 @@ The crop module follows the chain of the right half of Fig. 1.
 | Tab | Law behind the figure | Where it is computed |
 |:--|:--|:--|
 | Scenarios and Experiments | All of the above, in Daisy 7.1.14 | Daisy in the desktop app |
-| Process map | The processes of Fig. 1 and the factors that act on them | Map and tables of the workbench |
+| Process map | The processes of the map and the factors that act on them | Map and tables of the workbench |
 | Log plots, Run comparison | The columns of the logs, differences and the smallest meaningful level | The workbench |
 | Mass balance | $\text{inputs}-\text{outputs}-\Delta\text{content}=\text{residual}$ per quantity | The workbench |
 | Soil column | Richards equation, van Genuchten and Mualem, Feddes | The workbench (own solver) |

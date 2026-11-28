@@ -142,7 +142,7 @@ const MENUS = [
   { label: 'Daisy', items: [
     { label: 'Choose a scenario (what do you want to find out?)...', icon: 'chart', act: () => DaisyUI.open('scen') },
     { label: 'Describe an experiment in your own words (plan, batch, figures)...', icon: 'run', act: () => DaisyUI.open('exp') },
-    { label: 'Map of the Daisy processes (Fig. 1)...', icon: 'layers', act: () => DaisyUI.open('proc') },
+    { label: 'Map of the Daisy processes...', icon: 'layers', act: () => DaisyUI.open('proc') },
                         { label: 'My data: online weather, file, soil...', icon: 'drop', act: () => DaisyUI.open('data') },
     { label: 'Collect Daisy files...', icon: 'open', act: () => DaisyUI.open('plot') },
     { label: 'Plot Daisy logs...', icon: 'chart', act: () => DaisyUI.open('plot') },
