@@ -502,5 +502,19 @@
     let csz = 0; cen.forEach(b => csz += b.length); const end = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(names.length), u16(names.length), u32(csz), u32(off), u16(0)));
     const all = parts.concat(cen, [end]); let tot = 0; all.forEach(b => tot += b.length); const o = new Uint8Array(tot); let p = 0; all.forEach(b => { o.set(b, p); p += b.length; }); return o;
   };
+  // the same zip as a Blob, made in short slices: the checksum of a large file is worked out a few megabytes at a time with a pause
+  // between, and the parts are not copied into one array (the browser joins them), so the window keeps answering while a zip is made
+  E.zipBlob = async function (files, onStep) {
+    const enc = new TextEncoder(), names = Object.keys(files), parts = [], cen = []; let off = 0, t0 = performance.now();
+    const rest = async () => { if (performance.now() - t0 > 10) { await (root.SWTask ? root.SWTask.yield() : new Promise(r => setTimeout(r, 0))); t0 = performance.now(); } };
+    const u16 = v => [v & 255, v >>> 8 & 255], u32 = v => [v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255];
+    for (let i = 0; i < names.length; i++) { const n = names[i]; await rest(); if (onStep) onStep(i + 1, names.length);
+      let v = files[n]; if (typeof v === 'function') v = await v(); if (v == null) v = ''; const nb = enc.encode(n), db = typeof v === 'string' ? enc.encode(v) : (v instanceof Uint8Array ? v : new Uint8Array(v));
+      let c = 0xFFFFFFFF; for (let p = 0; p < db.length; p += 2e6) { const e = Math.min(db.length, p + 2e6); for (let k = p; k < e; k++) c = CRC[(c ^ db[k]) & 255] ^ (c >>> 8); await rest(); } c = (c ^ 0xFFFFFFFF) >>> 0;
+      const lh = new Uint8Array([0x50, 0x4b, 3, 4].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(c), u32(db.length), u32(db.length), u16(nb.length), u16(0))); parts.push(lh, nb, db);
+      cen.push(new Uint8Array([0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(c), u32(db.length), u32(db.length), u16(nb.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), nb); off += lh.length + nb.length + db.length; }
+    let csz = 0; cen.forEach(b => csz += b.length); const end = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(names.length), u16(names.length), u32(csz), u32(off), u16(0)));
+    return new Blob(parts.concat(cen, [end]), { type: 'application/zip' });
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.DaisyExp = E;
 })(typeof window !== 'undefined' ? window : globalThis);

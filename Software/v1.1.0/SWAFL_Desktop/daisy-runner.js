@@ -79,7 +79,7 @@ function runJob(job, opt) {
     const main = path.join(dir, job.main), wd = path.dirname(main); let out = '', err = '';
     const p = spawn(exe, [path.basename(main)], { cwd: wd, env: envFor(exe), windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });   // no console window, no waiting for input
     // below normal priority: the program of the user (the window, the mouse, the other programs) always gets the processor first, so the computer stays usable while many runs go on
-    try { if (p.pid) os.setPriority(p.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (e) { }
+    try { if (p.pid) os.setPriority(p.pid, os.constants.priority.PRIORITY_LOW); } catch (e) { try { os.setPriority(p.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (e2) { } }   /* the lowest priority (Windows: idle): Daisy only uses the processor time nothing else wants */
     ACTIVE.add(p); const to = setTimeout(() => { try { p.kill(); } catch (e) { } }, opt.timeoutMs || 1800000);
     const CAP = 60000, keep = (a, d) => { a += d; return a.length > CAP * 2 ? a.slice(-CAP) : a; };   // only the end of what Daisy prints is kept: a chatty run no longer fills the memory
     p.stdout.on('data', d => { out = keep(out, d); if (opt.onOut) opt.onOut(String(d)); }); p.stderr.on('data', d => { err = keep(err, d); if (opt.onOut) opt.onOut(String(d)); });

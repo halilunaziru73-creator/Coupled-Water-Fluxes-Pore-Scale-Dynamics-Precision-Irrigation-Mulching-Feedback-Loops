@@ -24,7 +24,7 @@ window.DaisyPlot = (() => {
 
   // canvas of the right size, the title and the subtitle; returns the drawing context and the free area
   function frame(cv, o, hDefault) {
-    const par = cv.parentNode, w = Math.max(360, (par ? par.clientWidth : 800) - 4), h = o.h || hDefault || 300, r = (o.rs || Math.max(2, Math.ceil(window.devicePixelRatio || 1))) * (API.exportScale || 1);   /* sharp at the pixels of the screen (a figure saved as a picture uses exportScale); 1.5 times the screen made each figure up to 2.3 times more pixels to fill */
+    const par = cv.parentNode, w = Math.max(360, (par ? par.clientWidth : 800) - 4), h = o.h || hDefault || 300, r = (API.exportScale || 1) > 1 ? API.exportScale : (o.rs || Math.max(2, Math.ceil(window.devicePixelRatio || 1)));   /* a saved picture: exactly the scale asked for (3 = about 300 dpi), not that scale on top of the screen's two */   /* sharp at the pixels of the screen (a figure saved as a picture uses exportScale); 1.5 times the screen made each figure up to 2.3 times more pixels to fill */
     cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.width = w + 'px'; cv.style.height = h + 'px';
     const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.textBaseline = 'alphabetic';
     // texts the person edited (Titles button of the figure) replace the ones of the program; the program's own are kept to restore them

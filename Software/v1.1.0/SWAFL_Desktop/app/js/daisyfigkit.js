@@ -14,10 +14,20 @@ window.DaisyFigKit = (() => {
   }
   const blobOf = cv => new Promise(res => cv.toBlob(res, 'image/png'));
   const dl = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = window.SWAFLDate ? SWAFLDate.name(name) : name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  // a figure that is not on the screen (shown only when its process is chosen on the map, or in a closed group) is shown and drawn for
+  // its picture and hidden again afterwards, so that no saved picture is ever empty; give back what show changed
+  function show(card) {
+    const undo = []; for (let el = card; el && el !== document.body; el = el.parentElement) {
+      if (el.tagName === 'DETAILS' && !el.open) { el.open = true; undo.push(() => { el.open = false; }); }
+      if (el.style && el.style.display === 'none') { el.style.display = ''; undo.push(() => { el.style.display = 'none'; }); } }
+    if (card._draw && !card._drawn) { card._drawn = true; try { card._draw(); } catch (e) { } undo.push(() => { card._drawn = false; cvs(card).forEach(c => { c.width = 0; c.height = 0; }); }); }
+    return () => undo.reverse().forEach(f => f());
+  }
+  K.show = show;
   // the picture of a figure card at a scale (1 = screen, 3 = about 300 dpi, 6 = about 600 dpi); the figure is drawn again at that scale
   async function picture(card, o, scale) {
     const P = window.DaisyPlot; let e = scale || 1;
-    if (e > 1 && o && o.redraw && P) { const a0 = area(card) / Math.pow(P.exportScale || 1, 2); e = Math.max(1, Math.min(e, Math.sqrt(70e6 / Math.max(1, a0)))); P.exportScale = e; try { o.redraw(); } catch (x) { console.warn(x); } }
+    if (e > 1 && o && o.redraw && P) { const a0 = cvs(card).reduce((a, c) => a + (parseFloat(c.style.width) || c.width / 2) * (parseFloat(c.style.height) || c.height / 2), 0); e = Math.max(1, Math.min(e, Math.sqrt(24e6 / Math.max(1, a0))));   /* at most 24 million pixels a picture */ P.exportScale = e; try { o.redraw(); } catch (x) { console.warn(x); } }
     await (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 0)));   /* the window is free between the drawing and the picture */
     const out = compose(cvs(card), +card.dataset.cols || 1); const blob = out ? await blobOf(out) : null;
     if (P && P.exportScale !== 1) { P.exportScale = 1; try { o && o.redraw && o.redraw(); } catch (x) { } }
@@ -71,7 +81,7 @@ window.DaisyFigKit = (() => {
     const files = {}, list = Array.from(host.querySelectorAll('.dzfig')).filter(c => c.querySelector('canvas'));
     const ready = c => { if (c._go) { try { c._go(); } catch (e) { } c._go = null; } };
     list.forEach((c, i) => { const nm = name + '/' + String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent);
-      files[nm + '.png'] = async () => { ready(c); const was = c.dataset.open; if (was === '0' && c._fkSet) c._fkSet(true); const r = await picture(c, c._fkOpt, scale || 3); if (was === '0' && c._fkSet) c._fkSet(false); return r.blob ? new Uint8Array(await r.blob.arrayBuffer()) : new Uint8Array(0); };
+      files[nm + '.png'] = async () => { ready(c); const was = c.dataset.open; if (was === '0' && c._fkSet) c._fkSet(true); const back = show(c); let r; try { r = await picture(c, c._fkOpt, scale || 3); } finally { back(); } if (was === '0' && c._fkSet) c._fkSet(false); return r.blob ? new Uint8Array(await r.blob.arrayBuffer()) : new Uint8Array(0); };
       files[nm + '.csv'] = async () => { ready(c); const t = csvOf(c); return t ? '\ufeff' + t : ''; }; });
     return files;
   };
@@ -80,8 +90,8 @@ window.DaisyFigKit = (() => {
   // every figure of a result as files: { 'name/01_title.png': bytes, 'name/01_title.csv': text }
   K.collect = async function (host, name, scale, onStep) {
     const files = {}, list = Array.from(host.querySelectorAll('.dzfig')).filter(c => c.querySelector('canvas'));
-    for (let i = 0; i < list.length; i++) { await (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 0))); const tS = performance.now(); const c = list[i], was = c.dataset.open; if (was === '0' && c._fkSet) c._fkSet(true); if (onStep) onStep(i + 1, list.length); const nm = String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent);
-      const r = await picture(c, c._fkOpt, scale || 3); if (r.blob) files[name + '/' + nm + '.png'] = new Uint8Array(await r.blob.arrayBuffer()); const t = csvOf(c); if (t) files[name + '/' + nm + '.csv'] = '\ufeff' + t; if (was === '0' && c._fkSet) c._fkSet(false); await K.rest(tS); }
+    for (let i = 0; i < list.length; i++) { await (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 0))); if (K.stopNow) { K.stopNow = false; const er = new Error('stopped'); er.stopped = true; throw er; } const tS = performance.now(); const c = list[i], was = c.dataset.open; if (was === '0' && c._fkSet) c._fkSet(true); if (onStep) onStep(i + 1, list.length); const nm = String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent);
+      const back = show(c); let r; try { r = await picture(c, c._fkOpt, scale || 3); } finally { back(); } if (r.blob) files[name + '/' + nm + '.png'] = new Uint8Array(await r.blob.arrayBuffer()); const t = csvOf(c); if (t) files[name + '/' + nm + '.csv'] = '\ufeff' + t; if (was === '0' && c._fkSet) c._fkSet(false); await K.rest(tS); }
     return files;
   };
   // the processes of one figure as chips; a click opens the figures of that process inside the card
@@ -118,8 +128,8 @@ window.DaisyFigKit = (() => {
     bar.querySelector('[data-b="c"]').onclick = () => cards().forEach(c => c._fkSet && c._fkSet(false)); bar.querySelector('[data-b="e"]').onclick = () => cards().forEach(c => c._fkSet && c._fkSet(true));
     bar.querySelector('[data-b="z"]').onclick = async e => {
       const btn = e.target, sc = +bar.querySelector('[data-b="r"]').value, files = {}, list = cards(); btn.disabled = true;
-      for (let i = 0; i < list.length; i++) { await (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 0))); const tS = performance.now(); const c = list[i], was = c.dataset.open; if (was === '0') c._fkSet(true); btn.textContent = 'Drawing ' + (i + 1) + ' of ' + list.length + '...'; const r = await picture(c, c._fkOpt, sc); if (r.blob) files[(o.name || 'daisy') + '/' + String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent) + '.png'] = new Uint8Array(await r.blob.arrayBuffer()); const t = csvOf(c); if (t) files[(o.name || 'daisy') + '/' + String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent) + '.csv'] = '﻿' + t; if (was === '0') c._fkSet(false); }
-      btn.disabled = false; btn.textContent = 'All pictures (zip)'; if (!Object.keys(files).length || !window.DaisyExp) return; dl(new Blob([window.DaisyExp.zip(files)], { type: 'application/zip' }), (o.name || 'daisy') + '-figures.zip');
+      for (let i = 0; i < list.length; i++) { await (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 0))); const tS = performance.now(); const c = list[i], was = c.dataset.open; if (was === '0') c._fkSet(true); btn.textContent = 'Drawing ' + (i + 1) + ' of ' + list.length + '...'; const back = show(c); let r; try { r = await picture(c, c._fkOpt, sc); } finally { back(); } if (r.blob) files[(o.name || 'daisy') + '/' + String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent) + '.png'] = new Uint8Array(await r.blob.arrayBuffer()); const t = csvOf(c); if (t) files[(o.name || 'daisy') + '/' + String(i + 1).padStart(2, '0') + '_' + sane((c.querySelector('b') || {}).textContent) + '.csv'] = '﻿' + t; if (was === '0') c._fkSet(false); }
+      btn.disabled = false; btn.textContent = 'All pictures (zip)'; if (!Object.keys(files).length || !window.DaisyExp) return; dl((window.DaisyExp.zipBlob ? await window.DaisyExp.zipBlob(files) : new Blob([window.DaisyExp.zip(files)], { type: 'application/zip' })), (o.name || 'daisy') + '-figures.zip');
     };
     return bar;
   };
