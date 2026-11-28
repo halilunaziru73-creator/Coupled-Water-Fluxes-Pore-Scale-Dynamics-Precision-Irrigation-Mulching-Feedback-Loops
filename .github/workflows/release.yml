@@ -39,7 +39,11 @@ jobs:
     env:
       VER: ${{ github.event.inputs.version || github.ref_name }}
     steps:
+      - name: Allow long file names on Windows
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Software/${{ env.VER }}/SWAFL_Desktop   # only the app: the rest of the repository has paths too long for Windows
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Install
