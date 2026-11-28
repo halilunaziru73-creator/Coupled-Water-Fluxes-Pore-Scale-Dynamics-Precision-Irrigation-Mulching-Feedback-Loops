@@ -1,8 +1,6 @@
 name: Build SWAFL.exe
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 permissions:
   contents: write
 jobs:

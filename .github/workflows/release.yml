@@ -1,7 +1,16 @@
-# Publishes a GitHub release when a version tag (v1.1.0, v1.2.0 ...) is pushed:
-# the desktop application (zip) and the manual (PDF) are attached, the notes are the RELEASE_NOTES file of that version.
+# Publishes a GitHub release of SWAFL Desktop.
+# One click: Actions -> Release -> Run workflow (the version is v1.1.0 unless you type another).
+# It also runs by itself when a version tag (v1.1.0, v1.2.0 ...) is pushed.
+# The release gets: the notes of Software/<version>/RELEASE_NOTES_<version>.md, the desktop application (zip),
+# the manual (PDF) and the Windows installer SWAFL.exe, built here from the same version.
 name: Release
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (the folder Software/<version> must exist)'
+        required: true
+        default: 'v1.1.0'
   push:
     tags: ['v*']
 permissions:
@@ -9,16 +18,39 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      VER: ${{ github.event.inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: false
-      - name: Publish the release
+      - name: Publish the release with the zip, the manual and the notes
         uses: softprops/action-gh-release@v2
         with:
-          name: SWAFL Desktop ${{ github.ref_name }}
-          body_path: Software/${{ github.ref_name }}/RELEASE_NOTES_${{ github.ref_name }}.md
+          tag_name: ${{ env.VER }}
+          target_commitish: ${{ github.sha }}
+          name: SWAFL Desktop ${{ env.VER }}
+          body_path: Software/${{ env.VER }}/RELEASE_NOTES_${{ env.VER }}.md
           make_latest: true
           files: |
-            Software/${{ github.ref_name }}/SWAFL_Desktop.zip
-            Software/${{ github.ref_name }}/Manual/SWAFL_Manual_${{ github.ref_name }}.pdf
+            Software/${{ env.VER }}/SWAFL_Desktop.zip
+            Software/${{ env.VER }}/Manual/SWAFL_Manual_${{ env.VER }}.pdf
+  exe:
+    needs: release
+    runs-on: windows-latest
+    env:
+      VER: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install
+        shell: bash
+        run: cd "Software/$VER/SWAFL_Desktop" && npm install
+      - name: Build SWAFL.exe
+        shell: bash
+        run: cd "Software/$VER/SWAFL_Desktop" && npm run dist
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Attach SWAFL.exe to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.VER }}
+          files: Software/${{ env.VER }}/SWAFL_Desktop/dist/SWAFL.exe
