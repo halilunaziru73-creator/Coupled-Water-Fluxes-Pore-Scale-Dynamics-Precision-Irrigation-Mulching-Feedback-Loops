@@ -3807,7 +3807,7 @@ function drawV1Detail() {
   for (let d = 0; d <= k; d++) if (ss[d] > thr) { above++; ctx.beginPath(); ctx.moveTo(xm(d), y1 + 22); ctx.lineTo(xm(d), y1 + 32); ctx.stroke(); }
   T('sensor beyond trigger', x0, y1 + 47, { s: 10, c: MUTE });
   // soil column with live readings
-  const cx = 84, cw = 92, cy = 418, ppc = 2.2; drawSection(cx, cy, cw, 100, ppc); depthAxis(cx - 2, cy, 100, ppc, 25); horizonTags(cx - 28, cy, ppc, 100);
+  const cx = 84, cw = 92, cy = 418, ppc = 2.0; drawSection(cx, cy, cw, 100, ppc); depthAxis(cx - 2, cy, 100, ppc, 25); horizonTags(cx - 52, cy, ppc, 100);   /* the column ends above the annual line and the horizon letters stand clear of the depth numbers (they were written over each other) */
   T('Soil profile and sensor readings', 16, 396, { s: 11, b: true });
   dps.forEach(q => {
     const yy = cy + q.d * ppc, v = profileAt(pk + '_irr', k)[q.i], hot = v > thr;
@@ -5223,7 +5223,7 @@ function drawV2Detail() {
   T('Soil pressure head through ' + detCal(), 16, 22, { s: 14, b: true }); T(datasetNote(), 16, 38, { s: 10.5, c: MUTE });
   legendRow([{ c: '#1B6FD8', t: 'irrigated' }, { c: '#E8912D', t: 'rainfed' }, { c: '#111', w: 1.4, dash: [3, 3], t: 'sensor depth ' + z + ' cm' }], 16, 62);
   drawSection(x0, y0, x1 - x0, maxCm, ppc); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(x0, y0, x1 - x0, maxCm * ppc);
-  depthAxis(x0, y0, maxCm, ppc, 25); horizonTags(x0 - 30, y0, ppc, maxCm); T('depth', 40, y0 - 8, { s: 10, c: MUTE });
+  depthAxis(x0, y0, maxCm, ppc, 25); horizonTags(x0 - 36, y0, ppc, maxCm); T('depth', 40, y0 - 8, { s: 10, c: MUTE });
   ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1; [10, 100, 1000, 10000, 100000].forEach(v => { ctx.beginPath(); ctx.moveTo(xm(v), y0); ctx.lineTo(xm(v), y1); ctx.stroke(); T(v.toLocaleString('en-US'), xm(v), y1 + 14, { s: 9, a: 'center', c: MUTE }); });
   T('suction (cm, log scale)', (x0 + x1) / 2, y1 + 28, { s: 10, a: 'center', c: MUTE });
   const refl = (v, col, txt, dy) => { ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(xm(v), y0); ctx.lineTo(xm(v), y1); ctx.stroke(); ctx.setLineDash([]); T(txt, xm(v), y0 - dy, { s: 9.5, b: true, c: col, a: 'center' }); };
