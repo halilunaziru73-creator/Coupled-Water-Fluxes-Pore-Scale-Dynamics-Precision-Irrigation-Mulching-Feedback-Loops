@@ -4,6 +4,10 @@ SWAFL (Soil Water, Atmosphere, Feedback and Layout workbench) is a soil-water an
 
 ### Download and start (Windows)
 
+**Easiest:** download **SWAFL.exe** below (it is added a few minutes after the release is published, when it has been built) and double-click it: a setup window installs SWAFL, puts the icon on the Desktop and in the Start menu, and starts it.
+
+**Or from the zip:**
+
 1. Download **SWAFL_Desktop.zip** below and unzip the whole folder (for example to your Desktop).
 2. Open the folder `SWAFL_Desktop` and double-click **START_SWAFL.bat**.
 3. Accept the licence agreement. The first start needs an internet connection: if Node.js is not on the computer, a portable copy (about 30 MB) is downloaded into the folder, and the program parts are installed. Later starts are quick and work offline.
@@ -34,6 +38,7 @@ https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamic
 
 ### Files
 
+- **SWAFL.exe**: the Windows installer of SWAFL 1.1.0 (built automatically from this version).
 - **SWAFL_Desktop.zip**: the desktop application, version 1.1.0, with Daisy 7.1.14 for Windows.
 - **SWAFL_Manual_v1.1.0.pdf**: the user manual.
 
