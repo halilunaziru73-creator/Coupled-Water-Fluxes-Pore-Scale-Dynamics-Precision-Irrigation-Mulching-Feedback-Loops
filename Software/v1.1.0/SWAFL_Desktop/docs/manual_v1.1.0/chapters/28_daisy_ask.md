@@ -280,6 +280,11 @@ The Experiments tab turns a choice into a set of Daisy runs: start from a ready 
 Five factors change the van Genuchten-Mualem curves of every horizon of the built-in soils (ResFarm.dai), as in the sensitivity studies of soil water retention and conductivity: **K_sat** (multiplied, for example 0.25, 1, 4), **alpha** (multiplied: 0.5, 1, 2), **n** (n - 1 multiplied, so n stays above 1: 0.7, 1, 1.3), **Theta_sat** (multiplied, kept below 0.7: 0.9, 1, 1.1) and the tortuosity **l** (added: -1, 0, 1). Only the numbers inside each (hydraulic M_vG ...) block of the soil file of the run change; the README of each run shows them. In a test with Daisy 7.1.14 on the loam, K_sat x 4, alpha x 2, n x 1.3, Theta_sat x 1.1 and l + 1 together raised matrix percolation from 177 to 222 mm and removed the runoff of the season. Combined with *Which combination is best*, they show which soil property matters most for yield, drainage and leaching.
 
 
+
+### Runs made in advance {#daisy-prerun}
+
+The ready combinations of **Best combinations** are run once in advance with Daisy 7.1.14, on exactly the set-up files that SWAFL writes for it. When you press **Run all** or **Run one by one** and a run has the same set-up (same soil, weather, levels and parameters), SWAFL reads its results at once instead of running Daisy again. In the browser, where Daisy itself cannot run, the ready combinations therefore run too, in about a second. The tables, figures and statistics of the experiment are the same, because they come from the annual logs, which are kept in full. The day-by-day logs (water content by depth, crop growth day by day) come only from a run of Daisy itself: in the desktop app the button **Run Daisy itself** under the result runs them. As soon as anything is changed, the set-up is different and Daisy runs as usual.
+
 \newpage
 
 ### Experiments: best combinations to start with
