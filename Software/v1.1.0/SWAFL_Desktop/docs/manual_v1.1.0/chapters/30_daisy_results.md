@@ -1202,7 +1202,7 @@ The quantity is chosen in the box *Quantity* (the daily logs of the runs) and ca
 
 ## Where the results are saved: you choose the folder {#daisy-save-folder}
 
-SWAFL does not write the results of experiments to a hidden folder any more. While the runs are made, the files are kept in a temporary place that is shown only as a note; nothing is saved to the computer by itself. When the runs have finished, *Save the outputs of this experiment* and *Save both: outputs and raw Daisy files* ask for a folder with the usual window of the computer, and write into the folder chosen. *Open folder* shows what was saved. If the window is closed without a choice, nothing is written and the results stay on the screen for another try.
+SWAFL does not write the results of experiments to a hidden folder any more. While the runs are made, the files are kept in a temporary place that is shown only as a note; nothing is saved to the computer by itself. When the runs have finished, *Save both in a folder* (in *Save the outputs*, at the end of the results) asks for a folder with the usual window of the computer, and writes into the folder chosen. *Open folder* shows what was saved. If the window is closed without a choice, nothing is written and the results stay on the screen for another try.
 
 ## Hover texts and the details of the measured process map
 
@@ -1286,12 +1286,13 @@ The outputs here are the outputs of the Daisy simulation: the files Daisy wrote 
 
 ## Saving the outputs and the raw files of Daisy together
 
-The results bar has three ways to save: *Save the outputs of this experiment* (README, plan, design, results table and every figure, written next to the runs on the desktop), *as a zip*, and **Save both: outputs and raw Daisy files**, one .zip with two folders:
+Everything that is saved is in one place, the last panel of the results, **Save the outputs** (the button *Save the outputs* at the top of the results jumps there). Nothing in the figures above it saves files, and nothing is drawn for the files until a button here is pressed:
 
-* *Outputs/*: everything SWAFL made from the runs, the figures of every log included, each as a picture at 300 dpi with the numbers behind it as a CSV table.
-* *Raw/*: one folder for every run, with *outputs/* (the .dlf logs and daisy.log exactly as Daisy wrote them) and *setup/* (Runfile.dai and the files it includes), so every run can be repeated and every figure checked against the numbers of Daisy.
+1. *The results of the experiment*: README, plan, design, results table and every figure, each as a picture at 300 dpi with the numbers behind it as a CSV table, as a zip (or next to the runs, when the runs are kept in a folder you chose). *Table only (CSV)*, *Report (HTML)* and *All pictures (zip)* save one part.
+2. *The files Daisy wrote*: the .dlf logs and daisy.log of every run, unchanged, in the full-screen viewer, and the folder they are in.
+3. *Both, together*. On the desktop a folder is chosen first; the computer copies the runs there (each with its set-up and the logs, nothing is read into the window), then the results of the experiment are written beside them in *Outputs/*. In the browser: one .zip with *Outputs/* and *Raw/*.
 
-On the desktop the outputs are written next to the runs as well. In the table of the raw output of a run, the name of the run is written once, beside all of its files.
+Under it, *The files of every run, one by one* opens, edits or saves a single file. After a run SWAFL writes only the small tables by itself; the figures are drawn when a save is asked for, so the window stays quick after every run.
 
 ## Compare similar runs in Log plots {#daisy-cmp-similar}
 

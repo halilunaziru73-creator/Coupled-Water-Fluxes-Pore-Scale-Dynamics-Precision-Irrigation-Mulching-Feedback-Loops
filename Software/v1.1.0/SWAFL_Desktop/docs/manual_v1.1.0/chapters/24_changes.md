@@ -372,3 +372,10 @@
 - Saving the outputs of an experiment is about six times faster (a test experiment with 142 figures: from 58 s to 9 s) and the window keeps answering during it: a figure is saved at exactly the 300 dpi asked for (before, at twice that in each direction), the zip is packed in short slices and the files are written to the disk in the background.
 - Pressing Save while the automatic saving after a run is still at work ends the automatic saving first, so every figure is never drawn twice at once.
 - The figures shown only when their process is chosen on the map are now drawn for the saved outputs too (before, they were saved as empty pictures).
+
+## All the saving at the end of the results; no freezing when saving (November 2026)
+
+- Every button that saves files is in one panel at the end of the results, **Save the outputs**, in three steps: the results of the experiment, the files Daisy wrote, both together. The results start with the figures; the button *Save the outputs* at the top jumps to the end. The files of a run are no longer listed in the middle, under *One run in detail*.
+- After a run SWAFL no longer draws every figure again by itself (this went on in the background for a minute or more after every experiment and made the window slow); it writes only the small tables, and the figures are drawn when a save is asked for.
+- *Save both* on the desktop: the folder is chosen first and the computer copies the runs there itself, without reading them into the window; the results are written beside them. Copying, reading and listing run files no longer stop the program while the disk works.
+- *Save as a zip* is offered while the runs are in the temporary folder (which is removed when SWAFL closes); *Save next to the runs* only when they are kept.
