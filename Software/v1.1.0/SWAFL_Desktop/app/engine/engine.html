@@ -6766,7 +6766,7 @@ function loop() {
   if (window.__idleStart) { requestAnimationFrame(loop); return; }   // desktop start-up: nothing is drawn until the person opens a layer (the first picture used to cost about a second, much more on a slow computer)
   // pacing: when a picture takes long to draw (a slow computer, a busy layer), the next frames are skipped so that the clicks, the scroll and the typing of the person always get the processor in between; nothing is cut when the drawing is fast
   const t0 = performance.now(), dm = window.__drawMs || 0;
-  if (dm > 22 && t0 - (window.__lastDraw || 0) < 1.5 * dm && !window.__physOnce) { requestAnimationFrame(loop); return; }
+  if (dm > 22 && t0 - (window.__lastDraw || 0) < 1.5 * dm) { requestAnimationFrame(loop); return; }   /* (this check was never reached: __physOnce stays true after the first picture) */
   // covered by a window of the program, or nothing has been touched for three seconds: the picture rests (covered) or is drawn at most thirty times a second (still)
   if (window.__covered) { requestAnimationFrame(loop); return; }
   if (dm > 4 && t0 - (window.__lastInput || 0) > 3000 && t0 - (window.__lastDraw || 0) < 31) { requestAnimationFrame(loop); return; }
