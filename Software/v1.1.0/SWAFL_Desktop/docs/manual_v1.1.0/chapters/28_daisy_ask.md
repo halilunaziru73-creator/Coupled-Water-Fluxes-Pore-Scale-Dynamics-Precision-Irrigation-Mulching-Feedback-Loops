@@ -283,7 +283,7 @@ Five factors change the van Genuchten-Mualem curves of every horizon of the buil
 
 ### Runs made in advance {#daisy-prerun}
 
-The ready combinations of **Best combinations** are run once in advance with Daisy 7.1.14, on exactly the set-up files that SWAFL writes for it. When you press **Run all** or **Run one by one** and a run has the same set-up (same soil, weather, levels and parameters), SWAFL reads its results at once instead of running Daisy again. In the browser, where Daisy itself cannot run, the ready combinations therefore run too, in about a second. The tables, figures and statistics of the experiment are the same, because they come from the annual logs, which are kept in full. The day-by-day logs (water content by depth, crop growth day by day) come only from a run of Daisy itself: in the desktop app the button **Run Daisy itself** under the result runs them. As soon as anything is changed, the set-up is different and Daisy runs as usual.
+In the browser, where Daisy itself cannot run, some of the ready combinations of **Best combinations** show results made in advance with Daisy 7.1.14 on exactly the set-up files that SWAFL writes for them: **Run all** reads them at once. Only the annual logs are kept, so the tables and figures of the experiment are complete, but the day-by-day logs are not. As soon as anything is changed, or for the other combinations, the experiment is run in the desktop app. The desktop app always runs Daisy itself.
 
 \newpage
 

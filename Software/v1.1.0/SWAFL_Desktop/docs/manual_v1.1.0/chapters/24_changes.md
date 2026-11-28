@@ -347,6 +347,6 @@
 
 ## Faster experiments (November 2026)
 
-- The ready combinations of **Best combinations** are run in advance with Daisy 7.1.14. A run with exactly the same set-up is read at once, so these experiments now also run in the browser, in about a second, and in the desktop app without waiting for Daisy. Anything changed makes Daisy run as usual. The desktop app keeps the button **Run Daisy itself** for the day-by-day logs.
+- In the browser, some ready combinations of **Best combinations** show results made in advance with Daisy 7.1.14 for exactly their set-up (annual logs). The desktop app always runs Daisy itself.
 - The figures of an experiment are drawn many at a time in short slices, the analyses of variance of the key results run side by side in background threads, and the cell means and variance shares are found from an index of the runs. The prepared experiments show their results two to ten times sooner, with the same numbers and the same pictures.
 - Desktop app: Daisy runs use every processor core but one (two on large computers), and the next run starts at once.

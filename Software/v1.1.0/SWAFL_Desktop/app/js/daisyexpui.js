@@ -474,7 +474,7 @@
       D.note('Xst', 'Preparing the runs: the set-ups are written and the design is checked. You can keep working in SWAFL meanwhile.');
       const design = override || X.design(currentPlan()), files = await commonFiles(), jobs = await buildJobs(design, files), fids = override ? st.fids : design.factors.map(f => f.id);
       // the runs made in advance: a run whose set-up is exactly one of them is read at once instead of being run again (in the browser, where Daisy cannot run, all of them must be found)
-      let pre = null; if (window.DaisyPre && st.usePre !== false) { try { const m = await window.DaisyPre.match(jobs); if (m.found && (desk || m.found === m.total)) pre = m; } catch (e) { } }
+      let pre = null; if (window.DaisyPre && !desk && st.usePre !== false) {   /* only in the browser: the desktop app always runs Daisy itself */ try { const m = await window.DaisyPre.match(jobs); if (m.found && (desk || m.found === m.total)) pre = m; } catch (e) { } }
       if (!desk && !pre) { D.note('Xst', 'Daisy itself runs in the desktop app. Here you can save the experiment folder (.zip) and run it anywhere, or explore the published runs. The ready combinations (Best combinations) were run in advance and show their results here at once, as long as the soil, the weather and the levels are left as they are.', 1); return; }
       if (desk && !(pre && pre.found === pre.total)) { let info = await window.swafl.daisyInfo(); if (!info.found) throw new Error(info.error || 'Daisy was not found.'); }
       st.preN = pre ? pre.found : 0;
