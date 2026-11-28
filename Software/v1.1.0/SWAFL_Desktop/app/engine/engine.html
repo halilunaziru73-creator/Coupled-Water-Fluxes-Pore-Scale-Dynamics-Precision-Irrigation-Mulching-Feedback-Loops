@@ -882,8 +882,7 @@ function drawSID() {
     T('Surface irrigation design: from your soil to a working layout', 16, 26, { s: 15, b: true, c: SIDC.ink });
     T(sName + ' · ' + (CROPS[state.crop] || {}).label + ' · root zone ' + Math.round(sim.Rmax) + ' cm · trigger at ' + Math.round(sim.fTrig * 100) + '% depleted · ' + fmtDate(dateOfK(fclock.kd())), 16, 42, { s: 10.5, c: MUTE });
     ctx.fillStyle = '#E6F4F7'; ctx.strokeStyle = SIDC.ac; ctx.lineWidth = 1.5; rrect(14, 50, W - 28, 36, 8); ctx.fill(); ctx.stroke();
-    sidBadge('DSS', 22, 66, true); T('soil texture, field capacity, wilting point, root depth, depletion trigger and yearly irrigation come from the DSS simulation', 80, 66, { s: 9.2, b: true, c: '#0B4F5C' });
-    wxLine(80, 'intake (Kostiakov), advance (volume balance), cutoff and efficiencies: the standard surface irrigation equations');
+    dsgBanner(50, 'Soil, roots, trigger and yearly irrigation: from the daily model', 'intake (Kostiakov), advance (volume balance), cutoff and efficiencies: the standard surface irrigation equations');
   } else { y = sidHeaderC(sName, sim); wxCtl(y); y += 32; }
   // chips
   y = RW('Start from', y, SIDPRE.map(q => [q[1], SID.preset === q[0], () => sidPreset(q[0]), q[0] === 'soil' ? 'Intake, depth and layout from your soil' : 'Worked example with standard values']));
@@ -1269,8 +1268,7 @@ function irHead(C, title, sub) {
   T(title, 16, 26, { s: 15, b: true, c: IRC.ink });
   T(C.sName + ' · ' + (CROPS[state.crop] || {}).label + ' · root zone ' + Math.round(C.Rmax) + ' cm · trigger at ' + Math.round(C.fT * 100) + '% depleted · ' + fmtDate(dateOfK(fclock.kd())), 16, 42, { s: 10.5, c: MUTE });
   ctx.fillStyle = '#E6F4F7'; ctx.strokeStyle = IRC.ac; ctx.lineWidth = 1.5; rrect(14, 50, W - 28, 36, 8); ctx.fill(); ctx.stroke();
-  sidBadge('DSS', 22, 66, true); T('soil texture, field capacity, wilting point, root depth, trigger, crop need and weather come from the DSS simulation', 80, 66, { s: 9.2, b: true, c: '#0B4F5C' });
-  wxLine(80, sub);
+  dsgBanner(50, 'Soil, roots, trigger and crop need: from the daily model of your field', sub);
 }
 function irTile(x, y, w, lab, val, col, note) { ctx.fillStyle = '#fff'; ctx.strokeStyle = col; ctx.lineWidth = 1.5; rrect(x, y, w, 54, 7); ctx.fill(); ctx.stroke(); T(lab, x + 8, y + 15, { s: 9, b: true, c: MUTE }); T(val, x + 8, y + 37, { s: 17, b: true, c: col }); if (note) T(note, x + w - 8, y + 37, { s: 8.5, a: 'right', c: MUTE }); }
 function irLeg(items, x, y) { let xx = x; items.forEach(q => { ctx.fillStyle = q[0]; ctx.fillRect(xx, y - 8, 10, 10); T(q[1], xx + 14, y + 1, { s: 9, c: '#374151' }); ctx.font = '9px sans-serif'; xx += 22 + ctx.measureText(q[1]).width; }); }
@@ -1487,7 +1485,7 @@ function drawSPR() {
   irFit('spr'); paper(); SIDW = []; SIDCUR = SPR; const C = irCtx(), R = spRun(), o = R.o, T0 = R.T, tau = play.t * T0; IRLAB = 'irrigation time ' + irF(tau) + ' of ' + irF(T0) + ' min';
   const ST = IRM.STYPE[o.type];
   SPY.design = 86; irHead(C, 'Sprinkler irrigation design: nozzle, spacing, wind and soil intake', 'overlap pattern (Christiansen CU), wind drift, and the soil intake (Kostiakov) that decides runoff');
-  let y = spInputs(C, R, o, ST, T0, 90);
+  let y = spInputs(C, R, o, ST, T0, 96);
   // ---- plan ----
   sidHead('Layout in plan: depth infiltrated so far, from the overlapping spray patterns', y, 'Run simulation. Green is the depth needed, red-brown is short, blue is more than needed, and brown hatching is water running off');
   const pw = W - 32, ph0 = 210, rows = o.tri ? 2 : 1, cellH = o.Sl * rows, sc = ph0 / Math.max(2 * o.Sl, R.nz.R * 1.6), px0 = 16, py0 = y + 36, phh = ph0, nI = Math.ceil(pw / (o.Ss * sc)) + 1, nJ = Math.ceil(ph0 / (cellH * sc)) + 1, wx = pw / sc;
@@ -1948,6 +1946,20 @@ function plantAdviceDraw(y, sim) {
   return y;
 }
 function btn3dE(x, y, w, h, label, prim) { ctx.fillStyle = prim ? '#0A246A' : '#D4D0C8'; ctx.fillRect(x, y, w, h); ctx.fillStyle = prim ? '#3A6EA5' : '#FFFFFF'; ctx.fillRect(x, y, w, 2); ctx.fillRect(x, y, 2, h); ctx.fillStyle = prim ? '#000' : '#404040'; ctx.fillRect(x, y + h - 2, w, 2); ctx.fillRect(x + w - 2, y, 2, h); T(label, x + w / 2, y + h / 2 + 4, { s: 10, b: true, a: 'center', c: prim ? '#fff' : '#000' }); }
+// the banner under the title of every irrigation design: where the numbers come from, in two short rows with labels of the same width, and the weather button standing on its own at the right
+function dsgBanner(yTop, what, sub) {
+  let S = {}; try { S = wxStatus(); } catch (e) {}
+  const on = S.src === 'online' || S.src === 'file', wx = S.src === 'online' ? 'online weather of ' + S.name + ', ' + S.years + ', with the 16-day forecast' : S.src === 'file' ? 'weather file ' + S.name + ', ' + S.years : 'recorded weather of Taastrup (Denmark), 1980 to 1999';
+  const bw = on ? 140 : 176, bh = 24, bx = W - 22 - bw, by = yTop + 6, tx = 92, maxW = bx - tx - 10;
+  const chip = (t, y, solid, col) => { ctx.fillStyle = solid ? col : '#fff'; ctx.strokeStyle = col; ctx.lineWidth = 1; rrect(22, y - 9, 62, 13, 6); ctx.fill(); ctx.stroke(); T(t, 53, y + 1, { s: 8, b: true, a: 'center', c: solid ? '#fff' : col }); };
+  const fit = (t, s, b) => { ctx.font = (b ? 'bold ' : '') + s + 'px sans-serif'; if (ctx.measureText(t).width <= maxW) return t; let u = t; while (u.length > 12 && ctx.measureText(u + '…').width > maxW) u = u.slice(0, -1); return u.replace(/[\s,;:]+$/, '') + '…'; };
+  chip('DAILY MODEL', yTop + 14, true, '#14532D'); T(fit(what, 9.2, true), tx, yTop + 15, { s: 9.2, b: true, c: '#0B4F5C' });
+  chip('WEATHER', yTop + 30, on, on ? '#1B5E20' : '#8A5300'); T(fit('Weather in use: ' + wx, 9.2, true), tx, yTop + 31, { s: 9.2, b: true, c: on ? '#1B5E20' : '#8A5300' });
+  btn3dE(bx, by, bw, bh, on ? 'Change the weather…' : '☁ Weather of my farm…', !on);
+  hot(bx, by, bw, bh, wxOpen, on ? 'change the weather used by the design, the schedule and the film' : 'load the daily weather of your farm (20 years and the 16-day forecast): it then sets the soil water, the schedule, the film and the planting advice');
+  hot(22, yTop + 5, 62, 13, () => {}, 'from the daily soil-water model of SWAFL (the DSS): ' + what);
+  if (sub) hot(tx, yTop + 4, maxW, 13, () => {}, 'design equations: ' + sub);
+}
 // the second line of the design banner: the weather of the decision, with the button that loads the online weather of the farm
 function wxLine(yb, sub) {
   let S = {}; try { S = wxStatus(); } catch (e) {}
