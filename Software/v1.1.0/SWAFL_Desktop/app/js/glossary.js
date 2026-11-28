@@ -64,15 +64,19 @@
   function tipFor(txt) { txt = String(txt || '').replace(/\s+/g, ' ').trim(); if (!txt || txt.length > 70) return ''; for (let i = 0; i < T.length; i++) if (RX[i] && RX[i].test(txt)) return T[i][0] + ': ' + T[i][2]; return ''; }
   const done = new WeakSet(); let timer = null;
   function scan(root) {
-    const els = (root || document.body).querySelectorAll('td,th,label,b,strong,summary,h4,h5,.lbl,.pnote,.dzchip,button,span'); let n = 0;
+    const SEL = 'td,th,label,b,strong,summary,h4,h5,.lbl,.pnote,.dzchip,button,span', base = root || document.body, els = Array.from(base.querySelectorAll(SEL)); if (root && root.matches && root.matches(SEL)) els.unshift(root); let n = 0;
     for (const el of els) {
-      if (n > 1200) break; if (done.has(el)) continue; done.add(el); n++;
+      if (n > 1200) { whole = true; later(); break; } if (done.has(el)) continue; done.add(el); n++;
       if (el.title || el.children.length || el.closest('#engineHost,canvas,script,style')) continue;
       const t = tipFor(el.textContent); if (t) el.title = t;
     }
   }
-  function later() { if (timer) return; timer = setTimeout(() => { timer = null; try { scan(); } catch (e) { } }, 700); }
-  function start() { try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); later(); } catch (e) { } }
+  // only the parts of the page that were added since the last look are read, when the window is idle (it used to read the whole page again every 0.7 s while figures were drawn)
+  const fresh = new Set(); let whole = true;
+  const idle = f => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 700));
+  function later() { if (timer) return; timer = true; idle(() => { timer = null; try { if (whole || fresh.size > 400) { whole = false; fresh.clear(); scan(); } else { const roots = Array.from(fresh); fresh.clear(); roots.forEach(r => { if (r.isConnected && !r.closest('#engineHost,canvas,script,style')) scan(r); }); } } catch (e) { } }); }
+  function seen(ms) { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.tagName !== 'CANVAS' && n.tagName !== 'SCRIPT') fresh.add(n); if (fresh.size) later(); }
+  function start() { try { new MutationObserver(seen).observe(document.body, { childList: true, subtree: true }); later(); } catch (e) { } }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function open() {
     const U = (typeof UI !== 'undefined') ? UI : window.UI; if (!U || !U.modal) return;

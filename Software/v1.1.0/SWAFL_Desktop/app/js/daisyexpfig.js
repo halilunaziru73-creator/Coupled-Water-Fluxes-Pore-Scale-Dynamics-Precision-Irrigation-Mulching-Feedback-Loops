@@ -11,10 +11,17 @@ window.DaisyExpFig = (() => {
   const fv = r => r.val || r.f || {};
   const short = s => { s = String(s || ''); const m = s.match(/^(.*?), factor on the (weather|rotation)/); if (m) return m[1] + ' (\u00d7 ' + (m[2] === 'weather' ? 'observed' : 'rotation rate') + ')'; return s.replace(/ \((?!\u00d7).*/, '').replace(/, factor.*/, ''); };
   const LET = 'abcdefghijklmnopqrstuvwxyz';
-  const same = (a, b) => String(a) === String(b);
+  const same = (a, b) => a === b || String(a) === String(b);
 
   function pick(rows, where) { return rows.filter(r => !r.reference && Object.keys(where || {}).every(k => same(fv(r)[k], where[k]))); }
-  function cellMean(rows, conds, resp) { return mean(rows.filter(r => Object.keys(conds).every(k => same(fv(r)[k], conds[k]))).map(r => r.r[resp])); }
+  // the runs of one cell are found once per table of runs and kept (a figure asks for the same cells many times: for its scale, its panels and its labels)
+  const CELL = new WeakMap();
+  function cellRows(rows, conds) { let m = CELL.get(rows); if (!m) { m = { hit: new Map(), str: {}, ix: {} }; CELL.set(rows, m); } const ks = Object.keys(conds), key = ks.map(k => k + '\u0001' + String(conds[k])).join('\u0002'); let hit = m.hit.get(key); if (hit) return hit;
+    // per factor: the value of every run as text, and the runs of each value; a cell is the runs of its rarest value that also have the other values
+    const col = k => { let c = m.str[k]; if (!c) { c = m.str[k] = rows.map(r => String(fv(r)[k])); const ix = m.ix[k] = new Map(); c.forEach((v, i) => { let a = ix.get(v); if (!a) ix.set(v, a = []); a.push(i); }); } return c; };
+    if (!ks.length) hit = rows.slice(); else { const sv = ks.map(k => String(conds[k])); ks.forEach(col); let best = 0, bl = Infinity; ks.forEach((k, q) => { const a = m.ix[k].get(sv[q]); const n = a ? a.length : 0; if (n < bl) { bl = n; best = q; } }); const base = m.ix[ks[best]].get(sv[best]) || []; hit = []; for (const i of base) { let ok = true; for (let q = 0; q < ks.length; q++) if (q !== best && m.str[ks[q]][i] !== sv[q]) { ok = false; break; } if (ok) hit.push(rows[i]); } }
+    m.hit.set(key, hit); return hit; }
+  function cellMean(rows, conds, resp) { return mean(cellRows(rows, conds).map(r => r.r[resp])); }
 
   // what a figure is called, in the words of the paper
   function titleOf(f, c) {

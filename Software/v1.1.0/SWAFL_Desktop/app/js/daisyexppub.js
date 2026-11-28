@@ -18,7 +18,7 @@ window.DaisyExpPub = (() => {
   const fin = v => typeof v === 'number' && isFinite(v);
   const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN;
   const sdev = a => { if (a.length < 2) return NaN; const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) * (v - m), 0) / (a.length - 1)); };
-  const fv = r => r.val || r.f || {}, same = (a, b) => String(a) === String(b);
+  const fv = r => r.val || r.f || {}, same = (a, b) => a === b || String(a) === String(b);
   const num = (v, d) => !fin(v) ? '–' : Math.abs(v) >= 1000 ? String(Math.round(v)) : String(+v.toPrecision(d || 3));
   const short = s => { s = String(s || ''); const m = s.match(/^(.*?), factor on the (weather|rotation)/); if (m) return m[1] + ' (\u00d7 ' + (m[2] === 'weather' ? 'observed' : 'rotation rate') + ')'; return s.replace(/ \((?!\u00d7).*/, '').replace(/, factor.*/, ''); };
   const SU = u => window.SciText ? window.SciText.unit(u) : u;
@@ -56,13 +56,20 @@ const MN = t => typeof t === 'string' ? t.replace(/(^|[\s(\u00b1\u00d7,:])-(?=\d
     const res = new Float64Array(n); for (let i = 0; i < n; i++) res[i] = yc[i] - fit[i];
     return { terms, SST, gm, res };
   }
-  let worker = null, wjobs = {}, wid = 0, wbad = false;
+  // a small pool of worker threads: the analyses of the different results of an experiment run side by side instead of one after the other
+  let pool = null, wjobs = {}, wid = 0, wbad = false;
+  const POOLN = Math.max(1, Math.min(4, ((typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4) - 1));
+  function makePool() {
+    const src = 'const anovaCore = ' + anovaCore.toString() + ';self.onmessage = e => { let r = null; try { r = anovaCore(e.data.d); } catch (x) { } self.postMessage({ id: e.data.id, r }); };', url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const fail = () => { wbad = true; (pool || []).forEach(w => { try { w.w.terminate(); } catch (x) { } }); pool = null; const js = wjobs; wjobs = {}; Object.keys(js).forEach(k => js[k](undefined)); };
+    pool = []; for (let k = 0; k < POOLN; k++) { const w = { w: new Worker(url), busy: 0 }; w.w.onmessage = e => { w.busy = Math.max(0, w.busy - 1); const j = wjobs[e.data.id]; delete wjobs[e.data.id]; if (j) j(e.data.r); }; w.w.onerror = fail; pool.push(w); }
+  }
   function runCore(d) {
     return new Promise(resolve => {
       const sync = () => setTimeout(() => { try { resolve(anovaCore(d)); } catch (e) { console.warn('anova', e); resolve(null); } }, 0);
       if (wbad || typeof Worker === 'undefined' || typeof Blob === 'undefined') return sync();
-      try { if (!worker) { const src = 'const anovaCore = ' + anovaCore.toString() + ';self.onmessage = e => { let r = null; try { r = anovaCore(e.data.d); } catch (x) { } self.postMessage({ id: e.data.id, r }); };'; worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); worker.onmessage = e => { const j = wjobs[e.data.id]; delete wjobs[e.data.id]; if (j) j(e.data.r); }; worker.onerror = () => { wbad = true; try { worker.terminate(); } catch (x) { } worker = null; const js = wjobs; wjobs = {}; Object.keys(js).forEach(k => js[k](undefined)); }; }
-        const id = ++wid; wjobs[id] = r => { if (r === undefined) { sync(); } else resolve(r); }; worker.postMessage({ id, d }); } catch (e) { wbad = true; sync(); } });
+      try { if (!pool) makePool(); const w = pool.reduce((a, b) => (b.busy < a.busy ? b : a), pool[0]); w.busy++;
+        const id = ++wid; wjobs[id] = r => { if (r === undefined) { sync(); } else resolve(r); }; w.w.postMessage({ id, d }); } catch (e) { wbad = true; sync(); } });
   }
   function anovaFinish(core, lv, n) {
     if (!core) return null; const terms = core.terms, SST = core.SST; let ssRes = SST - terms.reduce((s, t) => s + t.ss, 0), dfRes = n - 1 - terms.reduce((s, t) => s + t.df, 0); if (ssRes < 0) ssRes = 0;
@@ -121,7 +128,7 @@ const MN = t => typeof t === 'string' ? t.replace(/(^|[\s(\u00b1\u00d7,:])-(?=\d
     const opt = (v, t, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>';
     const draw = () => { render().catch(e => console.warn('paper figures', e)); };
     async function render() {
-      const tok = S.tok = (S.tok || 0) + 1, R = rows.filter(r => fin(r.r[S.resp])); if (!an) host.innerHTML = '<p class="pnote">Analysing the runs for the figures...</p>'; an = await anovaC(R, S.resp); if (S.tok !== tok || !host.isConnected) return;
+      const tok = S.tok = (S.tok || 0) + 1, R = rows.filter(r => fin(r.r[S.resp])); if (!an) host.innerHTML = '<p class="pnote">Analysing the runs for the figures...</p>'; { const p0 = anovaC(R, S.resp); keyResp.slice(0, 4).forEach(r => { if (r !== S.resp && !anC[r]) anovaC(rows.filter(q => fin(q.r[r])), r); }); an = await p0; }   /* the analyses of the other key results start at the same time, in the other worker threads */ if (S.tok !== tok || !host.isConnected) return;
       if (multi.length >= 2) { if (!S.a || !S.b || multi.indexOf(S.a) < 0 || multi.indexOf(S.b) < 0 || S.a === S.b) { const p = pickPair(an); S.a = p[0]; S.b = p[1]; } } else { S.a = multi[0]; S.b = null; }
       const A = S.a, B = S.b, pr = RS(S.resp), nm = (c.name ? c.name : '') ;
       let h = '<div class="dzpub">';
@@ -135,7 +142,7 @@ const MN = t => typeof t === 'string' ? t.replace(/(^|[\s(\u00b1\u00d7,:])-(?=\d
       const redo = {};
       redo.pub_f1 = () => drawF1(cv('f1')); if (cv('f2')) redo.pub_f2 = () => drawF2(cv('f2')); if (cv('f3')) redo.pub_f3 = () => drawF3(cv('f3'), others);
       Object.keys(redo).forEach(k => { const card = host.querySelector('[data-xf="' + k + '"]'); if (card && FK()) FK().attach(card, { name: 'experiment-' + (c.presetId || 'own') + '-' + k.replace('pub_', ''), redraw: () => { try { redo[k](); } catch (e) { console.warn(k, e); } } }); });
-      Object.keys(redo).forEach((k, i) => { const run = () => { const t0 = performance.now(); try { redo[k](); } catch (e) { console.warn(k, e); } if (k === 'pub_f1') { const cap = captions(R, an, A, B); const q1 = host.querySelector('[data-p="cap1"]'), q2 = host.querySelector('[data-p="rd1"]'); if (q1) q1.innerHTML = cap.c1; if (q2) q2.innerHTML = cap.rd; } window.__pubMs = (window.__pubMs || []).concat([[k, Math.round(performance.now() - t0)]]); }; if (i === 0) run(); else setTimeout(run, 60 * i); });
+      const pq = window.SWTask ? SWTask.queue() : null; Object.keys(redo).forEach((k, i) => { const run = () => { const t0 = performance.now(); try { redo[k](); } catch (e) { console.warn(k, e); } if (k === 'pub_f1') { const cap = captions(R, an, A, B); const q1 = host.querySelector('[data-p="cap1"]'), q2 = host.querySelector('[data-p="rd1"]'); if (q1) q1.innerHTML = cap.c1; if (q2) q2.innerHTML = cap.rd; } window.__pubMs = (window.__pubMs || []).concat([[k, Math.round(performance.now() - t0)]]); }; if (i === 0) run(); else if (pq) pq.add(run); else setTimeout(run, 60 * i); });
       // the caption and the results sentence
       const cap = captions(R, an, A, B); if (q('cap2')) q('cap2').innerHTML = cap.c2; if (q('cap3')) q('cap3').innerHTML = cap.c3;
       const runStats = () => { const st0 = q('stats'); if (!st0) return; st0.innerHTML = '<p class="pnote">Analysing the runs...</p>'; const bzA = window.SWBusy ? window.SWBusy.begin('Analysing the runs', { delay: 0 }) : null; setTimeout(async () => { try { const sb = statsBlock(R, an, A, B); const ar = await allResults(); sb.csv.push(['Analysis of every result']); sb.csv.push(ar.head); ar.body.forEach(r => sb.csv.push(r));
@@ -330,7 +337,7 @@ const MN = t => typeof t === 'string' ? t.replace(/(^|[\s(\u00b1\u00d7,:])-(?=\d
       return { c1, c2, c3, rd };
     }
 
-    host.innerHTML = '<p class="pnote">Drawing the figures...</p>'; setTimeout(() => { if (!shown) { shown = true; draw(); } }, 30);
+    host.innerHTML = '<p class="pnote">Drawing the figures...</p>'; (window.SWTask ? SWTask.yield() : new Promise(r => setTimeout(r, 30))).then(() => { if (!shown) { shown = true; draw(); } });
     return { redo: {}, drawAll: () => { if (!shown) { shown = true; draw(); } } };
   }
   return { mount, anova, STORY };

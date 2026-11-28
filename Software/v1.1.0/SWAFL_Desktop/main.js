@@ -119,13 +119,13 @@ ipcMain.handle('daisy-pick', async () => {
 // a run that is asked for again with exactly the same set-up files gives the same logs: they are kept in memory (the last 30 runs) and returned at once
 let jobBytes = 0; const jobCache = new Map(), sizeOf = r => Object.keys(r.logs || {}).reduce((n, k) => n + ((r.logs[k] || '').length * 2), 0), cacheAdd = (k, r) => { const n = sizeOf(r); if (n > 24e6) return; r.__n = n; jobCache.set(k, r); jobBytes += n; while ((jobCache.size > 30 || jobBytes > 120e6) && jobCache.size) { const o = jobCache.keys().next().value, v = jobCache.get(o); jobBytes -= (v && v.__n) || 0; jobCache.delete(o); } }, jobKey = job => { try { return require('crypto').createHash('sha1').update(JSON.stringify([job.main, job.files, !!job.copyBundle, job.logPattern, job.prefix])).digest('hex'); } catch (e) { return null; } };
 // at most a few Daisy programs run at once: always two cores (at least a quarter of them) and a part of the memory stay free for the window and for the rest of the computer
-const SLOTS = () => {   // Daisy runs at once: never more than half of the cores (all of them when there are only two), and only as many as the free memory allows
-  const os = require('os'), c = os.cpus().length || 4, byCpu = c <= 2 ? 1 : c <= 8 ? Math.floor(c / 2) : c - 4, byMem = Math.floor((os.freemem() - 1.2e9) / 700e6);
-  return Math.max(1, Math.min(8, byCpu, byMem));
+const SLOTS = () => {   // Daisy runs at once: every core but one (two on a large computer) works on the runs, since a Daisy run uses one core; only as many as the free memory allows
+  const os = require('os'), c = os.cpus().length || 4, byCpu = c <= 2 ? 1 : c <= 8 ? c - 1 : c - 2, byMem = Math.floor((os.freemem() - 1.0e9) / 600e6);
+  return Math.max(1, Math.min(14, byCpu, byMem));
 };
 let RUNNING = 0; const WAIT = [];
 const slot = () => new Promise(res => { const go = () => { if (RUNNING < SLOTS()) { RUNNING++; res(); } else WAIT.push(go); }; go(); });
-const release = () => { RUNNING = Math.max(0, RUNNING - 1); const n = WAIT.shift(); if (n) setTimeout(n, 20); };
+const release = () => { RUNNING = Math.max(0, RUNNING - 1); const n = WAIT.shift(); if (n) setImmediate(n); };   /* the next run starts at once */
 let FIN = 0, T0 = 0, ASK = 0, idleT = null;
 ipcMain.handle('daisy-status', () => ({ running: RUNNING, waiting: WAIT.length, asked: ASK, done: FIN, since: T0, slots: SLOTS() }));
 let STOPGEN = 0;

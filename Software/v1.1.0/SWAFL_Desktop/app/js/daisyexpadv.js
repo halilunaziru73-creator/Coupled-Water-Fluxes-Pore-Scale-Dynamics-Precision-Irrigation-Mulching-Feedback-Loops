@@ -14,7 +14,7 @@ window.DaisyExpAdv = (() => {
   const mean = a => { a = a.filter(isFinite); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN; };
   const pct = (a, p) => { a = a.filter(isFinite).sort((x, y) => x - y); if (!a.length) return NaN; const k = (a.length - 1) * p, i = Math.floor(k); return i + 1 < a.length ? a[i] + (a[i + 1] - a[i]) * (k - i) : a[i]; };
   const short = s => { s = String(s || ''); const m = s.match(/^(.*?), factor on the (weather|rotation)/); if (m) return m[1] + ' (\u00d7 ' + (m[2] === 'weather' ? 'observed' : 'rotation rate') + ')'; return s.replace(/ \((?!\u00d7).*/, '').replace(/, factor.*/, ''); };
-  const fv = r => r.val || r.f || {}, same = (a, b) => String(a) === String(b);
+  const fv = r => r.val || r.f || {}, same = (a, b) => a === b || String(a) === String(b);
   const pc = v => !isFinite(v) ? '-' : v < 5e-5 ? '0 %' : (v * 100 < 0.1 ? (v * 100).toFixed(2) : (v * 100).toFixed(1)) + ' %';
   const num = (v, d) => v == null || !isFinite(v) ? '-' : Math.abs(v) >= 1000 ? String(Math.round(v)) : (+v.toPrecision(d || 3)).toString();
   const doyOf = t => { const d = new Date(t); return Math.round((t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5); };
@@ -33,10 +33,14 @@ window.DaisyExpAdv = (() => {
   // share of the variance of the runs explained by factor f alone (diagonal) and by the pair beyond the separate effects (interaction)
   function variance(rows, fids, resp) {
     const R = rows.filter(r => !r.reference && isFinite(r.r[resp])), N = R.length, gm = mean(R.map(r => r.r[resp])), tot = R.reduce((s, r) => s + Math.pow(r.r[resp] - gm, 2), 0) || 1e-12;
-    const lv = f => X().levels(R, f), cell = (f, g, x, y) => R.filter(r => same(fv(r)[f], x) && (g == null || same(fv(r)[g], y))).map(r => r.r[resp]);
-    const main = {}; fids.forEach(f => { main[f] = lv(f).reduce((s, x) => { const v = cell(f, null, x); return s + v.length * Math.pow(mean(v) - gm, 2); }, 0) / tot; });
-    const inter = {}; for (let i = 0; i < fids.length; i++) for (let j = i + 1; j < fids.length; j++) { const f = fids[i], g = fids[j]; let ss = 0;
-      lv(f).forEach(x => lv(g).forEach(y => { const v = cell(f, g, x, y); if (!v.length) return; const mf = mean(cell(f, null, x)), mg = mean(cell(g, null, y)); ss += v.length * Math.pow(mean(v) - mf - mg + gm, 2); })); inter[f + '|' + g] = inter[g + '|' + f] = ss / tot; }
+    // the sums of every level and of every pair of levels are made in one pass over the runs (they were searched again for every cell)
+    const LV = {}, lv = f => LV[f] || (LV[f] = X().levels(R, f)), S = {}, col = f => S[f] || (S[f] = R.map(r => String(fv(r)[f]))), y = R.map(r => r.r[resp]);
+    const grp1 = {}, one = f => { if (grp1[f]) return grp1[f]; const c = col(f), m = new Map(); for (let i = 0; i < N; i++) { let a = m.get(c[i]); if (!a) m.set(c[i], a = [0, 0]); a[0] += y[i]; a[1]++; } return (grp1[f] = m); };
+    const mOf = (m, k) => { const a = m.get(k); return a && a[1] ? a[0] / a[1] : NaN; };
+    const main = {}; fids.forEach(f => { const m = one(f); main[f] = lv(f).reduce((s, x) => { const a = m.get(String(x)); return a ? s + a[1] * Math.pow(a[0] / a[1] - gm, 2) : s; }, 0) / tot; });
+    const inter = {}; for (let i = 0; i < fids.length; i++) for (let j = i + 1; j < fids.length; j++) { const f = fids[i], g = fids[j]; let ss = 0; const cf = col(f), cg = col(g), m2 = new Map(), mf1 = one(f), mg1 = one(g);
+      for (let k = 0; k < N; k++) { const key = cf[k] + '\u0001' + cg[k]; let a = m2.get(key); if (!a) m2.set(key, a = [0, 0]); a[0] += y[k]; a[1]++; }
+      lv(f).forEach(x => { const sx = String(x), mf = mOf(mf1, sx); lv(g).forEach(yv => { const sy = String(yv), a = m2.get(sx + '\u0001' + sy); if (!a) return; const mg = mOf(mg1, sy); ss += a[1] * Math.pow(a[0] / a[1] - mf - mg + gm, 2); }); }); inter[f + '|' + g] = inter[g + '|' + f] = ss / tot; }
     return { main, inter, N, gm, tot };
   }
 
