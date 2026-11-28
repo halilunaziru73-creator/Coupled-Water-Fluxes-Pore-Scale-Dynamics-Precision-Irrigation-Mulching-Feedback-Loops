@@ -291,16 +291,27 @@
   const cur = () => { const L = sources(); return L.find(x => x.id === st.src) || L[0] || null; };
   // the crops of the SWAFL layers (the crop library of the engine), for the crop chooser at the top of the map
   const cropLib = () => { try { const w = document.getElementById('engine'); const L = (w && w.contentWindow && w.contentWindow.CROPLIB) || window.CROPLIB; return L && L.crops ? L.crops : null; } catch (e) { return window.CROPLIB ? window.CROPLIB.crops : null; } };
+  // the crop of the SWAFL layers (Properties, Crop) and the crop of the map are one: choosing either changes the other
+  const ENG = () => { try { return typeof E !== 'undefined' ? E : null; } catch (e) { return null; } };
+  const BASE = { cereal: 'wheat', legume: 'soybean', vegetable: 'tomato' };
+  const swaflCrop = () => { const e = ENG(), c = e && e.snap && e.snap.state ? e.snap.state.crop : null, L = cropLib(); if (!c || !L) return null; return L[c] ? c : (BASE[c] && L[BASE[c]] ? BASE[c] : null); };
+  let cropSub = false;
+  function followSwafl() {
+    const e = ENG(); if (!e || cropSub || !e.on) return; cropSub = true;
+    e.on('snap', () => { const k = swaflCrop(); if (!k || k === st.crop || st.farm) return; st.crop = k; const sel = document.getElementById('dzPcrop'), note = document.getElementById('dzPcropNote'); if (sel) { sel.value = k; if (note) note.innerHTML = cropNote(); showRunOf(k); } });
+  }
+  const showRunOf = k => { const L = sources(), lab = k && cropLib()[k] ? cropLib()[k].label : null, hit = lab ? L.find(x => x.run && x.run.options && x.run.options.cropNote && x.label.indexOf('(' + lab + ' of SWAFL)') >= 0) : null; if (hit && st.src !== hit.id) { st.src = hit.id; detail(); } };
   function cropRow() {
     const L = cropLib(); if (!L || !window.DaisyCrops || !window.DaisyCrops.fromSwafl) return '';
+    followSwafl(); if (st.crop === undefined && !st.farm) st.crop = swaflCrop();
     const ks = Object.keys(L), opt = k => '<option value="' + esc(k) + '"' + (st.crop === k ? ' selected' : '') + '>' + esc(L[k].label) + (window.DaisyCrops.proxyOf && L[k].habit === 'annual' && !/^(maize|sweetmaize|wheat|durumwheat|barley|potato|onion|cabbage|broccoli|pea|sugarbeet|canola)$/.test(k) ? ' (as ' + esc(window.DaisyCrops.proxyOf(k)) + ')' : L[k].habit !== 'annual' ? ' (as a permanent cover)' : '') + '</option>';
     const ann = ks.filter(k => L[k].habit === 'annual'), per = ks.filter(k => L[k].habit !== 'annual');
     return '<div class="dzcard" style="margin:6px 0"><div class="dzrow" style="flex-wrap:wrap;gap:8px"><b>Crop of the process map</b><select id="dzPcrop"><option value="">The built-in farm (spring barley, winter barley, winter rape, winter wheat)</option><optgroup label="Field and vegetable crops of SWAFL (' + ann.length + ')">' + ann.map(opt).join('') + '</optgroup><optgroup label="Trees, vines and palms of SWAFL (' + per.length + ')">' + per.map(opt).join('') + '</optgroup></select><button class="btn pri" id="dzPcropRun">Run Daisy for this crop</button></div><div id="dzPcropNote" class="pnote" style="margin-top:4px">' + cropNote() + '</div></div>';
   }
-  const cropNote = () => { const L = cropLib(); if (!st.crop || !L || !L[st.crop]) return 'Choose a crop of SWAFL: Daisy then runs that crop alone, every year, with your weather and soil and every process log, and every box of the map is drawn from that run.'; try { return esc(window.DaisyCrops.fromSwafl(st.crop, L[st.crop]).note) + ' Press Run Daisy for this crop.'; } catch (e) { return esc(e.message); } };
+  const cropNote = () => { const L = cropLib(); if (!st.crop || !L || !L[st.crop]) return 'The built-in farm of Daisy. Choose a crop of SWAFL (or change the crop in Properties): Daisy then runs that crop alone, every year, with your weather and soil and every process log, and every box of the map is drawn from that run.'; try { return '<b>This is the crop of your SWAFL layers</b> (Properties, Crop): changing it here or there changes both. ' + esc(window.DaisyCrops.fromSwafl(st.crop, L[st.crop]).note) + ' Press Run Daisy for this crop.'; } catch (e) { return esc(e.message); } };
   function wireCrop() {
     const sel = document.getElementById('dzPcrop'), go = document.getElementById('dzPcropRun'), note = document.getElementById('dzPcropNote'); if (!sel || !go) return;
-    sel.onchange = () => { st.crop = sel.value || null; note.innerHTML = cropNote(); const L = sources(), lab = st.crop && cropLib()[st.crop] ? cropLib()[st.crop].label : null, hit = lab ? L.find(x => x.run && x.run.options && x.run.options.cropNote && x.label.indexOf('(' + lab + ' of SWAFL)') >= 0) : null; if (hit) { st.src = hit.id; detail(); } };
+    sel.onchange = () => { st.crop = sel.value || null; st.farm = !st.crop; note.innerHTML = cropNote(); if (st.crop) { const e = ENG(); if (e && e.set && swaflCrop() !== st.crop) { try { e.set({ crop: st.crop }); } catch (er) { } } } showRunOf(st.crop); };   /* the crop of every SWAFL layer follows */
     go.onclick = () => runNow(note, st.crop);
   }
   async function runNow(msg, cropKey) {
