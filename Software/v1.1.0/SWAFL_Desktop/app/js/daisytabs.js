@@ -186,9 +186,12 @@
 
 
   // one standard run of the rotation with all process logs, on my data (used by the Processes tab)
-  async function runStandard() {
+  // the standard run with every process log; with a crop of SWAFL (opt.crop = { key, crop }) the rotation is that crop alone, every year
+  async function runStandard(opt) {
     const sc = SC.LIST.find(x => x.id === 'nitrogen'), base = SC.norm(SC.defaultsFor(sc)), md = withMyData(sc, base), o = SC.norm(Object.assign({}, md.o)); o.log = 'process';
-    const v = (md.vars || sc.variants).find(x => x.id === 'n100') || sc.variants[0]; const runs = await runDaisy(sc, o, [v]); st.runs = runs; st.sc = sc; st.pick = 0; return runs;
+    let v = (md.vars || sc.variants).find(x => x.id === 'n100') || sc.variants[0];
+    if (opt && opt.crop && window.DaisyCrops && window.DaisyCrops.fromSwafl) { const m = window.DaisyCrops.fromSwafl(opt.crop.key, opt.crop.crop); o.crops = m.entries; o.cropNote = m.note; v = Object.assign({}, v, { label: m.entries[0].label + ' every year (' + (opt.crop.crop.label || opt.crop.key) + ' of SWAFL)' }); }
+    const runs = await runDaisy(sc, o, [v]); st.runs = runs; st.sc = sc; st.pick = 0; return runs;
   }
 
   // ------------------------------------------------------------------ figures

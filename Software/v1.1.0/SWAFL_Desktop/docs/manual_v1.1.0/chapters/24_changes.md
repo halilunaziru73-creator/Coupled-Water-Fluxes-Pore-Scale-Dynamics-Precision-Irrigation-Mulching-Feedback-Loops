@@ -357,3 +357,8 @@
 - **Figures of the Daisy processes**: the results of an experiment have a group with the figures of the process map (weather, water, heat, nitrogen, carbon and the crop), drawn from the logs of the run you choose. With *Results saved: every process* all fourteen processes are drawn. These figures are also saved with the outputs of the experiment.
 - **Interaction map**: drawn only when there are enough runs with results to separate the factors (with too few, every factor seemed to explain 100 %), and the slanted factor names no longer reach the title.
 - **All the outputs of every run** (the files Daisy wrote) now come last, after every figure.
+
+## Process map for any crop of SWAFL (November 2026)
+
+- At the top of the **Process map** a chooser lists every crop of the SWAFL layers (46 field and vegetable crops, 29 trees, vines and palms). **Run Daisy for this crop** runs Daisy with that crop alone, every year, with your weather and soil and every process log, and every box of the map is then drawn from that run.
+- Daisy has its own parameters for a few of these crops (maize, wheat, barley, potato, onion, cabbage, broccoli, pea, sugar beet, rapeseed). Every other crop runs with the physiology of the nearest Daisy crop, made into a crop of its own with the root depth, height, crop coefficient (EpFac, from the FAO-56 Kc mid) and season (the four FAO-56 stages) of the SWAFL crop; legumes get no nitrogen fertiliser, and trees, vines and palms run as a permanent cover cut each autumn. The chooser says which Daisy crop is used.

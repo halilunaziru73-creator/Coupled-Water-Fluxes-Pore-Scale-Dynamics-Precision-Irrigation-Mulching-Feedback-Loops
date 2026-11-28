@@ -29,12 +29,12 @@
   // the text of the actions of one crop, in time order from its tillage
   function action(c, i) {
     const t = md(c.till), s = md(c.sow), h = md(c.harv); if (!t || !s || !h) throw new Error('crop ' + (i + 1) + ' (' + c.c + '): the dates must be month-day, for example 04-05');
-    const ev = [{ o: off(t, t), x: '(wait_mm_dd ' + t[0] + ' ' + two(t[1]) + ')(plowing)' }];
+    const ev = [{ o: off(t, t), x: c.notill ? '(wait_mm_dd ' + t[0] + ' ' + two(t[1]) + ')' : '(wait_mm_dd ' + t[0] + ' ' + two(t[1]) + ')(plowing)' }];
     String(c.fert || '').split(',').map(x => x.trim()).filter(Boolean).forEach(f => { const m = f.match(/^(\d{1,2}[-\/.]\d{1,2}):\s*([\d.]+)$/); const d = m && md(m[1]); if (!d) throw new Error('crop ' + (i + 1) + ' (' + c.c + '): fertiliser must be like 04-05:160,05-05:70 (month-day and kg N/ha)'); ev.push({ o: off(d, t), x: '(wait_mm_dd ' + d[0] + ' ' + two(d[1]) + ')(fertilize (N25S (weight ' + (+m[2]) + ' [kg N/ha])))\n    (spray "Tracer"   ' + (+m[2]) + ' [kg/ha])' }); });
     ev.push({ o: off(s, t) + 0.5, x: '(wait_mm_dd ' + s[0] + ' ' + two(s[1]) + ')(seed_bed_preparation)(sow "' + c.c + '")' });
     ev.sort((a, b) => a.o - b.o);
     const end = c.ds ? '(wait (or (crop_ds_after "' + c.c + '" 2.0)(mm_dd ' + h[0] + ' ' + h[1] + ')))' : '(wait_mm_dd ' + h[0] + ' ' + h[1] + ')';
-    return ';; ' + (c.label || c.c) + ' setup.\n(defaction "crop' + (i + 1) + '_A_F_R" activity\n  ' + ev.map(e => e.x).join('\n  ') + '\n  ' + end + '\n    (harvest "' + c.c + '" (stub 8 [cm])' + (c.extra || '') + ')\n)\n';
+    return (c.def ? c.def + '\n' : '') + ';; ' + (c.label || c.c) + ' setup.\n(defaction "crop' + (i + 1) + '_A_F_R" activity\n  ' + ev.map(e => e.x).join('\n  ') + '\n  ' + end + '\n    (harvest "' + c.c + '" (stub 8 [cm])' + (c.extra || '') + ')\n)\n';
   }
   // the rotation file of the built-in farm with the crops of the person in its place; everything else of the file (tracer, irrigation action) is kept
   C.rotation = function (rot, crops) {
@@ -42,6 +42,27 @@
     const m = rot.match(/\(while \("sbarley_A_F_R"\)(\([^()]*\))\)/), inner = m ? m[1] : '(irrigate_30_tensiometer_overhead)';
     if (!crops || !crops.length) throw new Error('choose at least one crop');
     return rot.slice(0, i0) + crops.map(action).join('\n') + '\n' + rot.slice(i1, i2) + ';; Arable Farm Rotation (the crops chosen in SWAFL)\n(defaction "A_F_R" activity\n' + crops.map((c, i) => '  (while ("crop' + (i + 1) + '_A_F_R")' + inner + ')\n').join('') + ')\n';
+  };
+  // ---- every crop of the SWAFL layers as a Daisy crop ----
+  // Daisy has no parameters of its own for most of the 75 crops of SWAFL. Each one runs with the physiology of the nearest Daisy crop (the proxy),
+  // made into a crop of its own with the inputs of the SWAFL crop: its root depth (Root MaxPen), its height (Canopy HvsDS), its crop coefficient
+  // (Canopy EpFac, scaled from the FAO-56 Kc mid of the crop) and its season (the sum of its four FAO-56 stages), with legumes left without fertiliser.
+  const PX = { rice: 'Spring Wheat', maize: 'Maize', pearlmillet: 'Maize', sorghum: 'Maize', cassava: 'Potato', yam: 'Potato', cowpea: 'Pea', greengram: 'Pea', soybean: 'Pea', groundnut: 'Pea', cotton: 'Maize', wheat: 'Spring Wheat', chickpea: 'Pea', mustard: 'Spring Rape', tomato: 'Potato', potato: 'Potato', onion: 'Onion', cabbage: 'White cabbage', pepper: 'Potato', carrot: 'Celeriac', garlic: 'Onion', sweetpotato: 'Potato', lettuce: 'Broccoli', spinach: 'Broccoli', broccoli: 'Broccoli', cauliflower: 'Broccoli', cucumber: 'Potato', eggplant: 'Potato', melon: 'Potato', watermelon: 'Potato', pumpkin: 'Potato', zucchini: 'Potato', barley: 'Spring Barley', oats: 'Spring Barley', durumwheat: 'Spring Wheat', sweetmaize: 'Maize', sunflower: 'Maize', canola: 'Spring Rape', sesame: 'Spring Rape', safflower: 'Spring Rape', flax: 'Spring Rape', sugarbeet: 'Sugar Beet', lentil: 'Pea', pea: 'Pea', commonbean: 'Pea', favabean: 'Pea' };
+  const SAME = { maize: 1, sweetmaize: 1, wheat: 1, durumwheat: 1, barley: 1, potato: 1, onion: 1, cabbage: 1, broccoli: 1, pea: 1, sugarbeet: 1, canola: 1 };
+  const LEG = { cowpea: 1, greengram: 1, soybean: 1, groundnut: 1, chickpea: 1, lentil: 1, pea: 1, commonbean: 1, favabean: 1 };
+  const WARM = { rice: 1, maize: 1, pearlmillet: 1, sorghum: 1, cassava: 1, yam: 1, cowpea: 1, greengram: 1, soybean: 1, groundnut: 1, cotton: 1, tomato: 1, pepper: 1, sweetpotato: 1, cucumber: 1, eggplant: 1, melon: 1, watermelon: 1, pumpkin: 1, zucchini: 1, sweetmaize: 1, sunflower: 1, sesame: 1, commonbean: 1 };
+  const mmdd = d => { const t = new Date(Date.UTC(2001, 0, 1 + d)); return two(t.getUTCMonth() + 1) + '-' + two(t.getUTCDate()); }, doy = s => { const m = md(s); return Math.round((Date.UTC(2001, m[0] - 1, m[1]) - Date.UTC(2001, 0, 1)) / 864e5); };
+  C.proxyOf = key => PX[key] || 'Grass';
+  C.fromSwafl = function (key, cr) {
+    if (!cr) throw new Error('unknown crop ' + key);
+    const per = cr.habit !== 'annual', proxy = per ? 'Grass' : (PX[key] || 'Spring Barley'), clean = String(cr.label || key).replace(/[^A-Za-z0-9 ,.-]+/g, ' ').replace(/\s+/g, ' ').trim(), name = 'SWAFL ' + clean;
+    const season = Math.max(60, Math.min(300, (cr.stages || [30, 40, 50, 30]).reduce((a, b) => a + b, 0))), sow = per ? 59 : WARM[key] ? 120 : 90, harv = per ? 300 : Math.min(330, sow + season);
+    const root = Math.max(20, Math.min(250, Math.round(cr.root || 80))), h = Math.max(10, Math.min(1500, Math.round((cr.height || 0.6) * 100))), ep = Math.max(0.5, Math.min(1.6, +(1.2 * (cr.kcMid || 1.1) / 1.15).toFixed(2)));
+    const def = '(defcrop "' + name + '" "' + proxy + '"\n  (description "' + clean + ' of the SWAFL crop library, run with the physiology of the Daisy crop ' + proxy + '")\n  (Root (MaxPen ' + root + ' [cm]))\n  (Canopy (EpFac ' + ep + ') (HvsDS (0.00 1) (1.00 ' + h + ') (2.00 ' + h + '))))';
+    const n = LEG[key] ? '' : (per ? mmdd(sow + 30) : mmdd(sow)) + ':' + (per ? 80 : WARM[key] ? 140 : 120);
+    const e = { c: name, label: clean + (SAME[key] ? '' : ' (as ' + proxy + ')'), till: per ? mmdd(sow) : mmdd(sow - 14), sow: mmdd(sow), fert: n, harv: mmdd(harv), ds: 0, extra: per ? '(stem 0.5)(leaf 0.5)' : '', notill: per ? 1 : 0, def };
+    return { entries: [e], proxy, same: !!SAME[key], perennial: per, root, height: h, epfac: ep, season: per ? harv - sow : season, sow: e.sow, harvest: e.harv,
+      note: clean + (SAME[key] ? ' runs with the Daisy crop ' + proxy + ' itself' : ' has no Daisy parameters of its own: it runs with the physiology of ' + proxy + (per ? ' (a permanent cover, cut each autumn)' : '')) + ', with the root depth (' + root + ' cm), height (' + h + ' cm), crop coefficient (EpFac ' + ep + ') and season (' + e.sow + ' to ' + e.harv + ') of ' + clean + ' in SWAFL' + (LEG[key] ? ', without nitrogen fertiliser (a legume)' : '') + '.' };
   };
   // the chooser: host element, current value (null = the built-in farm), a function that receives the new value
   C.editor = function (host, value, set) {
