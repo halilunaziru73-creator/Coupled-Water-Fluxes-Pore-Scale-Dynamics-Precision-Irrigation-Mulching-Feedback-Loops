@@ -86,7 +86,7 @@ window.DaisyFigKit = (() => {
     return files;
   };
   // the automatic saving after a run works in small steps with a rest after each (about a third of the time), so the window and the rest of the computer stay quick
-  K.gentle = false; K.rest = async t0 => { if (!K.gentle) return; const d = performance.now() - t0; await new Promise(r => setTimeout(r, Math.min(300, Math.max(12, d * 2)))); };
+  K.gentle = true; K.factor = 1.2; K.rest = async t0 => { if (!K.gentle) return; const d = performance.now() - t0; await new Promise(r => setTimeout(r, Math.min(300, Math.max(16, d * (K.factor || 1.2))))); };   /* every saving rests after each picture (about half the time at a press of the button, twice the time after a run), so the window, the mouse and the sound of the computer stay smooth */
   // every figure of a result as files: { 'name/01_title.png': bytes, 'name/01_title.csv': text }
   K.collect = async function (host, name, scale, onStep) {
     const files = {}, list = Array.from(host.querySelectorAll('.dzfig')).filter(c => c.querySelector('canvas'));

@@ -45,7 +45,7 @@ window.DaisyExpTS = (() => {
     const byId = {}; (c.rows || []).forEach(r => { byId[r.id] = r; }); const valOf = r => (byId[r.id] || {}).val || r.val || {}, refOf = r => !!(byId[r.id] || {}).reference;
     const fids = (c.fids || []).filter(f => f !== 'run'), lev = f => { const s = []; runs.forEach(r => { const v = valOf(r)[f]; if (v !== undefined && !s.some(x => String(x) === String(v))) s.push(v); }); return s.sort((a, b) => (typeof a === 'number' && typeof b === 'number') ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true })); };
     const varied = fids.filter(f => lev(f).length > 1);
-    if (st.pf === undefined || (st.pf && st.pf !== '__each' && varied.indexOf(st.pf) < 0)) st.pf = varied.length ? '__each' : null;   /* by default every ticked factor gets its own panel, with one line for each of its values */
+    if (st.pf === undefined || (st.pf && st.pf !== '__each' && varied.indexOf(st.pf) < 0)) { st.pf = varied.length ? '__each' : null; if (runs.length <= 8 && varied.length && st.cf === undefined) { st.pf = null; st.cf = '__run'; } }   /* a small design: the curve of every run itself, not an average over the other factors */   /* by default every ticked factor gets its own panel, with one line for each of its values */
     if (st.cf === undefined || (st.cf && st.cf !== '__run' && varied.indexOf(st.cf) < 0)) st.cf = varied.length > 1 ? varied[1] : varied[0] || '__run';
     const logs = {}; runs.forEach(r => Object.keys(r.logs).forEach(k => { const d = r.logs[k]; if (d && d.n && d.cols && !logs[k]) logs[k] = d; }));
     const names = Object.keys(logs).sort((a, b) => logOrder(a) - logOrder(b) || a.localeCompare(b)); let figs = []; names.forEach(n => figsOf(n, logs[n]).forEach(f => figs.push(f))); figs = figs.map((f, i) => ({ f, i })).sort((a, b) => prio(a.f) - prio(b.f) || logOrder(a.f.log) - logOrder(b.f.log) || a.i - b.i).map(q => q.f);
@@ -119,7 +119,7 @@ window.DaisyExpTS = (() => {
         : daily && st.mode === 'time' ? 'Every day of the period from the log ' + f.log + ': the ' + stat + ' of the runs; band: the lowest to the highest run.'
         : 'Year by year from the log ' + f.log + ': ' + (daily ? (isFlux(f) ? 'the total of each year' : 'the mean of each year') : 'the value Daisy wrote for each season') + ' in every run, the ' + stat + ' of the runs; band: the lowest to the highest run.';
       if (f.kind === 'heat') return (daily && st.mode === 'doy' ? 'Day of the year (x) and depth (y), the mean of all seasons and runs' : 'Every day (x) and depth (y), the mean of the runs') + ', from the log ' + f.log + '; one map for each value of ' + (hf ? short(c.flabel(hf)).toLowerCase() : 'the experiment') + ', with one colour scale for all maps.';
-      const tail = [pan, what].filter(Boolean).join(', '); return t + (tail ? ' ' + tail.charAt(0).toUpperCase() + tail.slice(1) : '') + '.' + (rest.length ? ' Averaged over ' + rest.join(', ') + '.' : ''); }
+      const tail = [pan, what].filter(Boolean).join(', '); return t + (tail ? ' ' + tail.charAt(0).toUpperCase() + tail.slice(1) : '') + '.' + (rest.length && st.cf !== '__run' ? ' Averaged over ' + rest.join(', ') + '.' : st.cf === '__run' ? ' Each line is the output of that run itself (the mean of its own seasons day by day), not an average over other runs.' : ''); }
     // depth and time: one map for each value of the panel factor, the mean of its runs (through the year: of its seasons too), one colour scale
     function heatJob(f, card, cv) {
       if (card._maps) return drawMaps(f, card, cv, card._maps);
