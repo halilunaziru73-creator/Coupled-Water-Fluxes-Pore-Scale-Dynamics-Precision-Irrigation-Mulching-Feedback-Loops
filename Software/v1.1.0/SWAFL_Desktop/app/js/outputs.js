@@ -263,7 +263,7 @@ window.SWOut = (() => {
     body.querySelectorAll('.dzPb[data-p]').forEach(g => { g.onclick = () => { const o = g.dataset.o || null; if (o) { figOut = figOut === o ? null : o; figSel = figOut ? g.dataset.p : null; } else { figSel = figSel === g.dataset.p && !figOut ? null : g.dataset.p; figOut = null; } figKey = ''; figOpen = !!(figSel || figOut); figure(body, s); }; });
   }
   O.fs = fs; O.bar = bar; O.decorate = decorate; O.remember = remember; O.figure = figure; O.savePicture = savePicture; O.allLayers = allLayers; O.enginePicture = enginePicture;
-  setInterval(() => { try { bar(); } catch (e) { } }, 700);
+  setInterval(() => { if (document.hidden) return; try { bar(); } catch (e) { } }, 700);
   if (typeof E !== 'undefined') { E.on('scene', () => setTimeout(bar, 60)); E.on('snap', () => { if (!barEl || !barEl.firstChild) bar(); }); }
   return O;
 })();

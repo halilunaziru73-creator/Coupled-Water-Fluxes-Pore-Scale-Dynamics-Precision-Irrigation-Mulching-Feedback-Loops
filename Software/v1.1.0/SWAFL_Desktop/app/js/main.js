@@ -348,5 +348,5 @@ window.SWAFLAct = Act;   // the engine (inside its frame) opens the manual at th
       }
     }).catch(function () { });
   }
-  setInterval(tick, 700);
+  (function loop() { if (!document.hidden) { try { tick(); } catch (e) { } } setTimeout(loop, document.hidden ? 3000 : card ? 700 : 1000); })();   /* nothing is asked while the window is hidden, and only once a second while no Daisy job is shown */
 })();
