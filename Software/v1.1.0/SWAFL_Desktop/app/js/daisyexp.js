@@ -114,7 +114,7 @@
     // every value of every factor must be tested: when the number of runs is too small for that, it is raised to the fewest runs that do (a figure of the effect of a soil that was never run would be empty)
     const covers = TT => fs.every((x, i) => x.levels.length < 2 || x.levels.every((_, j) => TT.some(t => t[i] === j)));
     let raisedTo = 0;
-    if (!covers(T) && k < total) { let kk = k, ok = false; for (let g = 0; g < 700 && kk < total; g++) { kk++; const T2 = choose(kk); if (covers(T2)) { T = T2; k = kk; nRuns = runsOf(T2); ok = true; break; } }
+    if (!plan.exact && !covers(T) && k < total) { let kk = k, ok = false; for (let g = 0; g < 700 && kk < total; g++) { kk++; const T2 = choose(kk); if (covers(T2)) { T = T2; k = kk; nRuns = runsOf(T2); ok = true; break; } }
       if (!ok && total <= 20000) { T = choose(total); k = total; nRuns = runsOf(T); } if (nRuns > max) raisedTo = nRuns; }
     const thinned = T.length < total;
     combos = T.map(t => mk(t.map((j, i) => j === undefined ? undefined : fs[i].levels[j])));
