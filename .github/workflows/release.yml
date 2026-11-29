@@ -2,7 +2,8 @@
 # One click: Actions -> Release -> Run workflow (the version is v1.1.0 unless you type another).
 # It also runs by itself when a version tag (v1.1.0, v1.2.0 ...) is pushed.
 # The release gets: the notes of Software/<version>/RELEASE_NOTES_<version>.md, the desktop application (zip),
-# the manual (PDF) and the Windows installer SWAFL.exe, built here from the same version.
+# and the manual (PDF). SWAFL.exe is built here only when "Build SWAFL.exe" is ticked in Run workflow;
+# otherwise the author uploads SWAFL.exe to the release by hand.
 name: Release
 on:
   workflow_dispatch:
@@ -11,6 +12,10 @@ on:
         description: 'Version to publish (the folder Software/<version> must exist)'
         required: true
         default: 'v1.1.0'
+      build_exe:
+        description: 'Build SWAFL.exe here and attach it to the release'
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 permissions:
@@ -35,6 +40,7 @@ jobs:
             Software/${{ env.VER }}/Manual/SWAFL_Manual_${{ env.VER }}.pdf
   exe:
     needs: release
+    if: ${{ github.event.inputs.build_exe == 'true' }}
     runs-on: windows-latest
     env:
       VER: ${{ github.event.inputs.version || github.ref_name }}

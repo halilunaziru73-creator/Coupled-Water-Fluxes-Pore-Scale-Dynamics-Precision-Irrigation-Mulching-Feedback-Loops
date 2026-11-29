@@ -4,7 +4,9 @@ SWAFL (Soil Water, Atmosphere, Feedback and Layout workbench) is a soil-water an
 
 ### Download and start (Windows)
 
-**Easiest:** download **SWAFL.exe** below (it is added a few minutes after the release is published, when it has been built) and double-click it: a setup window installs SWAFL, puts the icon on the Desktop and in the Start menu, and starts it.
+**Easiest:** download **SWAFL.exe** below and double-click it: a setup window installs SWAFL, puts the icon on the Desktop and in the Start menu, and starts it.
+
+> **SWAFL.exe is coming soon.** The Windows installer will be added to this release shortly. Until then, use the zip below or the online workbench.
 
 **Or from the zip:**
 
@@ -40,8 +42,12 @@ https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamic
 
 ### Files
 
-- **SWAFL.exe**: the Windows installer of SWAFL 1.1.0 (built automatically from this version).
+- **SWAFL.exe**: the Windows installer of SWAFL 1.1.0 *(coming soon: it will be added here)*.
 - **SWAFL_Desktop.zip**: the desktop application, version 1.1.0, with Daisy 7.1.14 for Windows.
 - **SWAFL_Manual_v1.1.0.pdf**: the user manual.
+
+### All changes in this version
+
+The full list of major changes, grouped by folder, is in [CHANGELOG.md](https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/blob/main/CHANGELOG.md).
 
 The source code is under the MIT licence (`LICENSE`); use of the program is under the End User Licence Agreement (`EULA.txt`).
