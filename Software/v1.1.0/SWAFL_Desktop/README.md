@@ -31,7 +31,7 @@ Before the first use SWAFL shows its End User Licence Agreement (`EULA.txt`, ver
 
 ## Download the software (Windows)
 
-**Windows app:** version 1.1.0 is run from source with the steps below, or online.
+**Windows installer (easiest):** [download SWAFL.exe, version 1.1.0](https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe) (138 MB) and double-click it. A setup window installs SWAFL, puts the icon on the Desktop and in the Start menu, and starts it. All files of the version (SWAFL.exe, SWAFL_Desktop.zip, the manual) are on the [release page](https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/tag/v1.1.0).
 
 > Windows may show a SmartScreen warning because the app is not code-signed: click **More info**, then **Run anyway**.
 
@@ -122,7 +122,7 @@ docs/USER_GUIDE.md                   how to use SWAFL
 docs/manual_v1.1.0/                  manual of version 1.1.0 (SWAFL_Manual_v1.1.0.pdf)
 ```
 
-The program zip does not contain the manual PDF (42 MB); download it from the link at the top and put it in a folder called `Manual` next to the program, and F1 opens it from there. Without it, F1 opens the copy on GitHub. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the step-by-step guide and [docs/manual_v1.1.0](docs/manual_v1.1.0/README.md) for the manual of version 1.1.0 (one PDF, in the chapters of the 1.0 manual with every screenshot taken again from version 1.1.0 and the new chapters added). Author: Naziru Halilu. MIT licence.
+The program zip does not contain the manual PDF (53 MB); download it from the link at the top and put it in a folder called `Manual` next to the program, and F1 opens it from there. Without it, F1 opens the copy on GitHub. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the step-by-step guide and [docs/manual_v1.1.0](docs/manual_v1.1.0/README.md) for the manual of version 1.1.0 (one PDF, in the chapters of the 1.0 manual with every screenshot taken again from version 1.1.0 and the new chapters added). Author: Naziru Halilu. MIT licence.
 
 ## Slow or hanging computer: what SWAFL does, and safe mode
 
