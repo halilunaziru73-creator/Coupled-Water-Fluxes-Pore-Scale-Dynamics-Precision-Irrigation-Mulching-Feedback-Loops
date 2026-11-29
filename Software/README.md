@@ -1,5 +1,23 @@
 # SWAFL Desktop: versions
 
+<p align="center">
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe">
+    <img src="download_swafl_exe.svg" width="100%" alt="Download SWAFL Desktop 1.1.0 for Windows: SWAFL.exe (138 MB)">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-SWAFL.exe%20%C2%B7%20Windows%20%C2%B7%20v1.1.0-FF6B1A?style=for-the-badge&logo=windows&logoColor=white" alt="Download SWAFL.exe for Windows, version 1.1.0">
+  </a>
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/tag/v1.1.0">
+    <img src="https://img.shields.io/badge/RELEASE-SWAFL%20Desktop%201.1.0-0E8F86?style=for-the-badge&logo=github&logoColor=white" alt="Release SWAFL Desktop 1.1.0">
+  </a>
+  <a href="../CHANGELOG.md">
+    <img src="https://img.shields.io/badge/WHAT%27S%20NEW-changelog-145C96?style=for-the-badge" alt="What is new in 1.1.0: changelog">
+  </a>
+</p>
+
 <p align="center"><img src="v1.1.0/SWAFL_Desktop/docs/swafl_workbench.png" alt="SWAFL Desktop 1.1.0" width="900"></p>
 
 **Download the SWAFL manual (PDF):** version 1.1.0, the latest: [open in the browser](https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/raw/main/Software/v1.1.0/SWAFL_Desktop/docs/manual_v1.1.0/SWAFL_Manual_v1.1.0.pdf) or [download](https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/raw/main/Software/v1.1.0/SWAFL_Desktop/docs/manual_v1.1.0/SWAFL_Manual_v1.1.0.pdf)

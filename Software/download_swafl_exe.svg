@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Download SWAFL Desktop 1.1.0 for Windows: SWAFL.exe">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A2A4F"/><stop offset="0.55" stop-color="#145C96"/><stop offset="1" stop-color="#0E8F86"/>
+    </linearGradient>
+    <linearGradient id="btnG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB627"/><stop offset="1" stop-color="#FF6B1A"/>
+    </linearGradient>
+    <linearGradient id="soilG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9A06A" stop-opacity="0.55"/><stop offset="1" stop-color="#8A6236" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/></filter>
+    <clipPath id="card"><rect width="1280" height="440" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="440" fill="url(#bgG)"/>
+    <circle cx="1180" cy="40" r="190" fill="#FFFFFF" opacity="0.06"/>
+    <circle cx="80" cy="420" r="150" fill="#FFFFFF" opacity="0.05"/>
+    <path d="M0 392 C 180 370, 360 414, 560 392 S 940 368, 1280 396 L1280 440 L0 440 Z" fill="url(#soilG)"/>
+    <path d="M0 376 C 200 358, 380 396, 600 376 S 980 354, 1280 380" fill="none" stroke="#9FD3F2" stroke-width="3" opacity="0.55"/>
+    <path d="M0 364 C 220 348, 400 382, 620 364 S 1000 342, 1280 368" fill="none" stroke="#9FD3F2" stroke-width="2" opacity="0.3"/>
+  </g>
+  <g transform="translate(56,70) scale(0.95)" filter="url(#sh)">
+  <defs>
+    <linearGradient id="lg_bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F3B63"/><stop offset="1" stop-color="#1F78BC"/></linearGradient>
+    <linearGradient id="lg_drop" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9FD3F2"/></linearGradient>
+    <linearGradient id="lg_s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2AE78"/><stop offset="1" stop-color="#B98F57"/></linearGradient>
+    <linearGradient id="lg_s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7804D"/><stop offset="1" stop-color="#8A6639"/></linearGradient>
+    <linearGradient id="lg_s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5830"/><stop offset="1" stop-color="#5F4324"/></linearGradient>
+    <clipPath id="lg_rr"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#lg_bg)"/>
+  <g clip-path="url(#lg_rr)">
+    <path d="M8 168 Q68 152 128 166 T248 160 V248 H8 Z" fill="url(#lg_s1)"/>
+    <path d="M8 196 Q68 182 128 194 T248 190 V248 H8 Z" fill="url(#lg_s2)"/>
+    <path d="M8 224 Q68 212 128 222 T248 218 V248 H8 Z" fill="url(#lg_s3)"/>
+    <g fill="#E6C99A" opacity="0.8"><circle cx="46" cy="182" r="3"/><circle cx="92" cy="176" r="2.4"/><circle cx="170" cy="178" r="3"/><circle cx="210" cy="172" r="2.4"/><circle cx="70" cy="206" r="2.6"/><circle cx="150" cy="208" r="3"/><circle cx="214" cy="204" r="2.6"/></g>
+  </g>
+  <path d="M128 38 C128 38 84 88 84 118 A44 44 0 0 0 172 118 C172 88 128 38 128 38 Z" fill="url(#lg_drop)" stroke="#E8F5FF" stroke-width="3"/>
+  <path d="M104 116 C104 128 110 138 120 142" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+  <path d="M128 172 L128 144" stroke="#2E8B3E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M128 156 C108 152 98 140 98 128 C114 128 126 138 128 156 Z" fill="#43B04F"/>
+  <path d="M128 150 C148 146 158 134 158 122 C142 122 130 132 128 150 Z" fill="#5CC463"/>
+  <path d="M30 144 Q40 136 50 144 T70 144" fill="none" stroke="#BFE3F7" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M186 138 Q196 130 206 138 T226 138" fill="none" stroke="#BFE3F7" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</g>
+  <text x="300" y="98" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#9FE3DC">NEW RELEASE  ·  WINDOWS INSTALLER</text>
+  <text x="298" y="160" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" fill="#FFFFFF">SWAFL Desktop 1.1.0</text>
+  <text x="300" y="200" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#D6ECFA">Soil Water, Atmosphere, Feedback and Layout workbench</text>
+  <text x="300" y="226" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#D6ECFA">Daisy 7.1.14 included  ·  works offline  ·  no administrator rights</text>
+  <g filter="url(#sh)">
+    <rect x="300" y="256" width="500" height="92" rx="46" fill="url(#btnG)"/>
+    <rect x="302" y="258" width="496" height="44" rx="22" fill="#FFFFFF" opacity="0.13"/>
+  </g>
+  <g transform="translate(350,302)">
+    <circle r="27" fill="#FFFFFF" opacity="0.22"/>
+    <path d="M0 -15 L0 9 M-11 -1 L0 11 L11 -1" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-13 17 L13 17" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="396" y="300" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">Download SWAFL.exe</text>
+  <text x="397" y="328" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#FFF4E0">138 MB  ·  Windows installer  ·  v1.1.0</text>
+  <g transform="translate(910,120)"><rect width="330" height="44" rx="22" fill="#FFFFFF" opacity="0.12"/><circle cx="24" cy="22" r="7" fill="#FFB627"/><text x="42" y="29" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Daisy model workbench</text></g>
+  <g transform="translate(910,178)"><rect width="330" height="44" rx="22" fill="#FFFFFF" opacity="0.12"/><circle cx="24" cy="22" r="7" fill="#FFB627"/><text x="42" y="29" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Irrigation &amp; drainage design</text></g>
+  <g transform="translate(910,236)"><rect width="330" height="44" rx="22" fill="#FFFFFF" opacity="0.12"/><circle cx="24" cy="22" r="7" fill="#FFB627"/><text x="42" y="29" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">48 crops  ·  phenotyping</text></g>
+  <g transform="translate(910,294)"><rect width="330" height="44" rx="22" fill="#FFFFFF" opacity="0.12"/><circle cx="24" cy="22" r="7" fill="#FFB627"/><text x="42" y="29" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Field on the map  ·  Sentinel-2</text></g>
+</svg>

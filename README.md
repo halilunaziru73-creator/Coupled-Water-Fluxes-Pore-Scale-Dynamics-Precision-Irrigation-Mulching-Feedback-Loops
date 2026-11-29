@@ -5,6 +5,24 @@
 **Author:** Naziru Halilu
 
 <p align="center">
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe">
+    <img src="Software/download_swafl_exe.svg" width="100%" alt="Download SWAFL Desktop 1.1.0 for Windows: SWAFL.exe (138 MB)">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-SWAFL.exe%20%C2%B7%20Windows%20%C2%B7%20v1.1.0-FF6B1A?style=for-the-badge&logo=windows&logoColor=white" alt="Download SWAFL.exe for Windows, version 1.1.0">
+  </a>
+  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/tag/v1.1.0">
+    <img src="https://img.shields.io/badge/RELEASE-SWAFL%20Desktop%201.1.0-0E8F86?style=for-the-badge&logo=github&logoColor=white" alt="Release SWAFL Desktop 1.1.0">
+  </a>
+  <a href="CHANGELOG.md">
+    <img src="https://img.shields.io/badge/WHAT%27S%20NEW-changelog-145C96?style=for-the-badge" alt="What is new in 1.1.0: changelog">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/description.html">
     <img src="https://img.shields.io/badge/DESCRIPTION-SWAFL%201.1.0%20%E2%80%94%20read%20the%20full%20description-0A246A?style=for-the-badge" alt="SWAFL 1.1.0, read the full description">
   </a>
