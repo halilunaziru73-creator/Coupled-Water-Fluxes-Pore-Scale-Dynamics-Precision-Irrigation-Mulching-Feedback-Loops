@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Install once (npm install)", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [] },
+    { "label": "Run SWAFL Desktop", "type": "shell", "command": "npm start", "dependsOn": "Install once (npm install)", "problemMatcher": [], "group": { "kind": "build", "isDefault": true } },
+    { "label": "Run SWAFL in the browser", "type": "shell", "command": "npm run web", "problemMatcher": [] },
+    { "label": "Build the Windows installer", "type": "shell", "command": "npm run dist", "problemMatcher": [] }
+  ]
+}

@@ -33,6 +33,8 @@ https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamic
 
 - Faster everywhere: the simulation picture rests while a window covers it, figures are drawn in short slices, statistics run in background threads; Daisy runs use every core but one and the next run starts at once.
 - Experiments: fertiliser by the soil nitrogen (manual 15.11) now runs correctly; new group of process figures; interaction map only when enough runs have results; the output files come after the figures.
+- Experiments editor: the number of runs is exactly the number you type (the automatic raising is now an option); the My experiments row and the editor stay in step as you type; the editor sections open and close; "Save this experiment and go back to the list"; clear options (all things to change, the settings, the whole experiment) with Undo.
+- Run it in VS Code: open the `SWAFL_Desktop` folder and press Ctrl+Shift+B (see `RUN_IN_VSCODE.md`).
 - Sensor and trigger shows the whole year, January to December, and follows the working date.
 - Irrigation designs: a clear banner (daily model and weather in use) and a simple-method check that agrees with the daily model.
 
