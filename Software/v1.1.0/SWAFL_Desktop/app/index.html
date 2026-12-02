@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded",function(){var ld=document.getEleme
       <div id="viewBar"></div>
       <div id="centerRow">
       <div id="engineHost">
-        <iframe id="engine" title="SWAFL simulation window"></iframe><script>(function(){var EV="20261128y",u="engine/engine.html?app=1&v="+EV+"#scene=field";
+        <iframe id="engine" title="SWAFL simulation window"></iframe><script>(function(){var EV="20261202a",u="engine/engine.html?app=1&v="+EV+"#scene=field";
 /* the engine loads after the licence window is closed, so that the window answers at once; with no licence window it starts straight away */
 window.__eulaOpen=false;var started=false,veil=null;
 window.SWAFLEngineURL=function(){return "engine/engine.html?app=1&v="+EV+"#scene=field"};
@@ -132,7 +132,7 @@ window.addEventListener("load",function(){if(window.__eulaOpen)setTimeout(warm,3
 <script src="js/layerfig.js?v=20261101m"></script><script src="js/outputs.js?v=20261128zb"></script>
 <script src="js/palette.js?v=20261101m"></script>
 <script src="js/wxdownload.js?v=20261116j"></script>
-<script src="js/weatherui.js?v=20261116j"></script>
+<script src="js/weatherui.js?v=20261202a"></script>
 <script>/* the GeoTIFF reader (310 KB) is loaded when a satellite or soil map is first read, not at start */window.needGeoTIFF=function(){if(window.GeoTIFF)return Promise.resolve();return window.__gtP||(window.__gtP=new Promise(function(ok,no){var s=document.createElement("script");s.src="vendor/geotiff.js";s.onload=function(){ok()};s.onerror=function(){window.__gtP=null;no(new Error("the GeoTIFF reader did not load"))};document.head.appendChild(s)}))};</script>
 <script>/* the field map and the sketch (about 650 KB: Leaflet and nine files) load when one of them is first opened, or quietly once the
    simulation window is up, so the first screen does not wait for them */

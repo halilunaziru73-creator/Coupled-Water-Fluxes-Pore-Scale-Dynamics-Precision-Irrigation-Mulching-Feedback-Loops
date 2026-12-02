@@ -63,22 +63,33 @@ const WxUI = (() => {
     return r;
   }
   function online() {
-    UI.modal({ title: 'Online weather for a location', icon: 'search', width: 'min(620px,94vw)', html:
-      '<p>Get the measured daily weather of your location for the last twenty years and the forecast for the next sixteen days. The program then runs on that weather; the next days on the dashboard follow the forecast. The place is looked up first, then the daily record of that point is called from the Open-Meteo archive; when it has been read, <b>Download this weather</b> saves it as a Daisy weather file (.dwf), a Daisy log (.dlf), CSV, Excel, JSON or all of them in one .zip, converted automatically.</p>' +
+    UI.modal({ title: 'Online weather for a location', icon: 'search', width: 'min(760px,96vw)', html:
+      '<style>.wxbox{max-height:min(46vh,340px);min-height:150px;overflow-y:auto;border:1px solid #7a7a7a;background:#fff;border-radius:3px}.wxrow{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-bottom:1px solid #e1e1e1;cursor:pointer;font-size:13.5px;color:#111}.wxrow:hover{background:#e8eefc}.wxrow.sel{background:#0a246a;color:#fff}.wxrow .wxn{display:flex;flex-direction:column;min-width:0}.wxrow .wxn span{font-size:12px;opacity:.8}.wxrow .wxc{text-align:right;font-size:12px;white-space:nowrap;opacity:.85}.wxspin{display:inline-block;width:11px;height:11px;border:2px solid #0a246a;border-right-color:transparent;border-radius:50%;animation:wxs .8s linear infinite;vertical-align:-2px}@keyframes wxs{to{transform:rotate(360deg)}}</style><p>Get the measured daily weather of your location for the last twenty years and the forecast for the next sixteen days. The program then runs on that weather; the next days on the dashboard follow the forecast. The place is looked up first, then the daily record of that point is called from the Open-Meteo archive; when it has been read, <b>Download this weather</b> saves it as a Daisy weather file (.dwf), a Daisy log (.dlf), CSV, Excel, JSON or all of them in one .zip, converted automatically.</p>' +
       '<div class="pr"><label>Place (town, village or district)</label><div style="display:flex;gap:6px"><input type="text" id="wxPlace" placeholder="for example: Kano, Nigeria" style="flex:1"><button class="btn" id="wxFind">Find</button></div></div>' +
       '<div class="pr"><label>Or the coordinates (latitude, longitude)</label><div style="display:flex;gap:6px"><input type="number" id="wxLatO" step="0.0001" placeholder="latitude" style="width:130px"><input type="number" id="wxLonO" step="0.0001" placeholder="longitude" style="width:130px"></div></div>' +
       '<div id="wxList"></div><div id="wxMsgO" class="pnote"></div>',
       buttons: [{ label: 'Get the weather', pri: true, act: () => { fetchIt(); return false; } }, { label: 'Cancel' }] });
     const msg = () => document.getElementById('wxMsgO');
-    document.getElementById('wxFind').onclick = async () => {
-      const q = document.getElementById('wxPlace').value.trim(); if (!q) return; msg().textContent = 'Searching...';
-      try { const L = await E.win.wxGeocode(q); if (!L.length) { msg().textContent = 'No place found with that name.'; return; }
-        document.getElementById('wxList').innerHTML = '<div class="pr"><label>Choose the place</label><select id="wxPick" size="' + Math.min(6, L.length) + '" style="width:100%">' + L.map((p, i) => '<option value="' + i + '"' + (i ? '' : ' selected') + '>' + UI.esc(p.name) + ' (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ')</option>').join('') + '</select></div>';
-        const pick = () => { const p = L[+document.getElementById('wxPick').value]; document.getElementById('wxLatO').value = p.lat; document.getElementById('wxLonO').value = p.lon; document.getElementById('wxPlace').dataset.label = p.name; };
-        document.getElementById('wxPick').onchange = pick; pick(); msg().textContent = '';
-      } catch (e) { msg().textContent = 'The place search is not reachable now (' + e.message + '). Type the coordinates instead.'; }
+    // the results: a tall list of big rows (name in bold, region under it, point and height at the side); click one, or use the arrow keys and Enter
+    let L = [], cur = -1;
+    const $w = id => document.getElementById(id), place = $w('wxPlace');
+    const fmtPop = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + ' million people' : n >= 1e3 ? Math.round(n / 1e3) + ' thousand people' : n ? n + ' people' : '';
+    const choose = (i, go) => { if (i < 0 || i >= L.length) return; cur = i; const p = L[i]; $w('wxLatO').value = p.lat; $w('wxLonO').value = p.lon; place.dataset.label = p.name;
+      $w('wxList').querySelectorAll('.wxrow').forEach((r, k) => { r.classList.toggle('sel', k === i); r.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); const r = $w('wxList').querySelector('.wxrow.sel'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' });
+      msg().innerHTML = 'Chosen: <b>' + UI.esc(p.name) + '</b>. Press <b>Get the weather</b>' + (go ? '' : ' (or double-click the place)') + '.'; if (go) fetchIt(); };
+    const find = async () => {
+      const q = place.value.trim(); if (!q) { msg().textContent = 'Type the name of a town, village or district first.'; place.focus(); return false; } msg().innerHTML = '<span class="wxspin"></span> Searching for "' + UI.esc(q) + '"...';
+      try { L = await E.win.wxGeocode(q); cur = -1;
+        if (!L.length) { $w('wxList').innerHTML = ''; msg().innerHTML = 'No place found called <b>' + UI.esc(q) + '</b>. Check the spelling, try only the town name, or type the coordinates above.'; return false; }
+        $w('wxList').innerHTML = '<div class="pr"><label>' + L.length + ' place' + (L.length === 1 ? '' : 's') + ' found: click the one you mean</label><div class="wxbox" role="listbox" tabindex="0">' + L.map((p, i) => '<div class="wxrow" role="option" data-i="' + i + '"><div class="wxn"><b>' + UI.esc(p.place || p.name) + '</b><span>' + UI.esc(p.where || '') + '</span></div><div class="wxc">' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + (isFinite(p.elev) ? ' &middot; ' + Math.round(p.elev) + ' m' : '') + (p.pop ? '<br>' + fmtPop(p.pop) : '') + '</div></div>').join('') + '</div></div>';
+        const box = $w('wxList').querySelector('.wxbox'); box.querySelectorAll('.wxrow').forEach(r => { r.onclick = () => choose(+r.dataset.i); r.ondblclick = () => choose(+r.dataset.i, true); });
+        box.onkeydown = ev => { if (ev.key === 'ArrowDown') { choose(Math.min(L.length - 1, cur + 1)); ev.preventDefault(); } else if (ev.key === 'ArrowUp') { choose(Math.max(0, cur - 1)); ev.preventDefault(); } else if (ev.key === 'Enter') { choose(cur < 0 ? 0 : cur, true); ev.preventDefault(); } };
+        choose(0); box.focus(); return true;
+      } catch (e) { msg().textContent = 'The place search is not reachable now (' + e.message + '). Type the coordinates instead.'; return false; }
     };
+    $w('wxFind').onclick = find; place.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); find(); } }; place.focus();
     const fetchIt = async () => {
+      if (!$w('wxLatO').value && !$w('wxLonO').value && place.value.trim()) { if (!(await find())) return; }
       const lat = parseFloat(document.getElementById('wxLatO').value), lon = parseFloat(document.getElementById('wxLonO').value);
       if (!isFinite(lat) || !isFinite(lon)) { msg().textContent = 'Find a place or type its latitude and longitude.'; return; }
       msg().textContent = 'Getting twenty years of daily weather and the forecast...';

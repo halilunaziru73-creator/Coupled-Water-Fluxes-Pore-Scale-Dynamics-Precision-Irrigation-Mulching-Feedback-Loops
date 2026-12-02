@@ -150,8 +150,8 @@
   const ISO = d => d.toISOString().slice(0, 10);
   async function getJSON(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 25000); try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
   W.wxGeocode = async function (q) {
-    const j = await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(q), 15000);
-    return (j.results || []).map(r => ({ name: r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : ''), lat: r.latitude, lon: r.longitude }));
+    const j = await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=' + encodeURIComponent(q), 15000);
+    return (j.results || []).map(r => ({ name: r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : ''), lat: r.latitude, lon: r.longitude, place: r.name, where: [r.admin2, r.admin1, r.country].filter(Boolean).join(', '), pop: r.population || 0, elev: r.elevation }));
   };
   W.wxOnline = async function (lat, lon, label) {
     const now = new Date(), y1 = now.getUTCFullYear(), start = new Date(Date.UTC(y1 - NYRx + 1, 0, 1)), end = new Date(Date.UTC(y1, now.getUTCMonth(), now.getUTCDate() - 2));
