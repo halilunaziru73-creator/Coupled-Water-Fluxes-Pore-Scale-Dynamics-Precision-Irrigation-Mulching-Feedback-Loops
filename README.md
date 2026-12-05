@@ -122,7 +122,7 @@ The four manuscripts, ordered from the most novel. Each one is set against the c
 
 **SWAFL** (Soil Water, Atmosphere, Feedback and Layout) is an open-source desktop and browser workbench: Layers on the left, Properties on the right, a Dashboard of results beside the drawing. It works offline; open data are used when a connection exists.
 
-<p align="center"><img src="Software/v1.1.0/SWAFL_Desktop/docs/swafl_workbench.png" alt="SWAFL Desktop 1.1.0: the drip irrigation design with the soil water of the days ahead" width="900"></p>
+<p align="center"><img src="Software/v1.1.0/SWAFL_Desktop/docs/swafl_pf_view_110.png" alt="SWAFL Desktop 1.1.0: Daisy soil water suction (pF) over depth and time, 2009 to 2026" width="900"></p>
 
 | Group | Layers |
 |---|---|
