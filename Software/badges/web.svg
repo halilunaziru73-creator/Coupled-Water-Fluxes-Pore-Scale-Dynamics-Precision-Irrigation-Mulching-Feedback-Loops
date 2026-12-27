@@ -1,10 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 92" width="600" height="92" role="img" aria-label="ONLINE: SWAFL 1.1.0 workbench. Open it in the browser, nothing to install">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2A4F"/><stop offset="1" stop-color="#0E3B6B"/></linearGradient></defs>
-  <rect x="1.5" y="1.5" width="597" height="89" rx="12" fill="url(#g)" stroke="#FFB627" stroke-width="3"/>
-  <rect x="1.5" y="1.5" width="92" height="89" rx="12" fill="#FFB627"/>
-  <rect x="80" y="1.5" width="14" height="89" fill="#FFB627"/>
-  <text x="47.5" y="58" text-anchor="middle" font-family="Segoe UI Symbol,Segoe UI,Arial,sans-serif" font-size="38" fill="#0A2A4F">&#9654;</text>
-  <text x="112" y="30" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#FFB627">ONLINE</text>
-  <text x="112" y="56" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">SWAFL 1.1.0 workbench</text>
-  <text x="112" y="77" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#D6ECFA">Open it in the browser, nothing to install</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 104" width="600" height="104" role="img" aria-label="ONLINE: SWAFL 1.1.0 workbench. Open it in the browser, nothing to install">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2A4F"/><stop offset="0.55" stop-color="#145C96"/><stop offset="1" stop-color="#0E8F86"/></linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB627"/><stop offset="1" stop-color="#FF6B1A"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A06A" stop-opacity="0.55"/><stop offset="1" stop-color="#8A6236" stop-opacity="0.75"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F3B63"/><stop offset="1" stop-color="#1F78BC"/></linearGradient>
+    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2AE78"/><stop offset="1" stop-color="#B98F57"/></linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7804D"/><stop offset="1" stop-color="#8A6639"/></linearGradient>
+    <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5830"/><stop offset="1" stop-color="#5F4324"/></linearGradient>
+    <clipPath id="card"><rect width="600" height="104" rx="22"/></clipPath>
+    <clipPath id="tc"><rect x="18" y="16" width="68" height="68" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="600" height="104" fill="url(#bg)"/>
+    <circle cx="560" cy="10" r="90" fill="#FFFFFF" opacity="0.06"/>
+    <circle cx="30" cy="104" r="70" fill="#FFFFFF" opacity="0.05"/>
+    <path d="M0 90 C 85 80, 170 98, 262 90 S 440 78, 600 92 L600 104 L0 104 Z" fill="url(#soil)"/>
+    <path d="M0 84 C 95 76, 178 92, 280 84 S 460 74, 600 86" fill="none" stroke="#9FD3F2" stroke-width="2" opacity="0.55"/>
+    <path d="M0 79 C 105 72, 188 86, 290 79 S 470 70, 600 81" fill="none" stroke="#9FD3F2" stroke-width="1.5" opacity="0.3"/>
+  </g>
+  <g>
+    <rect x="18" y="16" width="68" height="68" rx="16" fill="url(#tile)"/>
+    <g clip-path="url(#tc)">
+      <path d="M18 56 Q36 51 52 55 T86 53 V84 H18 Z" fill="url(#s1)"/>
+      <path d="M18 68 Q36 63 52 67 T86 65 V84 H18 Z" fill="url(#s2)"/>
+      <path d="M18 78 Q36 74 52 77 T86 75 V84 H18 Z" fill="url(#s3)"/>
+      <g fill="#E6C99A" opacity="0.8"><circle cx="30" cy="62" r="1.3"/><circle cx="58" cy="60" r="1.1"/><circle cx="74" cy="63" r="1.3"/><circle cx="44" cy="73" r="1.2"/></g>
+    </g>
+    <text x="52" y="46" text-anchor="middle" font-family="Segoe UI Symbol,Segoe UI,Arial,sans-serif" font-size="30" fill="#FFFFFF">&#9654;</text>
+  </g>
+  <text x="104" y="30" font-family="Segoe UI,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4" fill="#9FE3DC">ONLINE</text>
+  <text x="103" y="56" font-family="Segoe UI,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="800" fill="#FFFFFF">SWAFL 1.1.0 workbench</text>
+  <text x="104" y="76" font-family="Segoe UI,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" fill="#D6ECFA">Open it in the browser, nothing to install</text>
+  <g>
+    <rect x="474" y="30" width="108" height="34" rx="17" fill="url(#btn)"/>
+    <rect x="475.5" y="31.5" width="105" height="15" rx="7.5" fill="#FFFFFF" opacity="0.13"/>
+    <text x="528" y="52" text-anchor="middle" font-family="Segoe UI,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="1" fill="#FFFFFF">RUN &#8594;</text>
+  </g>
 </svg>
