@@ -10,35 +10,12 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-SWAFL.exe%20%C2%B7%20Windows%20%C2%B7%20v1.1.0-FF6B1A?style=for-the-badge&logo=windows&logoColor=white" alt="Download SWAFL.exe for Windows, version 1.1.0">
-  </a>
-  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/tag/v1.1.0">
-    <img src="https://img.shields.io/badge/RELEASE-SWAFL%20Desktop%201.1.0-0E8F86?style=for-the-badge&logo=github&logoColor=white" alt="Release SWAFL Desktop 1.1.0">
-  </a>
-  <a href="CHANGELOG.md">
-    <img src="https://img.shields.io/badge/WHAT%27S%20NEW-changelog-145C96?style=for-the-badge" alt="What is new in 1.1.0: changelog">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/description.html">
-    <img src="https://img.shields.io/badge/DESCRIPTION-SWAFL%201.1.0%20%E2%80%94%20read%20the%20full%20description-0A246A?style=for-the-badge" alt="SWAFL 1.1.0, read the full description">
-  </a>
-  <a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/raw/main/Software/v1.1.0/SWAFL_Desktop/docs/manual_v1.1.0/SWAFL_Manual_v1.1.0.pdf">
-    <img src="https://img.shields.io/badge/%E2%86%93%20DOWNLOAD-the%20SWAFL%20manual%20(PDF%2C%20v1.1.0)-B8432F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download the SWAFL manual (PDF), version 1.1.0">
-  </a>
-  <a href="https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/SWAFL_Desktop/app/index.html?v=1.1.0">
-    <img src="https://img.shields.io/badge/%E2%86%92%20ONLINE-SWAFL%201.1.0%20workbench-0A246A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="SWAFL 1.1.0 online workbench">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://doi.org/10.5281/zenodo.23043626">
-    <img src="https://img.shields.io/badge/%E2%86%92%20DATA-Click%20to%20open%20on%20Zenodo-2ea44f?style=for-the-badge&logo=zenodo&logoColor=white" alt="Data on Zenodo" />
-  </a>
-</p>
+<table>
+  <tr><td align="center" width="50%"><a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/download/v1.1.0/SWAFL.exe"><img src="Software/badges/dl.svg" width="100%" alt="DOWNLOAD: SWAFL.exe for Windows"></a></td><td align="center" width="50%"><a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/releases/tag/v1.1.0"><img src="Software/badges/rel.svg" width="100%" alt="RELEASE: SWAFL Desktop 1.1.0"></a></td></tr>
+  <tr><td align="center" width="50%"><a href="CHANGELOG.md"><img src="Software/badges/chg.svg" width="100%" alt="WHAT'S NEW: Changelog of 1.1.0"></a></td><td align="center" width="50%"><a href="https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/description.html"><img src="Software/badges/desc.svg" width="100%" alt="DESCRIPTION: Read the full description"></a></td></tr>
+  <tr><td align="center" width="50%"><a href="https://github.com/halilunaziru73-creator/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/raw/main/Software/v1.1.0/SWAFL_Desktop/docs/manual_v1.1.0/SWAFL_Manual_v1.1.0.pdf"><img src="Software/badges/man.svg" width="100%" alt="MANUAL: SWAFL manual (PDF)"></a></td><td align="center" width="50%"><a href="https://halilunaziru73-creator.github.io/Coupled-Water-Fluxes-Pore-Scale-Dynamics-Precision-Irrigation-Mulching-Feedback-Loops/Software/v1.1.0/SWAFL_Desktop/app/index.html?v=1.1.0"><img src="Software/badges/web.svg" width="100%" alt="ONLINE: SWAFL 1.1.0 workbench"></a></td></tr>
+  <tr><td align="center" width="50%"><a href="https://doi.org/10.5281/zenodo.23043626"><img src="Software/badges/data.svg" width="100%" alt="DATA: Open on Zenodo"></a></td><td></td></tr>
+</table>
 
 
 ## Abstract
@@ -914,7 +891,7 @@ For the underlying dataset itself, please cite:
 
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.23043626">
-    <img src="https://img.shields.io/badge/%E2%86%92%20DATA-Click%20to%20open%20on%20Zenodo-2ea44f?style=for-the-badge&logo=zenodo&logoColor=white" alt="Data on Zenodo" />
+    <img src="Software/badges/data.svg" width="420" alt="DATA: Open on Zenodo">
   </a>
 </p>
 
